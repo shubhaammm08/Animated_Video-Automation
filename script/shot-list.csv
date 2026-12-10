@@ -1,0 +1,7 @@
+shot_id,scene,start_s,end_s,duration_s,framing,subject_action,camera_motion,caption_text,audio_sfx
+S01,1,0.0,5.5,5.5,Medium-Full,Nia pops in with ? icon; throws orb that misses star,Subtle zoom-in,"Ever wonder how an AI goes from clueless... to genius?",pop+whoosh
+S02,2,5.5,12.5,7.0,Wide Stage,3-layer neural net appears; random orbs miss target,Static steady,"At first, a neural network is just guessing randomly—like throwing darts blindfolded.",pulse+ticks
+S03,3,12.5,19.5,7.0,Medium-Close,Coral error bar measures miss gap; Nia squints and notes,Slight push-in,"Every miss creates an error signal. The AI measures exact distance from the right answer.",scan_chime
+S04,4,19.5,28.0,8.5,Wide Stage,Backprop wave sweeps backward; weights thicken/dim; Nia tunes dials,Gentle drift,"Then comes backpropagation—it tweaks millions of tiny connections, turning down bad paths and boosting good ones.",tune_clicks
+S05,5,28.0,36.0,8.0,Dynamic,Fast orbs hit bullseye; counter 10->1M; Nia cheers with gold burst,Slight pull-back,"Repeat that loop a million times, and random guesses transform into sharp intelligence.",bullseye_chime
+S06,6,36.0,42.0,6.0,Center Hero,Guess-Measure-Adjust cycle orbits Nia; Nia waves & winks,Smooth settle,"Guess. Measure. Adjust. That's how AI learns. Follow for more!",resolve_chord

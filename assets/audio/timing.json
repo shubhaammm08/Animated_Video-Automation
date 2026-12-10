@@ -1,0 +1,72 @@
+{
+  "total_duration": 46.09,
+  "music_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\music_bed.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook",
+      "text": "Ever wonder how an AI goes from clueless... to genius?",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_01_hook.wav",
+      "vo_start": 0.35,
+      "vo_dur": 4.08,
+      "scene_start": 0.0,
+      "scene_end": 5.33,
+      "scene_dur": 5.33
+    },
+    {
+      "id": 2,
+      "name": "guess",
+      "text": "At first, a neural network is just guessing randomly, like throwing darts blindfolded.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_02_guess.wav",
+      "vo_start": 5.58,
+      "vo_dur": 5.76,
+      "scene_start": 5.33,
+      "scene_end": 12.04,
+      "scene_dur": 6.71
+    },
+    {
+      "id": 3,
+      "name": "error",
+      "text": "Every miss creates an error signal. The AI measures the exact distance from the right answer.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_03_error.wav",
+      "vo_start": 12.29,
+      "vo_dur": 6.6,
+      "scene_start": 12.04,
+      "scene_end": 19.59,
+      "scene_dur": 7.55
+    },
+    {
+      "id": 4,
+      "name": "backprop",
+      "text": "Then comes backpropagation. It tweaks millions of tiny connections, turning down bad paths and boosting good ones.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_04_backprop.wav",
+      "vo_start": 19.84,
+      "vo_dur": 8.52,
+      "scene_start": 19.59,
+      "scene_end": 29.06,
+      "scene_dur": 9.47
+    },
+    {
+      "id": 5,
+      "name": "loop",
+      "text": "Repeat that loop a million times, and random guesses transform into sharp intelligence.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_05_loop.wav",
+      "vo_start": 29.31,
+      "vo_dur": 5.86,
+      "scene_start": 29.06,
+      "scene_end": 35.97,
+      "scene_dur": 6.91
+    },
+    {
+      "id": 6,
+      "name": "cta",
+      "text": "Guess. Measure. Adjust. That's how AI learns. Follow for more!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\video-project\\assets\\audio\\vo\\scene_06_cta.wav",
+      "vo_start": 36.22,
+      "vo_dur": 8.57,
+      "scene_start": 35.97,
+      "scene_end": 46.09,
+      "scene_dur": 10.12
+    }
+  ]
+}

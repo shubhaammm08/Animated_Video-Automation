@@ -1,0 +1,23 @@
+1
+00:00:00,350 --> 00:00:04,430
+Ever wonder how an AI goes from clueless... to genius?
+
+2
+00:00:05,580 --> 00:00:11,340
+At first, a neural network is just guessing randomly, like throwing darts blindfolded.
+
+3
+00:00:12,290 --> 00:00:18,890
+Every miss creates an error signal. The AI measures the exact distance from the right answer.
+
+4
+00:00:19,840 --> 00:00:28,360
+Then comes backpropagation. It tweaks millions of tiny connections, turning down bad paths and boosting good ones.
+
+5
+00:00:29,310 --> 00:00:35,170
+Repeat that loop a million times, and random guesses transform into sharp intelligence.
+
+6
+00:00:36,220 --> 00:00:44,790
+Guess. Measure. Adjust. That's how AI learns. Follow for more!
