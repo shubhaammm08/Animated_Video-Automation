@@ -1,0 +1,94 @@
+{
+  "total_duration": 24.1,
+  "music_wav": "C:\\Users\\admin\\Desktop\\Video\\stickman-whiteboard-reel\\assets\\audio\\music_bed.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\stickman-whiteboard-reel\\assets\\audio\\vo\\s01.wav",
+      "vo_start": 0.35,
+      "vo_dur": 4.03,
+      "scene_start": 0.0,
+      "scene_end": 5.08,
+      "scene_dur": 5.08,
+      "captions": [
+        {
+          "start": 0.35,
+          "end": 2.434,
+          "text": "Ever stare at a big task..."
+        },
+        {
+          "start": 2.284,
+          "end": 4.53,
+          "text": "and suddenly clean your entire room instead?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "why",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\stickman-whiteboard-reel\\assets\\audio\\vo\\s02.wav",
+      "vo_start": 5.28,
+      "vo_dur": 5.18,
+      "scene_start": 5.08,
+      "scene_end": 11.16,
+      "scene_dur": 6.08,
+      "captions": [
+        {
+          "start": 5.28,
+          "end": 7.398,
+          "text": "Your brain isn't lazy."
+        },
+        {
+          "start": 7.248,
+          "end": 10.61,
+          "text": "It sees that giant task as a threat."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "fix_drag",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\stickman-whiteboard-reel\\assets\\audio\\vo\\s03.wav",
+      "vo_start": 11.36,
+      "vo_dur": 5.74,
+      "scene_start": 11.16,
+      "scene_end": 17.9,
+      "scene_dur": 6.74,
+      "captions": [
+        {
+          "start": 11.36,
+          "end": 13.519,
+          "text": "The fix? Shrink it down."
+        },
+        {
+          "start": 13.369,
+          "end": 17.25,
+          "text": "Drag just the first two-minute step to your desk."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "payoff",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\stickman-whiteboard-reel\\assets\\audio\\vo\\s04.wav",
+      "vo_start": 18.1,
+      "vo_dur": 4.9,
+      "scene_start": 17.9,
+      "scene_end": 24.1,
+      "scene_dur": 6.2,
+      "captions": [
+        {
+          "start": 18.1,
+          "end": 20.7,
+          "text": "Once you start, momentum takes over."
+        },
+        {
+          "start": 20.55,
+          "end": 23.15,
+          "text": "Two minutes beats zero every time."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1535 @@
+{
+ "title": "Alexander and Porus at the Jhelum (engine example)",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 45.5,
+ "captions": {
+  "mode": "en_smallcaps",
+  "cards": [
+   {
+    "start": 0.36,
+    "end": 1.576,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.36,
+      "end": 0.516
+     },
+     {
+      "w": "man",
+      "start": 0.53,
+      "end": 0.9
+     },
+     {
+      "w": "who",
+      "start": 0.914,
+      "end": 1.07
+     },
+     {
+      "w": "conquered",
+      "start": 1.084,
+      "end": 1.581
+     }
+    ]
+   },
+   {
+    "start": 1.596,
+    "end": 2.854,
+    "words": [
+     {
+      "w": "half",
+      "start": 1.596,
+      "end": 1.922
+     },
+     {
+      "w": "the",
+      "start": 1.937,
+      "end": 2.05
+     },
+     {
+      "w": "world",
+      "start": 2.064,
+      "end": 2.405
+     },
+     {
+      "w": "stopped",
+      "start": 2.419,
+      "end": 2.86
+     }
+    ]
+   },
+   {
+    "start": 2.874,
+    "end": 4.076,
+    "words": [
+     {
+      "w": "at",
+      "start": 2.874,
+      "end": 2.959
+     },
+     {
+      "w": "one",
+      "start": 2.973,
+      "end": 3.258
+     },
+     {
+      "w": "river.",
+      "start": 3.272,
+      "end": 3.726
+     }
+    ]
+   },
+   {
+    "start": 4.516,
+    "end": 8.382,
+    "words": [
+     {
+      "w": "Jhelum.",
+      "start": 4.516,
+      "end": 5.212
+     },
+     {
+      "w": "326",
+      "start": 5.902,
+      "end": 7.308
+     },
+     {
+      "w": "BC.",
+      "start": 7.322,
+      "end": 8.032
+     }
+    ]
+   },
+   {
+    "start": 8.822,
+    "end": 9.839,
+    "words": [
+     {
+      "w": "On",
+      "start": 8.822,
+      "end": 9.021
+     },
+     {
+      "w": "the",
+      "start": 9.035,
+      "end": 9.12
+     },
+     {
+      "w": "far",
+      "start": 9.134,
+      "end": 9.504
+     },
+     {
+      "w": "bank",
+      "start": 9.518,
+      "end": 9.845
+     }
+    ]
+   },
+   {
+    "start": 9.859,
+    "end": 11.401,
+    "words": [
+     {
+      "w": "stood",
+      "start": 9.859,
+      "end": 10.228
+     },
+     {
+      "w": "King",
+      "start": 10.242,
+      "end": 10.555
+     },
+     {
+      "w": "Porus,",
+      "start": 10.569,
+      "end": 11.194
+     }
+    ]
+   },
+   {
+    "start": 11.421,
+    "end": 13.731,
+    "words": [
+     {
+      "w": "with",
+      "start": 11.421,
+      "end": 11.649
+     },
+     {
+      "w": "two",
+      "start": 11.663,
+      "end": 11.904
+     },
+     {
+      "w": "hundred",
+      "start": 11.918,
+      "end": 12.259
+     },
+     {
+      "w": "war",
+      "start": 12.274,
+      "end": 12.629
+     },
+     {
+      "w": "elephants.",
+      "start": 12.643,
+      "end": 13.381
+     }
+    ]
+   },
+   {
+    "start": 14.171,
+    "end": 16.125,
+    "words": [
+     {
+      "w": "Alexander",
+      "start": 14.171,
+      "end": 14.924
+     },
+     {
+      "w": "crossed",
+      "start": 14.938,
+      "end": 15.421
+     },
+     {
+      "w": "at",
+      "start": 15.435,
+      "end": 15.534
+     },
+     {
+      "w": "night,",
+      "start": 15.549,
+      "end": 15.918
+     }
+    ]
+   },
+   {
+    "start": 16.145,
+    "end": 17.39,
+    "words": [
+     {
+      "w": "in",
+      "start": 16.145,
+      "end": 16.301
+     },
+     {
+      "w": "a",
+      "start": 16.316,
+      "end": 16.387
+     },
+     {
+      "w": "storm.",
+      "start": 16.401,
+      "end": 17.04
+     }
+    ]
+   },
+   {
+    "start": 17.83,
+    "end": 20.183,
+    "words": [
+     {
+      "w": "The",
+      "start": 17.83,
+      "end": 17.986
+     },
+     {
+      "w": "battle",
+      "start": 18.0,
+      "end": 18.426
+     },
+     {
+      "w": "lasted",
+      "start": 18.441,
+      "end": 18.938
+     },
+     {
+      "w": "for",
+      "start": 18.952,
+      "end": 19.165
+     },
+     {
+      "w": "hours.",
+      "start": 19.179,
+      "end": 19.833
+     }
+    ]
+   },
+   {
+    "start": 20.623,
+    "end": 22.294,
+    "words": [
+     {
+      "w": "Porus",
+      "start": 20.623,
+      "end": 21.12
+     },
+     {
+      "w": "was",
+      "start": 21.134,
+      "end": 21.333
+     },
+     {
+      "w": "wounded.",
+      "start": 21.347,
+      "end": 21.944
+     }
+    ]
+   },
+   {
+    "start": 22.884,
+    "end": 24.541,
+    "words": [
+     {
+      "w": "But",
+      "start": 22.884,
+      "end": 23.04
+     },
+     {
+      "w": "he",
+      "start": 23.054,
+      "end": 23.211
+     },
+     {
+      "w": "would",
+      "start": 23.225,
+      "end": 23.409
+     },
+     {
+      "w": "not",
+      "start": 23.424,
+      "end": 23.679
+     },
+     {
+      "w": "kneel.",
+      "start": 23.693,
+      "end": 24.191
+     }
+    ]
+   },
+   {
+    "start": 24.981,
+    "end": 27.135,
+    "words": [
+     {
+      "w": "They",
+      "start": 24.981,
+      "end": 25.194
+     },
+     {
+      "w": "brought",
+      "start": 25.208,
+      "end": 25.506
+     },
+     {
+      "w": "him",
+      "start": 25.521,
+      "end": 25.677
+     },
+     {
+      "w": "to",
+      "start": 25.691,
+      "end": 25.819
+     },
+     {
+      "w": "Alexander.",
+      "start": 25.833,
+      "end": 26.785
+     }
+    ]
+   },
+   {
+    "start": 27.575,
+    "end": 29.132,
+    "words": [
+     {
+      "w": "Alexander",
+      "start": 27.575,
+      "end": 28.384
+     },
+     {
+      "w": "asked,",
+      "start": 28.399,
+      "end": 28.853
+     }
+    ]
+   },
+   {
+    "start": 29.152,
+    "end": 30.567,
+    "words": [
+     {
+      "w": "how",
+      "start": 29.152,
+      "end": 29.265
+     },
+     {
+      "w": "should",
+      "start": 29.279,
+      "end": 29.478
+     },
+     {
+      "w": "I",
+      "start": 29.492,
+      "end": 29.563
+     },
+     {
+      "w": "treat",
+      "start": 29.578,
+      "end": 29.904
+     },
+     {
+      "w": "you?",
+      "start": 29.919,
+      "end": 30.217
+     }
+    ]
+   },
+   {
+    "start": 31.007,
+    "end": 31.981,
+    "words": [
+     {
+      "w": "Porus",
+      "start": 31.007,
+      "end": 31.433
+     },
+     {
+      "w": "said,",
+      "start": 31.447,
+      "end": 31.774
+     }
+    ]
+   },
+   {
+    "start": 32.001,
+    "end": 32.635,
+    "words": [
+     {
+      "w": "like",
+      "start": 32.001,
+      "end": 32.214
+     },
+     {
+      "w": "a",
+      "start": 32.228,
+      "end": 32.314
+     },
+     {
+      "w": "king",
+      "start": 32.328,
+      "end": 32.64
+     }
+    ]
+   },
+   {
+    "start": 32.655,
+    "end": 33.928,
+    "words": [
+     {
+      "w": "treats",
+      "start": 32.655,
+      "end": 32.981
+     },
+     {
+      "w": "a",
+      "start": 32.995,
+      "end": 33.081
+     },
+     {
+      "w": "king.",
+      "start": 33.095,
+      "end": 33.578
+     }
+    ]
+   },
+   {
+    "start": 34.368,
+    "end": 35.811,
+    "words": [
+     {
+      "w": "And",
+      "start": 34.368,
+      "end": 34.609
+     },
+     {
+      "w": "Alexander",
+      "start": 34.623,
+      "end": 35.391
+     },
+     {
+      "w": "gave",
+      "start": 35.405,
+      "end": 35.646
+     },
+     {
+      "w": "him",
+      "start": 35.66,
+      "end": 35.817
+     }
+    ]
+   },
+   {
+    "start": 35.831,
+    "end": 37.232,
+    "words": [
+     {
+      "w": "back",
+      "start": 35.831,
+      "end": 36.115
+     },
+     {
+      "w": "his",
+      "start": 36.129,
+      "end": 36.285
+     },
+     {
+      "w": "kingdom.",
+      "start": 36.3,
+      "end": 36.882
+     }
+    ]
+   },
+   {
+    "start": 38.172,
+    "end": 39.885,
+    "words": [
+     {
+      "w": "Sometimes",
+      "start": 38.172,
+      "end": 38.925
+     },
+     {
+      "w": "respect",
+      "start": 38.939,
+      "end": 39.464
+     },
+     {
+      "w": "wins",
+      "start": 39.479,
+      "end": 39.891
+     }
+    ]
+   },
+   {
+    "start": 39.905,
+    "end": 41.462,
+    "words": [
+     {
+      "w": "what",
+      "start": 39.905,
+      "end": 40.089
+     },
+     {
+      "w": "swords",
+      "start": 40.104,
+      "end": 40.544
+     },
+     {
+      "w": "cannot.",
+      "start": 40.558,
+      "end": 41.112
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 4.32,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "dunes",
+     "layer": 0,
+     "x": 0.5
+    },
+    {
+     "piece": "sun",
+     "hang": true,
+     "x": 0.74,
+     "y": 0.15
+    },
+    {
+     "piece": "banner",
+     "layer": 2,
+     "x": 0.12
+    },
+    {
+     "piece": "banner",
+     "layer": 2,
+     "x": 0.9
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "sword",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": "horse",
+     "x": 0.42,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.5,
+       "do": "walk",
+       "to": 0.6
+      },
+      {
+       "t": 1.08,
+       "do": "raise_arm",
+       "side": "front"
+      },
+      {
+       "t": 2.42,
+       "do": "rear"
+      }
+     ]
+    },
+    {
+     "id": "soldier1",
+     "type": "warrior",
+     "opts": {
+      "side": "macedonian",
+      "held": "spear"
+     },
+     "x": 0.05,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.6,
+       "do": "walk",
+       "to": 0.16
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "transition_in": "curtain_open"
+  },
+  {
+   "id": "s02",
+   "start": 4.32,
+   "end": 8.62,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "mountain",
+     "layer": 0,
+     "x": 0.28
+    },
+    {
+     "piece": "mountain",
+     "layer": 0,
+     "x": 0.78
+    },
+    {
+     "piece": "river",
+     "layer": 1,
+     "x": 0.5
+    },
+    {
+     "piece": "reeds",
+     "layer": 2,
+     "x": 0.1
+    },
+    {
+     "piece": "reeds",
+     "layer": 2,
+     "x": 0.88
+    },
+    {
+     "piece": "moon",
+     "hang": true,
+     "x": 0.15,
+     "y": 0.17
+    }
+   ],
+   "cast": [
+    {
+     "id": "eagle",
+     "type": "eagle",
+     "x": 0.8,
+     "y": 0.47,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 1.38,
+       "do": "enter_drop"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.05
+   },
+   "transition_in": "dissolve",
+   "title": {
+    "urdu": "جہلم",
+    "en": "JHELUM · 326 BC",
+    "x": 0.5,
+    "y": 0.11,
+    "scale": 1.2
+   }
+  },
+  {
+   "id": "s03",
+   "start": 8.62,
+   "end": 11.22,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "river",
+     "layer": 1,
+     "x": 0.5
+    },
+    {
+     "piece": "tent",
+     "layer": 0,
+     "x": 0.86
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.36
+    }
+   ],
+   "cast": [
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "spear",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": "elephant",
+     "x": 0.6,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 1.24,
+       "do": "enter_rise"
+      },
+      {
+       "t": 1.95,
+       "do": "trunk_swing"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s04",
+   "start": 11.22,
+   "end": 13.97,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "dunes",
+     "layer": 0,
+     "x": 0.5
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.08
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.94
+    }
+   ],
+   "cast": [
+    {
+     "id": "rider1",
+     "type": "warrior",
+     "opts": {
+      "side": "indian",
+      "held": "spear"
+     },
+     "rides": "elephant",
+     "x": 0.24,
+     "layer": 1,
+     "scale": 0.6,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.44,
+       "do": "trunk_swing"
+      }
+     ]
+    },
+    {
+     "id": "rider2",
+     "type": "warrior",
+     "opts": {
+      "side": "indian",
+      "held": "spear"
+     },
+     "rides": "elephant",
+     "x": 0.78,
+     "layer": 1,
+     "scale": 0.6,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.7,
+       "do": "trunk_swing"
+      }
+     ]
+    },
+    {
+     "id": "rider3",
+     "type": "warrior",
+     "opts": {
+      "side": "indian",
+      "held": "spear"
+     },
+     "rides": "elephant",
+     "x": 0.5,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 1.42,
+       "do": "trunk_swing"
+      },
+      {
+       "t": 1.72,
+       "do": "raise_arm",
+       "side": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "rise",
+    "amount": 0.04
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s05",
+   "start": 13.97,
+   "end": 17.63,
+   "sky": "night",
+   "set": [
+    {
+     "piece": "river",
+     "layer": 1,
+     "x": 0.5
+    },
+    {
+     "piece": "reeds",
+     "layer": 2,
+     "x": 0.92
+    },
+    {
+     "piece": "cloud",
+     "hang": true,
+     "x": 0.2,
+     "y": 0.1
+    },
+    {
+     "piece": "cloud",
+     "hang": true,
+     "x": 0.55,
+     "y": 0.07
+    },
+    {
+     "piece": "cloud",
+     "hang": true,
+     "x": 0.86,
+     "y": 0.13
+    },
+    {
+     "piece": "rain",
+     "lightning": [
+      0.9,
+      2.7
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "sword",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": "horse",
+     "x": 0.14,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "walk",
+       "to": 0.62
+      },
+      {
+       "t": 2.43,
+       "do": "raise_arm",
+       "side": "front"
+      }
+     ]
+    },
+    {
+     "id": "soldier1",
+     "type": "warrior",
+     "opts": {
+      "held": "spear"
+     },
+     "x": 0.02,
+     "layer": 1,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 1.17,
+       "do": "walk",
+       "to": 0.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.05
+   },
+   "transition_in": "dissolve"
+  },
+  {
+   "id": "s06",
+   "start": 17.63,
+   "end": 20.42,
+   "sky": "ember",
+   "set": [
+    {
+     "piece": "dunes",
+     "layer": 0,
+     "x": 0.5
+    },
+    {
+     "piece": "fire",
+     "layer": 1,
+     "x": 0.12
+    },
+    {
+     "piece": "fire",
+     "layer": 1,
+     "x": 0.9
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.5
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "sword",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": "horse",
+     "x": 0.22,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.37,
+       "do": "rear"
+      },
+      {
+       "t": 1.35,
+       "do": "strike"
+      }
+     ]
+    },
+    {
+     "id": "rider1",
+     "type": "warrior",
+     "opts": {
+      "held": "spear"
+     },
+     "rides": "elephant",
+     "x": 0.8,
+     "layer": 1,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.81,
+       "do": "trunk_swing"
+      }
+     ]
+    },
+    {
+     "id": "indian1",
+     "type": "warrior",
+     "opts": {
+      "side": "indian",
+      "held": "sword"
+     },
+     "x": 0.64,
+     "layer": 3,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.62,
+       "do": "strike"
+      },
+      {
+       "t": 1.55,
+       "do": "strike"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.05
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s07",
+   "start": 20.42,
+   "end": 22.68,
+   "sky": "ember",
+   "set": [
+    {
+     "piece": "fire",
+     "layer": 1,
+     "x": 0.18
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.84
+    }
+   ],
+   "cast": [
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "spear",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": "elephant",
+     "x": 0.55,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "strike"
+      },
+      {
+       "t": 0.93,
+       "do": "lower_arm",
+       "side": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "sink",
+    "amount": 0.04
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s08",
+   "start": 22.68,
+   "end": 24.78,
+   "sky": "void",
+   "set": [
+    {
+     "piece": "torch",
+     "layer": 1,
+     "x": 0.18
+    },
+    {
+     "piece": "torch",
+     "layer": 1,
+     "x": 0.82
+    }
+   ],
+   "cast": [
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": null,
+     "x": 0.5,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.74,
+       "do": "stand"
+      },
+      {
+       "t": 1.01,
+       "do": "raise_arm",
+       "side": "front"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "rise",
+    "amount": 0.05
+   },
+   "transition_in": "slit"
+  },
+  {
+   "id": "s09",
+   "start": 24.78,
+   "end": 27.38,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "tent",
+     "layer": 0,
+     "x": 0.8
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.62
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.95
+    },
+    {
+     "piece": "chains",
+     "layer": 2,
+     "x": 0.3
+    }
+   ],
+   "cast": [
+    {
+     "id": "soldier1",
+     "type": "warrior",
+     "opts": {
+      "held": "spear"
+     },
+     "x": 0.04,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.43,
+       "do": "walk",
+       "to": 0.22
+      }
+     ]
+    },
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": null,
+     "x": 0.24,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.43,
+       "do": "walk",
+       "to": 0.46
+      }
+     ]
+    },
+    {
+     "id": "soldier2",
+     "type": "warrior",
+     "opts": {
+      "side": "macedonian",
+      "held": "sword"
+     },
+     "x": 0.46,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.53,
+       "do": "walk",
+       "to": 0.69
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.04
+   },
+   "transition_in": "dissolve"
+  },
+  {
+   "id": "s10",
+   "start": 27.38,
+   "end": 30.81,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "tent",
+     "layer": 0,
+     "x": 0.86
+    },
+    {
+     "piece": "throne",
+     "layer": 1,
+     "x": 0.72
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.56
+    },
+    {
+     "piece": "lamp",
+     "hang": true,
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "none",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": null,
+     "x": 0.72,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.19,
+       "do": "speak"
+      },
+      {
+       "t": 2.2,
+       "do": "point",
+       "side": "front"
+      }
+     ]
+    },
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": null,
+     "x": 0.28,
+     "facing": "right",
+     "actions": []
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s11",
+   "start": 30.81,
+   "end": 34.17,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "chains",
+     "layer": 2,
+     "x": 0.42
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.12
+    },
+    {
+     "piece": "lamp",
+     "hang": true,
+     "x": 0.7,
+     "y": 0.18
+    }
+   ],
+   "cast": [
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": null,
+     "x": 0.42,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "speak"
+      },
+      {
+       "t": 1.52,
+       "do": "raise_arm",
+       "side": "front"
+      },
+      {
+       "t": 2.28,
+       "do": "nod"
+      }
+     ]
+    },
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "none",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": null,
+     "x": 0.9,
+     "facing": "left",
+     "actions": []
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.05
+   },
+   "transition_in": "cut"
+  },
+  {
+   "id": "s12",
+   "start": 34.17,
+   "end": 37.97,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "palace",
+     "layer": 0,
+     "x": 0.62
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.3
+    },
+    {
+     "piece": "banner",
+     "layer": 1,
+     "x": 0.92
+    },
+    {
+     "piece": "sun",
+     "hang": true,
+     "x": 0.5,
+     "y": 0.13
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "none",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": null,
+     "x": 0.24,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 1.24,
+       "do": "point",
+       "side": "front"
+      }
+     ]
+    },
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": null,
+     "x": 0.6,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 2.13,
+       "do": "turn"
+      },
+      {
+       "t": 2.63,
+       "do": "nod"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "rise",
+    "amount": 0.04
+   },
+   "transition_in": "dissolve"
+  },
+  {
+   "id": "s13",
+   "start": 37.97,
+   "end": 45.5,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "river",
+     "layer": 1,
+     "x": 0.5
+    },
+    {
+     "piece": "reeds",
+     "layer": 2,
+     "x": 0.06
+    },
+    {
+     "piece": "reeds",
+     "layer": 2,
+     "x": 0.94
+    },
+    {
+     "piece": "sun",
+     "hang": true,
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "cast": [
+    {
+     "id": "alexander",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "sword",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "rides": "horse",
+     "x": 0.22,
+     "scale": 0.85,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 0.97,
+       "do": "nod"
+      },
+      {
+       "t": 2.13,
+       "do": "lower_arm",
+       "side": "front"
+      }
+     ]
+    },
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "spear",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "rides": "elephant",
+     "x": 0.78,
+     "layer": 1,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 1.37,
+       "do": "nod"
+      },
+      {
+       "t": 2.59,
+       "do": "trunk_swing"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "transition_in": "cut"
+  }
+ ],
+ "end": {
+  "type": "curtain_close",
+  "cta": "aaqib_ai"
+ },
+ "notes": "Engine example. Shots and word timings come from the workflow test film (test-film/alexander.plan.json); sides, rain, palace and the Urdu title use the v2 library."
+}

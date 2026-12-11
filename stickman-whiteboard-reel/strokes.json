@@ -1,0 +1,508 @@
+{
+  "strokes": [
+    {
+      "scene": "S01",
+      "id": "S01_001",
+      "gid": "stickman",
+      "start": 0.1,
+      "end": 0.286
+    },
+    {
+      "scene": "S01",
+      "id": "S01_002",
+      "gid": "stickman",
+      "start": 0.311,
+      "end": 0.497
+    },
+    {
+      "scene": "S01",
+      "id": "S01_003",
+      "gid": "stickman",
+      "start": 0.522,
+      "end": 0.708
+    },
+    {
+      "scene": "S01",
+      "id": "S01_004",
+      "gid": "stickman",
+      "start": 0.733,
+      "end": 0.919
+    },
+    {
+      "scene": "S01",
+      "id": "S01_005",
+      "gid": "stickman",
+      "start": 0.944,
+      "end": 1.13
+    },
+    {
+      "scene": "S01",
+      "id": "S01_006",
+      "gid": "stickman",
+      "start": 1.155,
+      "end": 1.341
+    },
+    {
+      "scene": "S01",
+      "id": "S01_007",
+      "gid": "stickman",
+      "start": 1.366,
+      "end": 1.552
+    },
+    {
+      "scene": "S01",
+      "id": "S01_008",
+      "gid": "stickman",
+      "start": 1.577,
+      "end": 1.763
+    },
+    {
+      "scene": "S01",
+      "id": "S01_009",
+      "gid": "stickman",
+      "start": 1.788,
+      "end": 1.974
+    },
+    {
+      "scene": "S01",
+      "id": "S01_010",
+      "gid": "sweat",
+      "start": 1.999,
+      "end": 2.185
+    },
+    {
+      "scene": "S01",
+      "id": "S01_011",
+      "gid": "desk",
+      "start": 2.21,
+      "end": 2.396
+    },
+    {
+      "scene": "S01",
+      "id": "S01_012",
+      "gid": "task_box",
+      "start": 2.421,
+      "end": 2.607
+    },
+    {
+      "scene": "S01",
+      "id": "S01_013",
+      "gid": "task_bang",
+      "start": 2.632,
+      "end": 2.818
+    },
+    {
+      "scene": "S01",
+      "id": "S01_014",
+      "gid": "task_dot",
+      "start": 2.843,
+      "end": 3.029
+    },
+    {
+      "scene": "S01",
+      "id": "S01_015",
+      "gid": "task_lbl",
+      "start": 3.054,
+      "end": 3.24
+    },
+    {
+      "scene": "S01",
+      "id": "S01_016",
+      "gid": "bubble_d1",
+      "start": 3.265,
+      "end": 3.451
+    },
+    {
+      "scene": "S01",
+      "id": "S01_017",
+      "gid": "bubble_d2",
+      "start": 3.476,
+      "end": 3.662
+    },
+    {
+      "scene": "S01",
+      "id": "S01_018",
+      "gid": "bubble",
+      "start": 3.687,
+      "end": 3.873
+    },
+    {
+      "scene": "S01",
+      "id": "S01_019",
+      "gid": "broom_h",
+      "start": 3.898,
+      "end": 4.084
+    },
+    {
+      "scene": "S01",
+      "id": "S01_020",
+      "gid": "broom_b",
+      "start": 4.109,
+      "end": 4.295
+    },
+    {
+      "scene": "S01",
+      "id": "S01_021",
+      "gid": "clean_lbl",
+      "start": 4.32,
+      "end": 4.506
+    },
+    {
+      "scene": "S02",
+      "id": "S02_001",
+      "gid": "brain",
+      "start": 5.18,
+      "end": 5.4408
+    },
+    {
+      "scene": "S02",
+      "id": "S02_002",
+      "gid": "brain_mid",
+      "start": 5.4658,
+      "end": 5.7266
+    },
+    {
+      "scene": "S02",
+      "id": "S02_003",
+      "gid": "brain_lbl",
+      "start": 5.7516,
+      "end": 6.0124
+    },
+    {
+      "scene": "S02",
+      "id": "S02_004",
+      "gid": "arrow",
+      "start": 6.0374,
+      "end": 6.2982
+    },
+    {
+      "scene": "S02",
+      "id": "S02_005",
+      "gid": "arrow_h",
+      "start": 6.3232,
+      "end": 6.584
+    },
+    {
+      "scene": "S02",
+      "id": "S02_006",
+      "gid": "threat_lbl",
+      "start": 6.609,
+      "end": 6.8698
+    },
+    {
+      "scene": "S02",
+      "id": "S02_007",
+      "gid": "panic_box",
+      "start": 6.8948,
+      "end": 7.1556
+    },
+    {
+      "scene": "S02",
+      "id": "S02_008",
+      "gid": "panic_lbl",
+      "start": 7.1806,
+      "end": 7.4414
+    },
+    {
+      "scene": "S02",
+      "id": "S02_009",
+      "gid": "stickman2",
+      "start": 7.4664,
+      "end": 7.7272
+    },
+    {
+      "scene": "S02",
+      "id": "S02_010",
+      "gid": "stickman2",
+      "start": 7.7522,
+      "end": 8.013
+    },
+    {
+      "scene": "S02",
+      "id": "S02_011",
+      "gid": "stickman2",
+      "start": 8.038,
+      "end": 8.2988
+    },
+    {
+      "scene": "S02",
+      "id": "S02_012",
+      "gid": "stickman2",
+      "start": 8.3238,
+      "end": 8.5846
+    },
+    {
+      "scene": "S02",
+      "id": "S02_013",
+      "gid": "stickman2",
+      "start": 8.6096,
+      "end": 8.8704
+    },
+    {
+      "scene": "S02",
+      "id": "S02_014",
+      "gid": "stickman2",
+      "start": 8.8954,
+      "end": 9.1562
+    },
+    {
+      "scene": "S02",
+      "id": "S02_015",
+      "gid": "stickman2",
+      "start": 9.1812,
+      "end": 9.442
+    },
+    {
+      "scene": "S02",
+      "id": "S02_016",
+      "gid": "stickman2",
+      "start": 9.467,
+      "end": 9.7278
+    },
+    {
+      "scene": "S02",
+      "id": "S02_017",
+      "gid": "stickman2",
+      "start": 9.7528,
+      "end": 10.0136
+    },
+    {
+      "scene": "S02",
+      "id": "S02_018",
+      "gid": "stickman2",
+      "start": 10.0386,
+      "end": 10.2994
+    },
+    {
+      "scene": "S02",
+      "id": "S02_019",
+      "gid": "stickman2",
+      "start": 10.3244,
+      "end": 10.5852
+    },
+    {
+      "scene": "S03",
+      "id": "S03_001",
+      "gid": "stickman3",
+      "start": 11.26,
+      "end": 11.4134
+    },
+    {
+      "scene": "S03",
+      "id": "S03_002",
+      "gid": "stickman3",
+      "start": 11.4384,
+      "end": 11.5918
+    },
+    {
+      "scene": "S03",
+      "id": "S03_003",
+      "gid": "stickman3",
+      "start": 11.6168,
+      "end": 11.7702
+    },
+    {
+      "scene": "S03",
+      "id": "S03_004",
+      "gid": "stickman3",
+      "start": 11.7952,
+      "end": 11.9486
+    },
+    {
+      "scene": "S03",
+      "id": "S03_005",
+      "gid": "stickman3",
+      "start": 11.9736,
+      "end": 12.127
+    },
+    {
+      "scene": "S03",
+      "id": "S03_006",
+      "gid": "stickman3",
+      "start": 12.152,
+      "end": 12.3054
+    },
+    {
+      "scene": "S03",
+      "id": "S03_007",
+      "gid": "stickman3",
+      "start": 12.3304,
+      "end": 12.4838
+    },
+    {
+      "scene": "S03",
+      "id": "S03_008",
+      "gid": "stickman3",
+      "start": 12.5088,
+      "end": 12.6622
+    },
+    {
+      "scene": "S03",
+      "id": "S03_009",
+      "gid": "stickman3",
+      "start": 12.6872,
+      "end": 12.8406
+    },
+    {
+      "scene": "S03",
+      "id": "S03_010",
+      "gid": "desk3",
+      "start": 12.8656,
+      "end": 13.019
+    },
+    {
+      "scene": "S03",
+      "id": "S03_011",
+      "gid": "desk_lbl",
+      "start": 13.044,
+      "end": 13.1974
+    },
+    {
+      "scene": "S03",
+      "id": "S03_012",
+      "gid": "mini_big",
+      "start": 13.2224,
+      "end": 13.3758
+    },
+    {
+      "scene": "S03",
+      "id": "S03_013",
+      "gid": "mini_lbl",
+      "start": 13.4008,
+      "end": 13.5542
+    },
+    {
+      "scene": "S03",
+      "id": "S03_014",
+      "gid": "shrink_arr",
+      "start": 13.5792,
+      "end": 13.7326
+    },
+    {
+      "scene": "S03",
+      "id": "S03_015",
+      "gid": "step_card",
+      "start": 13.7576,
+      "end": 13.911
+    },
+    {
+      "scene": "S03",
+      "id": "S03_016",
+      "gid": "step_lbl",
+      "start": 13.936,
+      "end": 14.0894
+    },
+    {
+      "scene": "S04",
+      "id": "S04_001",
+      "gid": "min_box",
+      "start": 18.0,
+      "end": 18.3219
+    },
+    {
+      "scene": "S04",
+      "id": "S04_002",
+      "gid": "min_lbl",
+      "start": 18.3469,
+      "end": 18.6688
+    },
+    {
+      "scene": "S04",
+      "id": "S04_003",
+      "gid": "stairs",
+      "start": 18.6938,
+      "end": 19.0157
+    },
+    {
+      "scene": "S04",
+      "id": "S04_004",
+      "gid": "arr4h",
+      "start": 19.0407,
+      "end": 19.3626
+    },
+    {
+      "scene": "S04",
+      "id": "S04_005",
+      "gid": "mom_box",
+      "start": 19.3876,
+      "end": 19.7095
+    },
+    {
+      "scene": "S04",
+      "id": "S04_006",
+      "gid": "mom_lbl",
+      "start": 19.7345,
+      "end": 20.0564
+    },
+    {
+      "scene": "S04",
+      "id": "S04_007",
+      "gid": "stickman4",
+      "start": 20.0814,
+      "end": 20.4033
+    },
+    {
+      "scene": "S04",
+      "id": "S04_008",
+      "gid": "stickman4",
+      "start": 20.4283,
+      "end": 20.7502
+    },
+    {
+      "scene": "S04",
+      "id": "S04_009",
+      "gid": "stickman4",
+      "start": 20.7752,
+      "end": 21.0971
+    },
+    {
+      "scene": "S04",
+      "id": "S04_010",
+      "gid": "stickman4",
+      "start": 21.1221,
+      "end": 21.444
+    },
+    {
+      "scene": "S04",
+      "id": "S04_011",
+      "gid": "stickman4",
+      "start": 21.469,
+      "end": 21.7909
+    },
+    {
+      "scene": "S04",
+      "id": "S04_012",
+      "gid": "stickman4",
+      "start": 21.8159,
+      "end": 22.1378
+    },
+    {
+      "scene": "S04",
+      "id": "S04_013",
+      "gid": "stickman4",
+      "start": 22.1628,
+      "end": 22.4847
+    },
+    {
+      "scene": "S04",
+      "id": "S04_014",
+      "gid": "stickman4",
+      "start": 22.5097,
+      "end": 22.8316
+    },
+    {
+      "scene": "S04",
+      "id": "S04_015",
+      "gid": "stickman4",
+      "start": 22.8566,
+      "end": 23.1785
+    },
+    {
+      "scene": "S04",
+      "id": "S04_016",
+      "gid": "check",
+      "start": 23.2035,
+      "end": 23.5254
+    }
+  ]
+}

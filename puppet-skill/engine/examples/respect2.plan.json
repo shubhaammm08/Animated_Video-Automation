@@ -1,0 +1,68 @@
+{
+ "title": "respect test 2",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 3,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "rt2",
+   "start": 0,
+   "end": 3,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "vishnu",
+     "type": "vishnu",
+     "x": 0.3,
+     "actions": [
+      {
+       "t": 0.5,
+       "do": "fall"
+      }
+     ]
+    },
+    {
+     "id": "shesh",
+     "type": "sheshnag",
+     "x": 0.7,
+     "scale": 0.5,
+     "actions": [
+      {
+       "t": 0.5,
+       "do": "fall"
+      }
+     ]
+    },
+    {
+     "id": "buf",
+     "type": "buffalo",
+     "x": 0.7,
+     "y": 0.7,
+     "scale": 0.5,
+     "actions": [
+      {
+       "t": 0.5,
+       "do": "fall"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

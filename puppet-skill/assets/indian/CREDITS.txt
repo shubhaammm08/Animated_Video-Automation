@@ -1,0 +1,40 @@
+Indian instrument sounds bundled with puppet-stage
+
+Every file here is a real recording released under CC0 1.0 (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+CC0 needs no credit. We credit the makers anyway.
+Licence checked on each sound's Freesound page on 2026-12-04 (page shows Creative Commons 0).
+Made from Freesound's HQ preview; leading silence removed, long files trimmed with fades, peak-normalised to -1 dBFS, OGG Vorbis.
+
+file                   use                                      original                                                maker              source
+drone_tanpura_a.ogg    calm bed, ashram, dawn                   "Tanpura 10"                                            sankalp            https://freesound.org/people/sankalp/sounds/153262/
+drone_tanpura_b.ogg    soft plucked bed                         "Tanpura Slow plucking and gentle slap bass E minor.wav" luckylittleraven   https://freesound.org/people/luckylittleraven/sounds/416776/
+bansuri_phrases.ogg    flute phrases, Krishna, forest           "bansuri set"                                           PhonosUPF          https://freesound.org/people/PhonosUPF/sounds/490809/
+bansuri_low.ogg        low flute, sad or night                  "bansuri grave"                                         PhonosUPF          https://freesound.org/people/PhonosUPF/sounds/490822/
+sitar_pluck.ogg        one pluck, title plates                  "Sitar 02.wav"                                          zgump              https://freesound.org/people/zgump/sounds/87436/
+conch_call.ogg         divine arrival, war start, dawn          "Conch.wav"                                             RoofDog            https://freesound.org/people/RoofDog/sounds/78974/
+conch_dark.ogg         dark omen, demon arrival                 "conch scary 01.wav"                                    DreStortion        https://freesound.org/people/DreStortion/sounds/528597/
+bell_temple.ogg        temple, blessing                         "Temple bells"                                          zachrau            https://freesound.org/people/zachrau/sounds/232440/
+bell_shiva.ogg         Shiva scenes, Kailash                    "Shiva Bells.wav"                                       grololo            https://freesound.org/people/grololo/sounds/34870/
+drone_harmonium.ogg    warm bed, court, prayer                  "Harmonium Drone1"                                      easy_thunder       https://freesound.org/people/easy_thunder/sounds/264407/
+dhol_beat.ogg          battle, celebration (first 30 s)         "Dhol adibashi.wav"                                     makbulchowdhury    https://freesound.org/people/makbulchowdhury/sounds/172445/
+ghungroo_steps.ogg     dance, footsteps of a goddess (first 20 s) "Indian_Gungroos_Ankle_Bells_Improv.wav"                RutgerMuller       https://freesound.org/people/RutgerMuller/sounds/365406/
+tabla_loop.ogg         travel, light rhythm                     "tabla 5to4 85bpm -loop.aif"                            MieliTietty        https://freesound.org/people/MieliTietty/sounds/633150/
+sarangi_phrase.ogg     grief, parting                           "Sarangi.mp3"                                           captainnoone       https://freesound.org/people/captainnoone/sounds/556679/
+
+Music beds: the drones (tanpura, harmonium) can sit under a whole film at -24 to -30 dB under the voice.
+Never add Mixkit, Pixabay or other 'free but no redistribution' files here.
+
+Sound kinds (assets/sfx/sfx_map.json points at these files as ../indian/<file>; write them as cues in plan.json):
+kind              files                                  type
+drone_tanpura     drone_tanpura_a.ogg, drone_tanpura_b.ogg   bed (loops from the cue to its end, dips under the voice)
+drone_harmonium   drone_harmonium.ogg                    bed
+bansuri           bansuri_phrases.ogg, bansuri_low.ogg   music phrase (up to 8 s, fades, dips under the voice)
+sarangi           sarangi_phrase.ogg                     music phrase
+sitar             sitar_pluck.ogg                        moment (a title plate: sfx.swap {"title": "sitar"})
+conch             conch_call.ogg                         moment (leads 0.95 s so the call lands on the cue)
+conch_dark        conch_dark.ogg                         moment
+bell              bell_temple.ogg, bell_shiva.ogg        moment (the lesson line: sfx.swap {"lesson": "bell"})
+dhol              dhol_beat.ogg                          moment (3 s)
+tabla             tabla_loop.ogg                         moment (4 s)
+ghungroo          ghungroo_steps.ogg                     moment (3 s)

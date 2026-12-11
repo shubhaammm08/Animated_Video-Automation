@@ -1,5 +1,8 @@
 __pycache__/
+**/__pycache__/
 *.pyc
 *.pyo
+**/node_modules/
+stickman-video-director/
 .DS_Store
 Thumbs.db

@@ -1,0 +1,63 @@
+{
+ "title": "Darshan poses",
+ "format": "16x9",
+ "fps": 30,
+ "duration": 3,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "darshan",
+   "label": "Darshan",
+   "start": 0,
+   "end": 3,
+   "sky": "dusk",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "vishnu",
+     "type": "vishnu",
+     "x": 0.2,
+     "y": 0.8,
+     "scale": 1.15,
+     "opts": {
+      "pose": "darshan"
+     }
+    },
+    {
+     "id": "shiva",
+     "type": "shiva",
+     "x": 0.5,
+     "y": 0.8,
+     "scale": 1.15,
+     "opts": {
+      "pose": "darshan"
+     }
+    },
+    {
+     "id": "krishna",
+     "type": "krishna",
+     "x": 0.8,
+     "y": 0.8,
+     "scale": 1.15,
+     "opts": {
+      "pose": "darshan"
+     }
+    }
+   ]
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

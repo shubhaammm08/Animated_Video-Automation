@@ -1,0 +1,91 @@
+{
+ "title": "Mythology motion test",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 5,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "motion",
+   "start": 0,
+   "end": 5,
+   "sky": "dusk",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "sea",
+     "y": 0.62
+    },
+    {
+     "piece": "ground"
+    },
+    {
+     "piece": "clouds",
+     "count": 2
+    },
+    {
+     "piece": "sun",
+     "x": 0.5,
+     "y": 0.16,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman",
+     "type": "hanuman",
+     "x": -0.25,
+     "y": 0.36,
+     "scale": 0.62,
+     "opts": {
+      "pose": "fly",
+      "held": "mountain"
+     },
+     "actions": [
+      {
+       "t": 0,
+       "do": "fly",
+       "to": 1.25,
+       "y": 0.3,
+       "dur": 5
+      }
+     ]
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 0.2,
+     "facing": "right",
+     "scale": 0.92,
+     "actions": [
+      {
+       "t": 0.6,
+       "do": "draw_bow",
+       "dur": 1.4
+      },
+      {
+       "t": 4.0,
+       "do": "release"
+      }
+     ]
+    },
+    {
+     "id": "ravan",
+     "type": "ravan",
+     "x": 0.7,
+     "facing": "left",
+     "scale": 0.64
+    }
+   ]
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

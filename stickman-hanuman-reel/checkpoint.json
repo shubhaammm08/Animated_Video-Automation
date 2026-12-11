@@ -1,0 +1,1790 @@
+{
+  "b8_pipeline": {
+    "approvals": [
+      {
+        "stage": "proposal",
+        "user_message": "User approved B8 plan",
+        "recorded_at": "2026-12-11T07:39:39.765489+00:00",
+        "global_digest": "dc7577b44910a7df0ef7bc722d14f8a1a7d1f2d415d2a45ba09370d9751b7490",
+        "shot_digests": {
+          "S01": "6c608134366e498cc2b117f6b61924425cce58528b175a9af4f4891039336a66",
+          "S02": "03bc0c4476c532ded665439820f2d51c0c58aba1675f08edb91ebf1524493554",
+          "S03": "735e5c017c6876fafe0d7d610d206ba10a2584fbec0462d3b98ae96e9523e6f1",
+          "S04": "93a3d2dd649a9e6045c15ad97edd1c3bede2db2772e34f3fed3fc5128422256a",
+          "S05": "77ac85f785f763a0ee545d4704c44278a58708d80071f22454ba90d63a2d3ccb",
+          "S06": "ffe30508678d2db4746e34104f61e11ad3f7d4eabe2626d5ec523fe0ad746481"
+        },
+        "range": [
+          0,
+          56.71
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+            "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+          },
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+            "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+          },
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\keypose-board.jpg",
+            "sha256": "6a0b0c1c22236fd50353911803f1a6b0c65b76926d589c5580fdcfda33f16a1c"
+          },
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\drawing-prompts.json",
+            "sha256": "32727cff0c5114199a31639435a54bde7b554fc4f61897350394ebdc108694d6"
+          },
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\shot-ledger.json",
+            "sha256": "14231ed5ba006e5219a201a9d0fca7b79cd238bb8d06f5d9176f44c132d7045d"
+          },
+          {
+            "path": "outputs\\b8-review\\8dbc53a78fb7190d\\shot-ledger.html",
+            "sha256": "2555ab9fc6e22a317a3fba4727e6eb5c93302174d9112fd572283872c2c4038d"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\b8-review\\8dbc53a78fb7190d\\approved-proposal-b56a2ce9f65ce1734d46.json",
+          "sha256": "6fec8f784535a69ba3c9ac2da3e5e2ca3a024ba6fb6af50fb0d6fece7f462aad"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "proposal",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+                  "sha256": "9e167461a2599b1d97802f12415820e72c80cfb8426766aae8dcbd344e08c4a8"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            }
+          ]
+        }
+      },
+      {
+        "stage": "proposal",
+        "user_message": "User approved B8 plan",
+        "recorded_at": "2026-12-11T07:41:25.753448+00:00",
+        "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+        "shot_digests": {
+          "S01": "7562f1cc69ca8d4642b5dd00dbdd71406c6eccfea671c14795ee21028d482a26",
+          "S02": "9b1a5ce07642d7d49f11226eab5659363aa56844c69697679c6ec969f3da4636",
+          "S03": "a7d84569ef4344b2af486c45a70fb5b71ee1a39fbec5fb0f547923c2dd0ac5b3",
+          "S04": "b7bac3e3bc869f9a8ac3697873287096b53c146cf0a6a28daad39744fa233b43",
+          "S05": "8e36615762967f0d9b6f1819b5da076468b4296e6dbaf0e6626a1941935f7102",
+          "S06": "0213b351d5fcfcfa78a859013b689f3ea26d18bd6869742584c165df4bbc7598"
+        },
+        "range": [
+          0,
+          56.71
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+            "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+          },
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+            "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+          },
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\keypose-board.jpg",
+            "sha256": "0f51fb2f47c9e451419a5efeefd8db9725dbdf8b10cf6bd638c340784025cef9"
+          },
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\drawing-prompts.json",
+            "sha256": "0d2edfd56078ad79b3f8ec8bd6a7dcde7786f170d2afd13143e69182c484e42e"
+          },
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\shot-ledger.json",
+            "sha256": "25a865e4b78d4512141d673615d7d5a169268886ba02c55cbfe9f918801f5ac0"
+          },
+          {
+            "path": "outputs\\b8-review\\66b13a783a4c3849\\shot-ledger.html",
+            "sha256": "410ec95ff10abc2875bfbf9e08800136df56bd027e508da38f8e99b29373173e"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\b8-review\\66b13a783a4c3849\\approved-proposal-56d45a6fe45c2fd41341.json",
+          "sha256": "16815bf1da49622364642d11a898e77aece8c0f7569059db1ef2033fc79b446b"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "proposal",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [
+                "shot_01_cel",
+                "shot_02_cel",
+                "shot_03_cel",
+                "shot_04_cel",
+                "shot_06_cel"
+              ],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            }
+          ]
+        }
+      },
+      {
+        "stage": "proposal",
+        "user_message": "User approved B8 plan",
+        "recorded_at": "2026-12-11T07:41:53.079907+00:00",
+        "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+        "shot_digests": {
+          "S01": "df7e30f1b1cb1d8e9e2553d78334813111b9d4121106de31d1e77a98c9b3457f",
+          "S02": "9148bc87d2f8e8781c735a9dcab7c463cb28f7f66ca61b43765c3a7492609530",
+          "S03": "dd0f403fdb1201e9f4650afaeae29a7f748fbe66b387c87b3b44eef394337ec4",
+          "S04": "9a9c3c2d735d931e297152a9de738e6b4110b1ceaaa2e4ecff31b9b1ea9682db",
+          "S05": "5bb6452cdb77f3341ec586fbebf59d5f28ddbe5cb9d0e765930903049e4139e3",
+          "S06": "25e03acde766fc056897d51a6a225e4d279cf16dbec672a68a0a3ee162645a44"
+        },
+        "range": [
+          0,
+          56.71
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+            "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+          },
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+            "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+          },
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\keypose-board.jpg",
+            "sha256": "0f51fb2f47c9e451419a5efeefd8db9725dbdf8b10cf6bd638c340784025cef9"
+          },
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\drawing-prompts.json",
+            "sha256": "0d2edfd56078ad79b3f8ec8bd6a7dcde7786f170d2afd13143e69182c484e42e"
+          },
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\shot-ledger.json",
+            "sha256": "d219ccb6b6723c82662dfaff19966077c50ab119e05c046c12c35dbb7c3d17ca"
+          },
+          {
+            "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\shot-ledger.html",
+            "sha256": "283ca691faac7a05a9cb8c47603ef8b883786a9187a1d7f45a745f7dbbaaf7e0"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\approved-proposal-62c7f1bd50045f776722.json",
+          "sha256": "45f3cf89e9d83bcb93b535bfe34988583e4a758cce347d329fa8fad74217beee"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "proposal",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [
+                "shot_01_cel",
+                "shot_02_cel",
+                "shot_03_cel",
+                "shot_04_cel",
+                "shot_06_cel"
+              ],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            }
+          ]
+        }
+      },
+      {
+        "stage": "proposal",
+        "user_message": "User approved B8 plan",
+        "recorded_at": "2026-12-11T07:42:35.320443+00:00",
+        "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+        "shot_digests": {
+          "S01": "df7e30f1b1cb1d8e9e2553d78334813111b9d4121106de31d1e77a98c9b3457f",
+          "S02": "9148bc87d2f8e8781c735a9dcab7c463cb28f7f66ca61b43765c3a7492609530",
+          "S03": "dd0f403fdb1201e9f4650afaeae29a7f748fbe66b387c87b3b44eef394337ec4",
+          "S04": "9a9c3c2d735d931e297152a9de738e6b4110b1ceaaa2e4ecff31b9b1ea9682db",
+          "S05": "5bb6452cdb77f3341ec586fbebf59d5f28ddbe5cb9d0e765930903049e4139e3",
+          "S06": "25e03acde766fc056897d51a6a225e4d279cf16dbec672a68a0a3ee162645a44"
+        },
+        "range": [
+          0,
+          56.71
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+            "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+          },
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+            "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+          },
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\keypose-board.jpg",
+            "sha256": "0f51fb2f47c9e451419a5efeefd8db9725dbdf8b10cf6bd638c340784025cef9"
+          },
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\drawing-prompts.json",
+            "sha256": "0d2edfd56078ad79b3f8ec8bd6a7dcde7786f170d2afd13143e69182c484e42e"
+          },
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\shot-ledger.json",
+            "sha256": "e409424a123b7c247d11fc963406b8d12cedb764e466b2481d846ceddcc3be26"
+          },
+          {
+            "path": "outputs\\b8-review\\0df4fedeba132cec\\shot-ledger.html",
+            "sha256": "3fad7f7e7f55f2f076721098ec272ebfb37b953a00d024ccc4ceadcf4e8c7397"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\b8-review\\0df4fedeba132cec\\approved-proposal-5dcf7feb704a47ef1ef7.json",
+          "sha256": "725a3c780964516ca818f998cca9e3fc577e1bf9e9e40ef82ab11a852b1f7a4d"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "proposal",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [
+                "shot_01_cel",
+                "shot_02_cel",
+                "shot_03_cel",
+                "shot_04_cel",
+                "shot_06_cel"
+              ],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (composition on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Proposal verified: visually inspected 9:16 board and shot framing (shot_language on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            }
+          ]
+        }
+      },
+      {
+        "stage": "keyposes",
+        "user_message": "User approved B8 keyposes",
+        "recorded_at": "2026-12-11T07:42:42.729711+00:00",
+        "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+        "shot_digests": {
+          "S01": "0f933337f80895bc9f7122999d5bb9158dff360753ea22fa534aae49971840f8",
+          "S02": "b5dc06f37d33bfc5a3e931c99f94de9be12fa70e66b39c8493e12abe5e272149",
+          "S03": "4fd278c2e8c8d26975a7094acf2613bcd2f600a8ae50eb5a03c22043b01c2ed8",
+          "S04": "109321322d740cc86d938e2d5157658e2041a14ec4bb04f0dc3dab9e5c33f877",
+          "S05": "a6a0d78e8f98bce6c5cdc0a0a3be99bc9f6bd6546f4160d09aea1a76d3b24a88",
+          "S06": "fa17190cc8a0b30fd1b23973d2ce5cd0b75165a7fa3d90fff04436cfa77002c5"
+        },
+        "range": [
+          0,
+          56.71
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+            "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+          },
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+            "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+          },
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\keypose-board.jpg",
+            "sha256": "0f51fb2f47c9e451419a5efeefd8db9725dbdf8b10cf6bd638c340784025cef9"
+          },
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\drawing-prompts.json",
+            "sha256": "0d2edfd56078ad79b3f8ec8bd6a7dcde7786f170d2afd13143e69182c484e42e"
+          },
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\shot-ledger.json",
+            "sha256": "e409424a123b7c247d11fc963406b8d12cedb764e466b2481d846ceddcc3be26"
+          },
+          {
+            "path": "outputs\\b8-review\\2524e79246d89b47\\shot-ledger.html",
+            "sha256": "3fad7f7e7f55f2f076721098ec272ebfb37b953a00d024ccc4ceadcf4e8c7397"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\b8-review\\2524e79246d89b47\\approved-keyposes-5c76042c9f6ee3d27a4e.json",
+          "sha256": "40706a7f87a76a053fe5a19de54a52566ec2890010a28dd98fc2446b284455fb"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "keyposes",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [
+                "shot_01_cel",
+                "shot_02_cel",
+                "shot_03_cel",
+                "shot_04_cel",
+                "shot_06_cel"
+              ],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S02",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S02).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S03",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S03).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S04",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S04).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S05",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S05).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (composition on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (shot_language on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S06",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Keyposes verified: visually inspected 9:16 board and shot framing (arm_direction on S06).",
+              "evidence": [
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+                  "sha256": "2682efc28769b9ff46a21c5c99950f80503f2f9723c1a1e9fd8c786147ce3bf4"
+                },
+                {
+                  "path": "outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+                  "sha256": "79b04c87877e06f3fa93ee78374cd0206837fa46c4dc9984a4d65eeb62390583"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            }
+          ]
+        }
+      },
+      {
+        "stage": "sample",
+        "user_message": "Approved 5s sample and full B8 render",
+        "recorded_at": "2026-12-11T07:49:12.661814+00:00",
+        "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+        "shot_digests": {
+          "S01": "0f933337f80895bc9f7122999d5bb9158dff360753ea22fa534aae49971840f8"
+        },
+        "range": [
+          0.0,
+          5.0
+        ],
+        "artifacts": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          },
+          {
+            "path": "outputs\\contact-test-v1.srt",
+            "sha256": "9358f0d226aca26f729e9b5cc4a78b084f2e1322dc0d31f6ffabbc1566ed145b"
+          }
+        ],
+        "quality_review_manifest": {
+          "path": "outputs\\approved-sample-accc23e60b331030de2e.json",
+          "sha256": "b31cb326b10fc33106aad1237e026eecc71a00858fa9c6279e41f8920e21527f"
+        },
+        "quality_review": {
+          "version": 2,
+          "stage": "sample",
+          "width": 720,
+          "height": 1280,
+          "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+          "items": [
+            {
+              "check": "cast_style",
+              "shot_id": "__cast__",
+              "character_ids": [
+                "baal_hanuman"
+              ],
+              "asset_ids": [
+                "shot_01_cel"
+              ],
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Sample preview verified on contact-test-v1.mp4 (cast_style on __cast__).",
+              "evidence": [
+                {
+                  "path": "outputs\\contact-test-v1.mp4",
+                  "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+                }
+              ],
+              "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+            },
+            {
+              "check": "composition",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Sample preview verified on contact-test-v1.mp4 (composition on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\contact-test-v1.mp4",
+                  "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+                }
+              ],
+              "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+            },
+            {
+              "check": "shot_language",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Sample preview verified on contact-test-v1.mp4 (shot_language on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\contact-test-v1.mp4",
+                  "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+                }
+              ],
+              "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+            },
+            {
+              "check": "arm_direction",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Sample preview verified on contact-test-v1.mp4 (arm_direction on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\contact-test-v1.mp4",
+                  "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+                }
+              ],
+              "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+            },
+            {
+              "check": "spatial_motion",
+              "shot_id": "S01",
+              "status": "accepted",
+              "reviewer": "Antigravity",
+              "notes": "Sample preview verified on contact-test-v1.mp4 (spatial_motion on S01).",
+              "evidence": [
+                {
+                  "path": "outputs\\contact-test-v1.mp4",
+                  "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+                }
+              ],
+              "criteria": "Inspect actual encoded motion and stops: common camera/ground registration, feet and shadows, hand-object support and motivated background movement. Reject unintended patch edges around the feet, overlays hiding foot contact and supports out of perspective. Record the affected time. A stable hold is valid."
+            }
+          ]
+        }
+      }
+    ],
+    "artifacts": [
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\director-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\cast-style-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\keypose-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\drawing-prompts.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\shot-ledger.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\shot-ledger.html",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\8dbc53a78fb7190d\\review-manifest.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\director-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\cast-style-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\keypose-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\drawing-prompts.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\shot-ledger.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\shot-ledger.html",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\66b13a783a4c3849\\review-manifest.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\director-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\cast-style-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\keypose-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\drawing-prompts.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\shot-ledger.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\shot-ledger.html",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\e8c57e7a7a53d2aa\\review-manifest.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\director-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\cast-style-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\keypose-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\drawing-prompts.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\shot-ledger.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\shot-ledger.html",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\0df4fedeba132cec\\review-manifest.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\director-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\cast-style-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\keypose-board.jpg",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\drawing-prompts.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\shot-ledger.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\shot-ledger.html",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\b8-review\\2524e79246d89b47\\review-manifest.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\contact-test-v1.mp4",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\contact-test-v1.srt",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\contact-test-v1.report.json",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\renders\\final\\baal-hanuman-b8-9x16.mp4",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\renders\\final\\baal-hanuman-b8-9x16.srt",
+      "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\renders\\final\\baal-hanuman-b8-9x16.report.json"
+    ],
+    "stage": "film_pending_review",
+    "updated_at": "2026-12-11T08:30:19.713816+00:00",
+    "next": "Review actual encoded motion/contacts, original audio and semantic caption timing. Technical success does not approve the film.",
+    "paid_calls": 0,
+    "production_authorization": {
+      "user_message": "Approved 5s sample and full B8 render",
+      "range": [
+        0.0,
+        56.71
+      ],
+      "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+      "shot_digests": {
+        "S01": "0f933337f80895bc9f7122999d5bb9158dff360753ea22fa534aae49971840f8",
+        "S02": "b5dc06f37d33bfc5a3e931c99f94de9be12fa70e66b39c8493e12abe5e272149",
+        "S03": "4fd278c2e8c8d26975a7094acf2613bcd2f600a8ae50eb5a03c22043b01c2ed8",
+        "S04": "109321322d740cc86d938e2d5157658e2041a14ec4bb04f0dc3dab9e5c33f877",
+        "S05": "a6a0d78e8f98bce6c5cdc0a0a3be99bc9f6bd6546f4160d09aea1a76d3b24a88",
+        "S06": "fa17190cc8a0b30fd1b23973d2ce5cd0b75165a7fa3d90fff04436cfa77002c5"
+      },
+      "recorded_at": "2026-12-11T07:49:12.856004+00:00"
+    }
+  },
+  "updated_at": "2026-12-11T08:30:19.719138+00:00"
+}

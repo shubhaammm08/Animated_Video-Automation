@@ -1,0 +1,168 @@
+[
+ {
+  "t": 0.0,
+  "kind": "curtain",
+  "desc": "s01a curtain opens",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\curtain_swoosh.ogg",
+  "gain_db": -9,
+  "src_kind": "curtain"
+ },
+ {
+  "t": 0.12,
+  "kind": "title",
+  "desc": "s01a title plate ",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\hit_low.ogg",
+  "gain_db": -13,
+  "src_kind": "title"
+ },
+ {
+  "t": 0.25,
+  "kind": "rope_creak",
+  "desc": "s01a hung big_moon",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 4.0,
+  "kind": "cut",
+  "desc": "s01b cut",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_cut.ogg",
+  "gain_db": -15,
+  "src_kind": "cut"
+ },
+ {
+  "t": 4.25,
+  "kind": "rope_creak",
+  "desc": "s01b hung big_moon",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 8.141,
+  "kind": "cut",
+  "desc": "s02a cut",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_cut.ogg",
+  "gain_db": -15,
+  "src_kind": "cut"
+ },
+ {
+  "t": 11.841,
+  "kind": "cut",
+  "desc": "s02b cut",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_cut.ogg",
+  "gain_db": -15,
+  "src_kind": "cut"
+ },
+ {
+  "t": 12.091,
+  "kind": "rope_creak",
+  "desc": "s02b hung herb",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 15.65,
+  "kind": "dissolve",
+  "desc": "s03 dissolve",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\swish_soft.ogg",
+  "gain_db": -19,
+  "src_kind": "dissolve"
+ },
+ {
+  "t": 15.77,
+  "kind": "title",
+  "desc": "s03 title plate ",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\hit_low.ogg",
+  "gain_db": -13,
+  "src_kind": "title"
+ },
+ {
+  "t": 15.9,
+  "kind": "rope_creak",
+  "desc": "s03 hung big_moon",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 22.519,
+  "kind": "slit_riser",
+  "desc": "s04a swell into the slit",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\riser_soft.ogg",
+  "gain_db": -15,
+  "src_kind": "slit_riser"
+ },
+ {
+  "t": 22.519,
+  "kind": "slit",
+  "desc": "s04a slit reveal",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_slit.ogg",
+  "gain_db": -11,
+  "src_kind": "slit"
+ },
+ {
+  "t": 26.319,
+  "kind": "cut",
+  "desc": "s04b cut",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_cut.ogg",
+  "gain_db": -15,
+  "src_kind": "cut"
+ },
+ {
+  "t": 30.596,
+  "kind": "dissolve",
+  "desc": "s05 dissolve",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\swish_soft.ogg",
+  "gain_db": -19,
+  "src_kind": "dissolve"
+ },
+ {
+  "t": 34.396,
+  "kind": "wood_clack",
+  "desc": "s05/hanuman nod",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 38.005,
+  "kind": "cut",
+  "desc": "s06 cut",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\whoosh_cut.ogg",
+  "gain_db": -15,
+  "src_kind": "cut"
+ },
+ {
+  "t": 38.155,
+  "kind": "lesson",
+  "desc": "s06 lesson line",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\gong.ogg",
+  "gain_db": -20,
+  "src_kind": "lesson"
+ },
+ {
+  "t": 39.205,
+  "kind": "wood_clack",
+  "desc": "s06/hanuman nod",
+  "plays": "clack",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\clack_ceramic.ogg",
+  "gain_db": -21,
+  "src_kind": "clack"
+ },
+ {
+  "t": 43.839,
+  "kind": "curtain",
+  "desc": "curtain closes",
+  "file": "c:\\Users\\admin\\Desktop\\Video\\puppet-skill\\assets\\sfx\\curtain_swoosh.ogg",
+  "gain_db": -9,
+  "src_kind": "curtain"
+ }
+]

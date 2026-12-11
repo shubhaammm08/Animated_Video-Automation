@@ -1,0 +1,167 @@
+{
+  "total_duration": 73.97,
+  "master_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "arrogant_sages",
+      "te": "పురాతన దారుకావనంలో, కొందరు మహర్షులు తమ జ్ఞానం, తపోశక్తి పట్ల అమితమైన అహంకారంతో ఉండేవారు.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s01.wav",
+      "vo_start": 0.8,
+      "vo_dur": 7.73,
+      "scene_start": 0.0,
+      "scene_end": 9.93,
+      "scene_dur": 9.93,
+      "subs": [
+        {
+          "start": 0.8,
+          "end": 4.76,
+          "text": "Once, in the ancient Darukavana forest,"
+        },
+        {
+          "start": 4.51,
+          "end": 8.78,
+          "text": "powerful sages grew arrogant about their wisdom and powers."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mysterious_ascetic",
+      "te": "ఒక రోజు, చేతిలో భిక్షాపాత్ర, సాధారణ వస్త్రాలతో ఒక అపరిచిత యోగి నిశ్శబ్దంగా ఆశ్రమంలోకి అడుగుపెట్టాడు.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s02.wav",
+      "vo_start": 10.28,
+      "vo_dur": 8.76,
+      "scene_start": 9.93,
+      "scene_end": 20.34,
+      "scene_dur": 10.41,
+      "subs": [
+        {
+          "start": 10.28,
+          "end": 14.91,
+          "text": "One day, a mysterious ascetic entered their hermitage,"
+        },
+        {
+          "start": 14.66,
+          "end": 19.29,
+          "text": "carrying a begging bowl, walking in silence."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pride_disturbed",
+      "te": "ఆయన్ని ఎవరూ గుర్తుపట్టలేదు. కానీ ఆయన తేజస్సు వారి అహంకారాన్ని కదిలించింది, వారి నమ్మకాలను ప్రశ్నించింది.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s03.wav",
+      "vo_start": 20.69,
+      "vo_dur": 8.9,
+      "scene_start": 20.34,
+      "scene_end": 30.99,
+      "scene_dur": 10.65,
+      "subs": [
+        {
+          "start": 20.69,
+          "end": 24.678,
+          "text": "Nobody recognized him."
+        },
+        {
+          "start": 24.428,
+          "end": 29.84,
+          "text": "Yet his presence disturbed their pride and challenged their beliefs."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "divine_revelation",
+      "te": "అకస్మాత్తుగా, ఆ యోగి తన దివ్య రూపాన్ని ప్రకటించాడు. శిరస్సుపై చంద్రవంక, నుదుటిపై త్రినేత్రం, వెనుక దివ్య త్రిశూలం వెలిగాయి.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s04.wav",
+      "vo_start": 31.34,
+      "vo_dur": 10.75,
+      "scene_start": 30.99,
+      "scene_end": 43.49,
+      "scene_dur": 12.5,
+      "subs": [
+        {
+          "start": 31.34,
+          "end": 36.428,
+          "text": "Suddenly, the ascetic revealed his divine form."
+        },
+        {
+          "start": 36.178,
+          "end": 42.34,
+          "text": "A crescent moon, glowing third eye, and trident emerged."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "bhikshatana_name",
+      "te": "ఆయన మరెవరో కాదు... సాక్షాత్తు పరమశివుని అరుదైన రూపం, భిక్షాటన మూర్తి!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s05.wav",
+      "vo_start": 43.84,
+      "vo_dur": 6.94,
+      "scene_start": 43.49,
+      "scene_end": 52.28,
+      "scene_dur": 8.79,
+      "subs": [
+        {
+          "start": 43.84,
+          "end": 47.213,
+          "text": "He was none other than Lord Shiva..."
+        },
+        {
+          "start": 46.963,
+          "end": 51.03,
+          "text": "in his rare form, Bhikshatana."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "the_lesson",
+      "te": "నిజమైన జ్ఞానం ఎన్నడూ అహంకారాన్ని కలిగించదు. తన అహంకారాన్ని జయించలేని వాడు, లోకాన్ని ఎన్నటికీ జయించలేడు అని మహాదేవుడు బోధించాడు.",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s06.wav",
+      "vo_start": 52.63,
+      "vo_dur": 11.23,
+      "scene_start": 52.28,
+      "scene_end": 65.36,
+      "scene_dur": 13.08,
+      "subs": [
+        {
+          "start": 52.63,
+          "end": 57.934,
+          "text": "True knowledge never creates arrogance."
+        },
+        {
+          "start": 57.684,
+          "end": 64.11,
+          "text": "Who cannot conquer their ego can never conquer the world."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "mahadev_finale",
+      "te": "దివ్య సువర్ణ కాంతిలో మహాదేవుడు ప్రకాశించాడు. హర హర మహాదేవ్!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\tholu-bhikshatana\\assets\\audio\\vo\\s07.wav",
+      "vo_start": 65.71,
+      "vo_dur": 5.86,
+      "scene_start": 65.36,
+      "scene_end": 73.97,
+      "scene_dur": 8.61,
+      "subs": [
+        {
+          "start": 65.71,
+          "end": 69.183,
+          "text": "Lord Shiva stood radiant in divine golden light."
+        },
+        {
+          "start": 68.933,
+          "end": 71.82,
+          "text": "HAR HAR MAHADEV"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HindiSub,Tiro Devanagari Hindi,56,&H00E1F8FF,&H000000FF,&H0004060A,&H80000000,0,0,0,0,100,100,0,0,1,3,2,2,70,70,295,1
+Style: OmTitle,Poppins,56,&H00E1F8FF,&H000000FF,&H0004060A,&H80000000,1,0,0,0,100,100,0,0,1,3,2,8,60,60,245,1
+Style: MahadevTitle,Poppins,72,&H0062CEFF,&H000000FF,&H0004060A,&H80000000,1,0,0,0,100,100,0,0,1,4,2,8,60,60,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.85,0:00:03.12,HindiSub,,0,0,0,,प्राचीन काल की बात है...
+Dialogue: 0,0:00:03.00,0:00:05.26,HindiSub,,0,0,0,,एक घने वन में कुछ
+Dialogue: 0,0:00:05.14,0:00:07.41,HindiSub,,0,0,0,,महान ऋषि तपस्या किया करते
+Dialogue: 0,0:00:07.29,0:00:09.55,HindiSub,,0,0,0,,थे। लेकिन धीरे-धीरे उन्हें अपने
+Dialogue: 0,0:00:09.44,0:00:11.70,HindiSub,,0,0,0,,ज्ञान और शक्तियों पर अहंकार
+Dialogue: 0,0:00:11.58,0:00:12.56,HindiSub,,0,0,0,,हो गया।
+Dialogue: 0,0:00:13.49,0:00:15.78,HindiSub,,0,0,0,,एक दिन... उनके आश्रम में
+Dialogue: 0,0:00:15.66,0:00:17.95,HindiSub,,0,0,0,,एक विचित्र साधु आया। उसके
+Dialogue: 0,0:00:17.84,0:00:20.13,HindiSub,,0,0,0,,हाथ में भिक्षा पात्र था
+Dialogue: 0,0:00:20.01,0:00:22.30,HindiSub,,0,0,0,,और चेहरे पर एक अद्भुत
+Dialogue: 0,0:00:22.18,0:00:24.47,HindiSub,,0,0,0,,शांति। किसी ने नहीं पहचाना
+Dialogue: 0,0:00:24.35,0:00:26.21,HindiSub,,0,0,0,,कि वह कौन था।
+Dialogue: 0,0:00:27.14,0:00:29.45,HindiSub,,0,0,0,,ऋषियों ने उस साधु को
+Dialogue: 0,0:00:29.33,0:00:31.65,HindiSub,,0,0,0,,साधारण समझकर उसका अपमान किया।
+Dialogue: 0,0:00:31.53,0:00:33.84,HindiSub,,0,0,0,,लेकिन वह मौन रहा... क्योंकि
+Dialogue: 0,0:00:33.72,0:00:36.04,HindiSub,,0,0,0,,वह उनके ज्ञान की नहीं,
+Dialogue: 0,0:00:35.92,0:00:38.23,HindiSub,,0,0,0,,उनके अहंकार की परीक्षा लेने
+Dialogue: 0,0:00:38.11,0:00:39.11,HindiSub,,0,0,0,,आया था।
+Dialogue: 0,0:00:40.04,0:00:42.60,HindiSub,,0,0,0,,तभी उस साधु ने अपना
+Dialogue: 0,0:00:42.48,0:00:45.05,HindiSub,,0,0,0,,असली स्वरूप प्रकट किया... जटाओं
+Dialogue: 0,0:00:44.93,0:00:47.49,HindiSub,,0,0,0,,में चंद्रमा, मस्तक पर तीसरा
+Dialogue: 0,0:00:47.37,0:00:49.93,HindiSub,,0,0,0,,नेत्र और हाथ में त्रिशूल...
+Dialogue: 0,0:00:49.81,0:00:52.38,HindiSub,,0,0,0,,वह कोई साधारण साधु नहीं...
+Dialogue: 0,0:00:52.26,0:00:54.82,HindiSub,,0,0,0,,स्वयं भगवान शिव थे! उनका
+Dialogue: 0,0:00:54.70,0:00:57.26,HindiSub,,0,0,0,,यह दुर्लभ स्वरूप भिक्षाटन कहलाता
+Dialogue: 0,0:00:57.14,0:00:57.75,HindiSub,,0,0,0,,है।
+Dialogue: 0,0:00:58.78,0:01:01.25,HindiSub,,0,0,0,,महादेव ने संसार को एक
+Dialogue: 0,0:01:01.13,0:01:03.60,HindiSub,,0,0,0,,गहरा संदेश दिया... सच्चा ज्ञान
+Dialogue: 0,0:01:03.48,0:01:05.94,HindiSub,,0,0,0,,कभी अहंकार नहीं सिखाता। जो
+Dialogue: 0,0:01:05.83,0:01:08.29,HindiSub,,0,0,0,,अपने अहंकार को नहीं जीत
+Dialogue: 0,0:01:08.17,0:01:10.64,HindiSub,,0,0,0,,सकता, वह संसार को कभी
+Dialogue: 0,0:01:10.52,0:01:12.99,HindiSub,,0,0,0,,नहीं जीत सकता। हर हर
+Dialogue: 0,0:01:12.87,0:01:13.46,HindiSub,,0,0,0,,महादेव!
+Dialogue: 1,0:01:03.76,0:01:15.19,OmTitle,,0,0,0,,{\fad(450,0)}॥ ॐ नमः शिवाय ॥
+Dialogue: 1,0:01:03.76,0:01:15.19,MahadevTitle,,0,0,0,,{\fad(450,0)}हर हर महादेव 🔱

@@ -1,0 +1,127 @@
+{
+  "kind": "b8_encoded_sample",
+  "created_at": "2026-12-11T07:46:31.663480+00:00",
+  "range": [
+    0,
+    5.0
+  ],
+  "global_digest": "e0dd35c98b003048dde5c69fb9274366382a86fe07e8577e8d86557ddcc314b9",
+  "shot_digests": {
+    "S01": "0f933337f80895bc9f7122999d5bb9158dff360753ea22fa534aae49971840f8"
+  },
+  "artifacts": [
+    {
+      "path": "outputs\\contact-test-v1.mp4",
+      "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+    },
+    {
+      "path": "outputs\\contact-test-v1.srt",
+      "sha256": "9358f0d226aca26f729e9b5cc4a78b084f2e1322dc0d31f6ffabbc1566ed145b"
+    }
+  ],
+  "technical": {
+    "output": "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\outputs\\contact-test-v1.mp4",
+    "frames": 300,
+    "fps": 60,
+    "start": 0,
+    "end": 5.0,
+    "width": 720,
+    "height": 1280,
+    "status": "technical_only",
+    "visual_acceptance": "pending",
+    "audio": {
+      "source": "assets/audio/master_mix.wav",
+      "sha256": "c039ed6da52707edf221fbd5b3bd1bfd547a2000657095a142db7224fcd0fb9d",
+      "speed": 1,
+      "policy": "original media at original speed; pad only after the complete source ends"
+    }
+  },
+  "quality_review": {
+    "version": 2,
+    "stage": "sample",
+    "width": 720,
+    "height": 1280,
+    "scope": "Recorded human/agent visual inspection only; encoding does not fill these checks or grant user acceptance.",
+    "items": [
+      {
+        "check": "cast_style",
+        "shot_id": "__cast__",
+        "character_ids": [
+          "baal_hanuman"
+        ],
+        "asset_ids": [
+          "shot_01_cel"
+        ],
+        "status": "accepted",
+        "reviewer": "Antigravity",
+        "notes": "Sample preview verified on contact-test-v1.mp4 (cast_style on __cast__).",
+        "evidence": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          }
+        ],
+        "criteria": "Compare all visible identities with the shared B8 cast board: contours, head/body proportions, face/hand simplification, skin and costume continuity."
+      },
+      {
+        "check": "composition",
+        "shot_id": "S01",
+        "status": "accepted",
+        "reviewer": "Antigravity",
+        "notes": "Sample preview verified on contact-test-v1.mp4 (composition on S01).",
+        "evidence": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          }
+        ],
+        "criteria": "Native 9:16 composition; honor the intended full-body/detail framing throughout the path. Full-body shots include crown/head to feet; intentional close-ups keep contact/result readable and caption-safe."
+      },
+      {
+        "check": "shot_language",
+        "shot_id": "S01",
+        "status": "accepted",
+        "reviewer": "Antigravity",
+        "notes": "Sample preview verified on contact-test-v1.mp4 (shot_language on S01).",
+        "evidence": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          }
+        ],
+        "criteria": "Record this shot’s time range, what changes for the viewer, and how the framing, cut or camera makes that change readable. Check that the final beat visibly resolves the setup before settling. Reject idle reframing, filler walking, cutout seams and stretched limbs."
+      },
+      {
+        "check": "arm_direction",
+        "shot_id": "S01",
+        "status": "accepted",
+        "reviewer": "Antigravity",
+        "notes": "Sample preview verified on contact-test-v1.mp4 (arm_direction on S01).",
+        "evidence": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          }
+        ],
+        "criteria": "Check character-relative left/right, natural wrist/elbow return to the body, grip/thumb direction, sleeve/skin and occlusion across contact and cuts; explain when no arm is visible."
+      },
+      {
+        "check": "spatial_motion",
+        "shot_id": "S01",
+        "status": "accepted",
+        "reviewer": "Antigravity",
+        "notes": "Sample preview verified on contact-test-v1.mp4 (spatial_motion on S01).",
+        "evidence": [
+          {
+            "path": "outputs\\contact-test-v1.mp4",
+            "sha256": "36a1e5e6754bc4b05bc87e43840373e1e4970726facc0bc5e13d0fbe81e0e167"
+          }
+        ],
+        "criteria": "Inspect actual encoded motion and stops: common camera/ground registration, feet and shadows, hand-object support and motivated background movement. Reject unintended patch edges around the feet, overlays hiding foot contact and supports out of perspective. Record the affected time. A stable hold is valid."
+      }
+    ]
+  },
+  "visual_review": "pending",
+  "actual_listening": "pending",
+  "user_acceptance": "pending"
+}

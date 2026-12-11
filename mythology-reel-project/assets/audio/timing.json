@@ -1,0 +1,416 @@
+{
+  "total_duration": 35.22,
+  "music_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\music_bed.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook",
+      "hinglish": "Ek din subah, jab Baal Hanuman ko zordaar bhookh lagi...",
+      "words": [
+        {
+          "word": "Ek",
+          "start": 0.35,
+          "end": 0.808
+        },
+        {
+          "word": "din",
+          "start": 0.808,
+          "end": 1.266
+        },
+        {
+          "word": "subah,",
+          "start": 1.266,
+          "end": 1.724
+        },
+        {
+          "word": "jab",
+          "start": 1.724,
+          "end": 2.182
+        },
+        {
+          "word": "Baal",
+          "start": 2.182,
+          "end": 2.64
+        },
+        {
+          "word": "Hanuman",
+          "start": 2.64,
+          "end": 3.098
+        },
+        {
+          "word": "ko",
+          "start": 3.098,
+          "end": 3.556
+        },
+        {
+          "word": "zordaar",
+          "start": 3.556,
+          "end": 4.014
+        },
+        {
+          "word": "bhookh",
+          "start": 4.014,
+          "end": 4.472
+        },
+        {
+          "word": "lagi...",
+          "start": 4.472,
+          "end": 4.93
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\vo\\scene_01_hook.wav",
+      "vo_start": 0.3,
+      "vo_dur": 4.68,
+      "scene_start": 0.0,
+      "scene_end": 5.63,
+      "scene_dur": 5.63
+    },
+    {
+      "id": 2,
+      "name": "sun_fruit",
+      "hinglish": "toh unhone aasmaan mein chamakte hue Suraj ko ek meetha phal samajh liya!",
+      "words": [
+        {
+          "word": "toh",
+          "start": 5.88,
+          "end": 6.301
+        },
+        {
+          "word": "unhone",
+          "start": 6.301,
+          "end": 6.722
+        },
+        {
+          "word": "aasmaan",
+          "start": 6.722,
+          "end": 7.142
+        },
+        {
+          "word": "mein",
+          "start": 7.142,
+          "end": 7.563
+        },
+        {
+          "word": "chamakte",
+          "start": 7.563,
+          "end": 7.984
+        },
+        {
+          "word": "hue",
+          "start": 7.984,
+          "end": 8.405
+        },
+        {
+          "word": "Suraj",
+          "start": 8.405,
+          "end": 8.825
+        },
+        {
+          "word": "ko",
+          "start": 8.825,
+          "end": 9.246
+        },
+        {
+          "word": "ek",
+          "start": 9.246,
+          "end": 9.667
+        },
+        {
+          "word": "meetha",
+          "start": 9.667,
+          "end": 10.088
+        },
+        {
+          "word": "phal",
+          "start": 10.088,
+          "end": 10.508
+        },
+        {
+          "word": "samajh",
+          "start": 10.508,
+          "end": 10.929
+        },
+        {
+          "word": "liya!",
+          "start": 10.929,
+          "end": 11.35
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\vo\\scene_02_sun_fruit.wav",
+      "vo_start": 5.83,
+      "vo_dur": 5.57,
+      "scene_start": 5.63,
+      "scene_end": 12.0,
+      "scene_dur": 6.37
+    },
+    {
+      "id": 3,
+      "name": "leap",
+      "hinglish": "Aur bina soche, woh seedhe aasmaan ki taraf chhalaang laga kar ud chale!",
+      "words": [
+        {
+          "word": "Aur",
+          "start": 12.25,
+          "end": 12.656
+        },
+        {
+          "word": "bina",
+          "start": 12.656,
+          "end": 13.062
+        },
+        {
+          "word": "soche,",
+          "start": 13.062,
+          "end": 13.468
+        },
+        {
+          "word": "woh",
+          "start": 13.468,
+          "end": 13.875
+        },
+        {
+          "word": "seedhe",
+          "start": 13.875,
+          "end": 14.281
+        },
+        {
+          "word": "aasmaan",
+          "start": 14.281,
+          "end": 14.687
+        },
+        {
+          "word": "ki",
+          "start": 14.687,
+          "end": 15.093
+        },
+        {
+          "word": "taraf",
+          "start": 15.093,
+          "end": 15.499
+        },
+        {
+          "word": "chhalaang",
+          "start": 15.499,
+          "end": 15.905
+        },
+        {
+          "word": "laga",
+          "start": 15.905,
+          "end": 16.312
+        },
+        {
+          "word": "kar",
+          "start": 16.312,
+          "end": 16.718
+        },
+        {
+          "word": "ud",
+          "start": 16.718,
+          "end": 17.124
+        },
+        {
+          "word": "chale!",
+          "start": 17.124,
+          "end": 17.53
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\vo\\scene_03_leap.wav",
+      "vo_start": 12.2,
+      "vo_dur": 5.38,
+      "scene_start": 12.0,
+      "scene_end": 18.18,
+      "scene_dur": 6.18
+    },
+    {
+      "id": 4,
+      "name": "darkness",
+      "hinglish": "Jaise hi unhone Suraj ko apne munh mein rakha, poori duniya mein ghana andhera chha gaya!",
+      "words": [
+        {
+          "word": "Jaise",
+          "start": 18.43,
+          "end": 18.817
+        },
+        {
+          "word": "hi",
+          "start": 18.817,
+          "end": 19.204
+        },
+        {
+          "word": "unhone",
+          "start": 19.204,
+          "end": 19.591
+        },
+        {
+          "word": "Suraj",
+          "start": 19.591,
+          "end": 19.977
+        },
+        {
+          "word": "ko",
+          "start": 19.977,
+          "end": 20.364
+        },
+        {
+          "word": "apne",
+          "start": 20.364,
+          "end": 20.751
+        },
+        {
+          "word": "munh",
+          "start": 20.751,
+          "end": 21.138
+        },
+        {
+          "word": "mein",
+          "start": 21.138,
+          "end": 21.525
+        },
+        {
+          "word": "rakha,",
+          "start": 21.525,
+          "end": 21.912
+        },
+        {
+          "word": "poori",
+          "start": 21.912,
+          "end": 22.299
+        },
+        {
+          "word": "duniya",
+          "start": 22.299,
+          "end": 22.686
+        },
+        {
+          "word": "mein",
+          "start": 22.686,
+          "end": 23.072
+        },
+        {
+          "word": "ghana",
+          "start": 23.072,
+          "end": 23.459
+        },
+        {
+          "word": "andhera",
+          "start": 23.459,
+          "end": 23.846
+        },
+        {
+          "word": "chha",
+          "start": 23.846,
+          "end": 24.233
+        },
+        {
+          "word": "gaya!",
+          "start": 24.233,
+          "end": 24.62
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\vo\\scene_04_darkness.wav",
+      "vo_start": 18.38,
+      "vo_dur": 6.29,
+      "scene_start": 18.18,
+      "scene_end": 25.32,
+      "scene_dur": 7.14
+    },
+    {
+      "id": 5,
+      "name": "cta",
+      "hinglish": "Isliye kehte hain, sachchi shakti aur masoomiyat ka koi muqabla nahi! Aisi kahaniyon ke liye follow karein!",
+      "words": [
+        {
+          "word": "Isliye",
+          "start": 25.57,
+          "end": 26.064
+        },
+        {
+          "word": "kehte",
+          "start": 26.064,
+          "end": 26.558
+        },
+        {
+          "word": "hain,",
+          "start": 26.558,
+          "end": 27.052
+        },
+        {
+          "word": "sachchi",
+          "start": 27.052,
+          "end": 27.546
+        },
+        {
+          "word": "shakti",
+          "start": 27.546,
+          "end": 28.041
+        },
+        {
+          "word": "aur",
+          "start": 28.041,
+          "end": 28.535
+        },
+        {
+          "word": "masoomiyat",
+          "start": 28.535,
+          "end": 29.029
+        },
+        {
+          "word": "ka",
+          "start": 29.029,
+          "end": 29.523
+        },
+        {
+          "word": "koi",
+          "start": 29.523,
+          "end": 30.017
+        },
+        {
+          "word": "muqabla",
+          "start": 30.017,
+          "end": 30.511
+        },
+        {
+          "word": "nahi!",
+          "start": 30.511,
+          "end": 31.005
+        },
+        {
+          "word": "Aisi",
+          "start": 31.005,
+          "end": 31.499
+        },
+        {
+          "word": "kahaniyon",
+          "start": 31.499,
+          "end": 31.994
+        },
+        {
+          "word": "ke",
+          "start": 31.994,
+          "end": 32.488
+        },
+        {
+          "word": "liye",
+          "start": 32.488,
+          "end": 32.982
+        },
+        {
+          "word": "follow",
+          "start": 32.982,
+          "end": 33.476
+        },
+        {
+          "word": "karein!",
+          "start": 33.476,
+          "end": 33.97
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-reel-project\\assets\\audio\\vo\\scene_05_cta.wav",
+      "vo_start": 25.52,
+      "vo_dur": 8.5,
+      "scene_start": 25.32,
+      "scene_end": 35.22,
+      "scene_dur": 9.9
+    }
+  ]
+}

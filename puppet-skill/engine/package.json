@@ -1,0 +1,18 @@
+{
+  "name": "puppet-stage-engine",
+  "version": "2.0.0",
+  "private": true,
+  "description": "puppet-stage render engine: plan.json -> silent MP4 / storyboard (headless Chromium + ffmpeg)",
+  "type": "module",
+  "main": "render.mjs",
+  "scripts": {
+    "render": "node render.mjs",
+    "install-browser": "playwright-core install chromium"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

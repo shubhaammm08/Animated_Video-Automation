@@ -1,0 +1,411 @@
+{
+ "title": "Mythology pack 2 sets",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 12,
+ "captions": {
+  "mode": "hindi",
+  "cards": [
+   {
+    "start": 0.15,
+    "end": 1.02,
+    "words": [
+     {
+      "w": "क्षीर",
+      "start": 0.2,
+      "end": 0.423,
+      "accent": true
+     },
+     {
+      "w": "सागर",
+      "start": 0.463,
+      "end": 0.687,
+      "accent": false
+     },
+     {
+      "w": "में",
+      "start": 0.727,
+      "end": 0.95,
+      "accent": false
+     }
+    ]
+   },
+   {
+    "start": 1.04,
+    "end": 2.95,
+    "words": [
+     {
+      "w": "शेषनाग",
+      "start": 1.09,
+      "end": 1.313,
+      "accent": true
+     },
+     {
+      "w": "पर",
+      "start": 1.353,
+      "end": 1.577,
+      "accent": false
+     },
+     {
+      "w": "विष्णु",
+      "start": 1.617,
+      "end": 1.84,
+      "accent": false
+     }
+    ]
+   },
+   {
+    "start": 3.15,
+    "end": 4.02,
+    "words": [
+     {
+      "w": "कैलाश",
+      "start": 3.2,
+      "end": 3.555,
+      "accent": true
+     },
+     {
+      "w": "पर",
+      "start": 3.595,
+      "end": 3.95,
+      "accent": false
+     }
+    ]
+   },
+   {
+    "start": 4.04,
+    "end": 5.95,
+    "words": [
+     {
+      "w": "महादेव",
+      "start": 4.09,
+      "end": 4.313,
+      "accent": true
+     },
+     {
+      "w": "ध्यान",
+      "start": 4.353,
+      "end": 4.577,
+      "accent": false
+     },
+     {
+      "w": "में",
+      "start": 4.617,
+      "end": 4.84,
+      "accent": false
+     }
+    ]
+   },
+   {
+    "start": 6.15,
+    "end": 7.02,
+    "words": [
+     {
+      "w": "द्वार",
+      "start": 6.2,
+      "end": 6.423,
+      "accent": false
+     },
+     {
+      "w": "पर",
+      "start": 6.463,
+      "end": 6.687,
+      "accent": false
+     },
+     {
+      "w": "हनुमान",
+      "start": 6.727,
+      "end": 6.95,
+      "accent": true
+     }
+    ]
+   },
+   {
+    "start": 7.04,
+    "end": 8.95,
+    "words": [
+     {
+      "w": "और",
+      "start": 7.09,
+      "end": 7.247,
+      "accent": false
+     },
+     {
+      "w": "यमराज",
+      "start": 7.287,
+      "end": 7.445,
+      "accent": false
+     },
+     {
+      "w": "आ",
+      "start": 7.485,
+      "end": 7.643,
+      "accent": false
+     },
+     {
+      "w": "पहुँचे",
+      "start": 7.683,
+      "end": 7.84,
+      "accent": true
+     }
+    ]
+   },
+   {
+    "start": 9.15,
+    "end": 10.02,
+    "words": [
+     {
+      "w": "गजेन्द्र",
+      "start": 9.2,
+      "end": 9.555,
+      "accent": true
+     },
+     {
+      "w": "ने",
+      "start": 9.595,
+      "end": 9.95,
+      "accent": false
+     }
+    ]
+   },
+   {
+    "start": 10.04,
+    "end": 11.95,
+    "words": [
+     {
+      "w": "कमल",
+      "start": 10.09,
+      "end": 10.313,
+      "accent": false
+     },
+     {
+      "w": "उठाकर",
+      "start": 10.353,
+      "end": 10.577,
+      "accent": false
+     },
+     {
+      "w": "पुकारा",
+      "start": 10.617,
+      "end": 10.84,
+      "accent": true
+     }
+    ]
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "kshir_sagar",
+   "label": "Kshir Sagar",
+   "start": 0,
+   "end": 3,
+   "sky": "kshir",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "milk_ocean",
+     "y": 0.6
+    },
+    {
+     "piece": "moon",
+     "x": 0.82,
+     "y": 0.13,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "shesh",
+     "type": "sheshnag",
+     "x": 0.5,
+     "y": 0.7,
+     "scale": 0.78
+    },
+    {
+     "id": "vishnu",
+     "type": "vishnu",
+     "x": 0.6,
+     "y": 0.6,
+     "scale": 0.82,
+     "facing": "right",
+     "opts": {
+      "pose": "recline"
+     }
+    },
+    {
+     "id": "lakshmi",
+     "type": "lakshmi",
+     "x": 0.84,
+     "y": 0.63,
+     "scale": 0.7,
+     "facing": "left",
+     "opts": {
+      "pose": "sitg"
+     }
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "title": {
+    "hindi": "क्षीर सागर",
+    "x": 0.5,
+    "y": 0.08,
+    "scale": 0.8
+   }
+  },
+  {
+   "id": "kailash",
+   "label": "Kailash",
+   "start": 3,
+   "end": 6,
+   "sky": "kailash",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "kailash",
+     "y": 0.24
+    },
+    {
+     "piece": "moon",
+     "x": 0.18,
+     "y": 0.12,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "shiva",
+     "type": "shiva",
+     "x": 0.5,
+     "y": 0.8,
+     "scale": 0.92,
+     "opts": {
+      "pose": "meditate"
+     }
+    },
+    {
+     "id": "nandi",
+     "type": "nandi",
+     "x": 0.84,
+     "y": 0.8,
+     "scale": 0.62,
+     "facing": "left"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "title": {
+    "hindi": "कैलाश",
+    "x": 0.5,
+    "y": 0.08,
+    "scale": 0.8
+   }
+  },
+  {
+   "id": "ram_door_yama",
+   "label": "Ram's Door and Yama",
+   "start": 6,
+   "end": 9,
+   "sky": "night",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "palace_door",
+     "x": 0.4
+    },
+    {
+     "piece": "ground_mist",
+     "layer": 2
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman",
+     "type": "hanuman",
+     "x": 0.3,
+     "y": 0.82,
+     "scale": 0.78,
+     "facing": "right"
+    },
+    {
+     "id": "yama",
+     "type": "yama",
+     "rides": "buffalo",
+     "x": 0.8,
+     "y": 0.84,
+     "scale": 0.74,
+     "facing": "left"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "title": {
+    "hindi": "राम का द्वार",
+    "x": 0.5,
+    "y": 0.08,
+    "scale": 0.8
+   }
+  },
+  {
+   "id": "gajendra",
+   "label": "Gajendra Moksha",
+   "start": 9,
+   "end": 12,
+   "sky": "lotus",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "lotus_lake",
+     "y": 0.6
+    },
+    {
+     "piece": "sun",
+     "x": 0.8,
+     "y": 0.14,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "gaja",
+     "type": "gajendra",
+     "x": 0.56,
+     "y": 0.74,
+     "scale": 0.8,
+     "facing": "right"
+    },
+    {
+     "id": "croc",
+     "type": "crocodile",
+     "x": 0.22,
+     "y": 0.68,
+     "scale": 0.82,
+     "facing": "right",
+     "opts": {
+      "bite": true
+     }
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "title": {
+    "hindi": "गजेन्द्र मोक्ष",
+    "x": 0.5,
+    "y": 0.08,
+    "scale": 0.8
+   }
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

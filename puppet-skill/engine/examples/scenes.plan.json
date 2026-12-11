@@ -1,0 +1,486 @@
+{
+ "title": "Mythology pack scenes",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 12,
+ "captions": {
+  "mode": "en_smallcaps",
+  "cards": [
+   {
+    "start": 0.15,
+    "end": 2.95,
+    "words": [
+     {
+      "w": "Fourteen",
+      "start": 0.2,
+      "end": 0.516
+     },
+     {
+      "w": "years",
+      "start": 0.556,
+      "end": 0.872
+     },
+     {
+      "w": "in",
+      "start": 0.912,
+      "end": 1.228
+     },
+     {
+      "w": "the",
+      "start": 1.268,
+      "end": 1.584
+     },
+     {
+      "w": "forest.",
+      "start": 1.624,
+      "end": 1.94
+     }
+    ],
+    "pos": "low"
+   },
+   {
+    "start": 3.15,
+    "end": 5.95,
+    "words": [
+     {
+      "w": "The",
+      "start": 3.2,
+      "end": 3.516
+     },
+     {
+      "w": "king",
+      "start": 3.556,
+      "end": 3.872
+     },
+     {
+      "w": "with",
+      "start": 3.912,
+      "end": 4.228
+     },
+     {
+      "w": "ten",
+      "start": 4.268,
+      "end": 4.584
+     },
+     {
+      "w": "heads.",
+      "start": 4.624,
+      "end": 4.94
+     }
+    ],
+    "pos": "low"
+   },
+   {
+    "start": 6.15,
+    "end": 8.95,
+    "words": [
+     {
+      "w": "He",
+      "start": 6.2,
+      "end": 6.516
+     },
+     {
+      "w": "carried",
+      "start": 6.556,
+      "end": 6.872
+     },
+     {
+      "w": "the",
+      "start": 6.912,
+      "end": 7.228
+     },
+     {
+      "w": "whole",
+      "start": 7.268,
+      "end": 7.584
+     },
+     {
+      "w": "mountain.",
+      "start": 7.624,
+      "end": 7.94
+     }
+    ],
+    "pos": "low"
+   },
+   {
+    "start": 9.15,
+    "end": 11.95,
+    "words": [
+     {
+      "w": "A",
+      "start": 9.2,
+      "end": 9.516
+     },
+     {
+      "w": "bridge",
+      "start": 9.556,
+      "end": 9.872
+     },
+     {
+      "w": "across",
+      "start": 9.912,
+      "end": 10.228
+     },
+     {
+      "w": "the",
+      "start": 10.268,
+      "end": 10.584
+     },
+     {
+      "w": "sea.",
+      "start": 10.624,
+      "end": 10.94
+     }
+    ],
+    "pos": "low"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "ram_ashram",
+   "label": "Ram, Lakshman, Sita",
+   "start": 0,
+   "end": 3,
+   "sky": "amber",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "hills"
+    },
+    {
+     "piece": "banyan",
+     "x": 0.0,
+     "layer": 1,
+     "scale": 1.35
+    },
+    {
+     "piece": "banyan",
+     "x": 1.02,
+     "layer": 1,
+     "scale": 1.2
+    },
+    {
+     "piece": "parnakuti",
+     "x": 0.66,
+     "layer": 1
+    },
+    {
+     "piece": "ground"
+    },
+    {
+     "piece": "flowers",
+     "x": 0.5,
+     "layer": 3
+    },
+    {
+     "piece": "sun",
+     "x": 0.3,
+     "y": 0.14,
+     "hang": true
+    },
+    {
+     "piece": "cloud",
+     "x": 0.76,
+     "y": 0.2
+    }
+   ],
+   "cast": [
+    {
+     "id": "sita",
+     "type": "sita",
+     "x": 0.45,
+     "facing": "right",
+     "scale": 0.86
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 0.2,
+     "facing": "right",
+     "scale": 0.86
+    },
+    {
+     "id": "lakshman",
+     "type": "lakshman",
+     "x": 0.85,
+     "facing": "left",
+     "scale": 0.86
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   }
+  },
+  {
+   "id": "ravan_lanka",
+   "label": "Ravan in Lanka",
+   "start": 3,
+   "end": 6,
+   "sky": "ember",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "lanka_hall"
+    },
+    {
+     "piece": "lanka_throne",
+     "x": 0.5,
+     "layer": 1,
+     "stool": 70
+    },
+    {
+     "piece": "lamp",
+     "x": 0.14,
+     "y": 0.26
+    },
+    {
+     "piece": "lamp",
+     "x": 0.86,
+     "y": 0.26
+    }
+   ],
+   "cast": [
+    {
+     "id": "ravan",
+     "type": "ravan",
+     "x": 0.5,
+     "y": 0.69,
+     "opts": {
+      "pose": "sit"
+     },
+     "scale": 0.86
+    },
+    {
+     "id": "guard1",
+     "type": "rakshasa",
+     "x": 0.08,
+     "facing": "right",
+     "layer": 1,
+     "scale": 0.9
+    },
+    {
+     "id": "guard2",
+     "type": "rakshasa",
+     "x": 0.93,
+     "facing": "left",
+     "layer": 1,
+     "scale": 0.9,
+     "opts": {
+      "held": "spear"
+     }
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amount": 0.03
+   },
+   "title": {
+    "hindi": "लंका",
+    "en": "LANKA",
+    "x": 0.5,
+    "y": 0.08,
+    "scale": 0.8
+   }
+  },
+  {
+   "id": "hanuman_flight",
+   "label": "Hanuman with the mountain",
+   "start": 6,
+   "end": 9,
+   "sky": "night",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "lanka",
+     "x": 0.86
+    },
+    {
+     "piece": "sea",
+     "y": 0.64
+    },
+    {
+     "piece": "moon",
+     "x": 0.2,
+     "y": 0.12,
+     "hang": true
+    },
+    {
+     "piece": "clouds",
+     "count": 3
+    },
+    {
+     "piece": "waves",
+     "y": 0.76,
+     "layer": 3
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman",
+     "type": "hanuman",
+     "x": 0.3,
+     "y": 0.56,
+     "opts": {
+      "pose": "fly",
+      "held": "mountain"
+     },
+     "scale": 0.95,
+     "actions": [
+      {
+       "t": 0,
+       "do": "fly",
+       "to": 0.4,
+       "y": 0.54,
+       "dur": 3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.04
+   }
+  },
+  {
+   "id": "setu",
+   "label": "Ram Setu",
+   "start": 9,
+   "end": 12,
+   "sky": "dusk",
+   "transition_in": "cut",
+   "set": [
+    {
+     "piece": "sea",
+     "y": 0.6
+    },
+    {
+     "piece": "setu"
+    },
+    {
+     "piece": "waves",
+     "y": 0.78,
+     "layer": 3
+    },
+    {
+     "piece": "sun",
+     "x": 0.78,
+     "y": 0.2,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "v1",
+     "type": "vanara",
+     "x": 0.14,
+     "y": 0.64,
+     "scale": 0.78,
+     "opts": {
+      "held": "none"
+     },
+     "actions": [
+      {
+       "t": 0,
+       "do": "walk",
+       "to": 0.3
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "type": "vanara",
+     "x": 0.36,
+     "y": 0.64,
+     "scale": 0.78,
+     "opts": {
+      "fur": "#a8784a"
+     },
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "walk",
+       "to": 0.5
+      }
+     ]
+    },
+    {
+     "id": "v3",
+     "type": "vanara",
+     "x": 0.58,
+     "y": 0.64,
+     "scale": 0.78,
+     "opts": {
+      "held": "none",
+      "fur": "#9a6a40"
+     },
+     "actions": [
+      {
+       "t": 0.1,
+       "do": "walk",
+       "to": 0.72
+      }
+     ]
+    },
+    {
+     "id": "v4",
+     "type": "vanara",
+     "x": 0.8,
+     "y": 0.64,
+     "scale": 0.78,
+     "opts": {
+      "held": "rock"
+     },
+     "actions": [
+      {
+       "t": 0.3,
+       "do": "walk",
+       "to": 0.94
+      }
+     ]
+    },
+    {
+     "id": "v5",
+     "type": "vanara",
+     "x": 0.26,
+     "y": 0.62,
+     "layer": 1,
+     "scale": 0.6,
+     "opts": {
+      "held": "none"
+     },
+     "actions": [
+      {
+       "t": 0,
+       "do": "walk",
+       "to": 0.45
+      }
+     ]
+    },
+    {
+     "id": "v6",
+     "type": "vanara",
+     "x": 0.66,
+     "y": 0.62,
+     "layer": 1,
+     "scale": 0.6,
+     "actions": [
+      {
+       "t": 0.1,
+       "do": "walk",
+       "to": 0.84
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.03
+   }
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

@@ -1,0 +1,12 @@
+Fonts bundled with the puppet-stage engine (all SIL Open Font License 1.1; the licence text is next to each file)
+
+file                             used for                                        authors                                  licence file
+Cormorant.ttf                    small-caps captions, English title lines        The Cormorant Project Authors (Cormorant Garamond)   OFL-Cormorant.txt
+Cinzel-Black.ttf                 captions.font "cinzel"                          The Cinzel Project Authors               OFL-Cinzel.txt
+Nastaliq.ttf                     Urdu captions and title plates                  The Noto Project Authors (Noto Nastaliq Urdu)        OFL-NotoNastaliqUrdu.txt
+TiroDevanagariHindi-Regular.ttf  Hindi captions (captions.mode "hindi")          The Indigo Project Authors (Tiro Typeworks)          OFL-TiroDevanagariHindi.txt
+YatraOne-Regular.ttf             Hindi title plates (title.hindi)                The Yatra Project Authors                OFL-YatraOne.txt
+PoppinsDeva-Bold.ttf             font "sans" for Hindi captions and plates       The Poppins Project Authors (Indian Type Foundry)    OFL-Poppins.txt
+
+Sources: github.com/google/fonts (ofl/cormorantgaramond, ofl/cinzel, ofl/notonastaliqurdu, ofl/tirodevanagarihindi,
+ofl/yatraone, ofl/poppins).

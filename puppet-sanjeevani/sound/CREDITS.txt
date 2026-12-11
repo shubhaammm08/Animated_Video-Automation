@@ -1,0 +1,12 @@
+Sounds in this video
+
+clack_ceramic.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+curtain_swoosh.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+gong.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+hit_low.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+riser_soft.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+swish_soft.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+whoosh_cut.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+whoosh_slit.ogg: CC0 1.0 (bundled, see assets/sfx/CREDITS.txt)
+
+Music: tanpura drone, assets/indian (CC0) (CC0 1.0)

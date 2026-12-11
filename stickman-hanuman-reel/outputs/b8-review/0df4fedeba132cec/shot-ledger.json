@@ -1,0 +1,441 @@
+{
+  "title": "Baal Hanuman & Surya (B8 9:16)",
+  "rules": [
+    "Keep Baal Hanuman's warm brown-tan fur, golden emerald-set mukut, and saffron dhoti consistent across all 6 shots.",
+    "Match bold dark-brown contours and warm painterly cel shading across all scenes.",
+    "Keep 9:16 captions in the lower safe zone (y=1165 at 720x1280)."
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 10.8,
+      "scene": "Dawn temple courtyard",
+      "framing": "Full figure",
+      "information_change": "Establishes Baal Hanuman waking up hungry in the temple courtyard at dawn.",
+      "camera_motivation": "Gentle push-in toward Hanuman's curious upward gaze.",
+      "action": "Baal Hanuman sits on the stone courtyard, rubs his tummy, and looks up.",
+      "reaction": "Curious wide eyes as morning hunger strikes.",
+      "contact_audit": "Hanuman seated firmly on stone tiles; left palm resting on stone floor, right hand on tummy.",
+      "hold_reason": "Establishes Baal Hanuman waking up hungry in the temple courtyard at dawn.",
+      "characters": [
+        "baal_hanuman"
+      ],
+      "keypose_assets": [
+        "shot_01_cel"
+      ],
+      "proposal_composition_asset": "shot_01_bg",
+      "camera": {
+        "start": [
+          0,
+          0,
+          1.0
+        ],
+        "end": [
+          0,
+          -14,
+          1.08
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_01",
+          "asset": "shot_01_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_01",
+          "asset": "shot_01_cel",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 10.8,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 10.8,
+      "end": 20.99,
+      "scene": "Temple terrace overlooking dawn sky",
+      "framing": "Low-angle wide",
+      "information_change": "Reveals the blazing golden sun that Hanuman mistakes for a ripe fruit.",
+      "camera_motivation": "Upward drift emphasizing the giant glowing sun above the spire.",
+      "action": "Hanuman points excitedly toward the golden sun in the sky.",
+      "reaction": "Excited open-mouthed wonder at the 'giant fruit'.",
+      "contact_audit": "Hanuman standing firmly on stone terrace parapet; no floating feet.",
+      "hold_reason": "Reveals the blazing golden sun that Hanuman mistakes for a ripe fruit.",
+      "characters": [
+        "baal_hanuman"
+      ],
+      "keypose_assets": [
+        "shot_02_cel"
+      ],
+      "proposal_composition_asset": "shot_02_bg",
+      "camera": {
+        "start": [
+          0,
+          12,
+          1.02
+        ],
+        "end": [
+          0,
+          -16,
+          1.1
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_02",
+          "asset": "shot_02_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_02",
+          "asset": "shot_02_cel",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 10.19,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 20.99,
+      "end": 30.45,
+      "scene": "Golden-orange cloud sky",
+      "framing": "Dynamic low-angle action",
+      "information_change": "Hanuman launches himself into the sky toward the sun.",
+      "camera_motivation": "Upward tracking zoom following Hanuman's leap.",
+      "action": "Hanuman soars upward through painted clouds with speed lines.",
+      "reaction": "Determined joyful leap toward the sun.",
+      "contact_audit": "Mid-air leap; no ground contact, wind trails surround body.",
+      "hold_reason": "Hanuman launches himself into the sky toward the sun.",
+      "characters": [
+        "baal_hanuman"
+      ],
+      "keypose_assets": [
+        "shot_03_cel"
+      ],
+      "proposal_composition_asset": "shot_03_bg",
+      "camera": {
+        "start": [
+          0,
+          18,
+          1.04
+        ],
+        "end": [
+          0,
+          -18,
+          1.12
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_03",
+          "asset": "shot_03_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_03",
+          "asset": "shot_03_cel",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 9.46,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start": 30.45,
+      "end": 38.38,
+      "scene": "High clouds mid-air",
+      "framing": "Close-up",
+      "information_change": "Hanuman catches and holds the glowing sun inside his puffed cheeks.",
+      "camera_motivation": "Dramatic close-up push-in on glowing cheeks.",
+      "action": "Hanuman holds the sun in his mouth as golden light radiates from his cheeks.",
+      "reaction": "Playful, wide-eyed innocence with puffed cheeks.",
+      "contact_audit": "Mid-air close-up; no external prop contact.",
+      "hold_reason": "Hanuman catches and holds the glowing sun inside his puffed cheeks.",
+      "characters": [
+        "baal_hanuman"
+      ],
+      "keypose_assets": [
+        "shot_04_cel"
+      ],
+      "proposal_composition_asset": "shot_04_bg",
+      "camera": {
+        "start": [
+          0,
+          0,
+          1.02
+        ],
+        "end": [
+          0,
+          -8,
+          1.1
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_04",
+          "asset": "shot_04_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_04",
+          "asset": "shot_04_cel",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 7.93,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "start": 38.38,
+      "end": 44.97,
+      "scene": "Ancient river valley under eclipse",
+      "framing": "Wide establishing",
+      "information_change": "Shows the entire world plunged into sudden eclipse darkness.",
+      "camera_motivation": "Slow horizontal pan across the darkened temple valley and diyas.",
+      "action": "Black eclipsed sun ring hangs over starry sky while clay diyas glow below.",
+      "reaction": "Quiet cosmic awe across the darkened landscape.",
+      "contact_audit": "Landscape establishing shot; no characters on screen.",
+      "hold_reason": "Shows the entire world plunged into sudden eclipse darkness.",
+      "characters": [],
+      "keypose_assets": [],
+      "proposal_composition_asset": "shot_05_bg",
+      "camera": {
+        "start": [
+          -18,
+          0,
+          1.06
+        ],
+        "end": [
+          18,
+          0,
+          1.06
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_05",
+          "asset": "shot_05_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_05",
+          "asset": "fg_eclipse_stars",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 6.59,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "start": 44.97,
+      "end": 56.71,
+      "scene": "Parting golden clouds",
+      "framing": "Medium-full hero shot",
+      "information_change": "Concludes with the moral of pure strength and innocence.",
+      "camera_motivation": "Serene pull-back revealing radiant sunbeams behind Hanuman.",
+      "action": "Hanuman floats serenely with outstretched hands and a gentle smile.",
+      "reaction": "Warm, peaceful smile as golden light returns.",
+      "contact_audit": "Mid-air floating pose; balanced arms and tail.",
+      "hold_reason": "Concludes with the moral of pure strength and innocence.",
+      "characters": [
+        "baal_hanuman"
+      ],
+      "keypose_assets": [
+        "shot_06_cel"
+      ],
+      "proposal_composition_asset": "shot_06_bg",
+      "camera": {
+        "start": [
+          0,
+          -10,
+          1.1
+        ],
+        "end": [
+          0,
+          0,
+          1.01
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg_06",
+          "asset": "shot_06_bg",
+          "depth": 0.85,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720
+        },
+        {
+          "id": "fg_06",
+          "asset": "shot_06_cel",
+          "depth": 1.0,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "x": 360,
+          "y": 640,
+          "width": 720,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 360,
+              "y": 640
+            },
+            {
+              "t": 11.74,
+              "x": 360,
+              "y": 616
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "id": "baal_hanuman",
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "references": [
+        "assets/characters/hanuman_ref.png"
+      ]
+    }
+  ],
+  "warnings": []
+}

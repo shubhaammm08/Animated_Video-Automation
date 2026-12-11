@@ -1,0 +1,47 @@
+Sound effects bundled with puppet-stage
+
+Every file in this folder is a real recorded sound released under CC0 1.0 (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+CC0 needs no credit. We credit the makers anyway.
+The files were trimmed, peak-normalised and converted to OGG from the originals; nothing else was changed.
+They were taken from our own CC0 libraries (the sound-effects and ghost-editor skills), where each licence was checked on the sound's page.
+
+file                 used for                                   original                          maker            source
+curtain_swoosh.ogg   curtain opening and closing                "swoosh"                          Shinplaster      https://freesound.org/people/Shinplaster/sounds/264777/
+whoosh_cut.ogg       hard cuts                                  "broomstick whoosh 3 quiet"       Sadiquecat       https://freesound.org/people/Sadiquecat/sounds/816262/
+swish_soft.ogg       dissolves, big arm moves                   "swoosh"                          Halgrimm         https://freesound.org/people/Halgrimm/sounds/169867/
+whoosh_slit.ogg      the light-slit reveal                      "woosh"                           florianreichelt  https://freesound.org/people/florianreichelt/sounds/683096/
+riser_soft.ogg       the swell into the slit                    "Movie Short Swell"               jordivburgel     https://freesound.org/people/jordivburgel/sounds/218354/
+hit_low.ogg          title plates                               "Dramatic Hit"                    qubodup          https://freesound.org/people/qubodup/sounds/222517/
+chop.ogg             strikes                                    "fast simple chop 5"              dave.des         https://freesound.org/people/dave.des/sounds/127197/
+thud_soft.ogg        falls, landings                            "impactSoft_heavy_000" (Impact Sounds) Kenney      https://kenney.nl/assets/impact-sounds
+boom_deep.ogg        first blow of a battle                     "Deep Boom"                       Za-Games         https://freesound.org/people/Za-Games/sounds/539968/
+gong.ogg             the lesson line                            "gong-013.wav"                    rabban625        https://freesound.org/people/rabban625/sounds/436486/
+clack_ceramic.ogg    joint clacks until a wood clack is added   "Ceramic clack / glass hit"       SamsterBirdies   https://freesound.org/people/SamsterBirdies/sounds/745291/
+horse_whinny_foxen10.ogg   horse rears (hooves cut, starts on the whinny)   "Horse_Whinny.wav"                foxen10          https://freesound.org/people/foxen10/sounds/149024/
+horse_whinny_short.ogg     short horse call                    "Horse"                           poodaddy69       https://freesound.org/people/poodaddy69/sounds/521246/
+elephant_trumpet_djones.ogg elephant trunk swing               "Elephant Trumpets Growls.flac"   D.jones          https://freesound.org/people/D.jones/sounds/527845/
+rain_heavy_short.ogg       rain bed (kind rain)                "Heavy Rain Short"                presidentevil4zombie https://freesound.org/people/presidentevil4zombie/sounds/241195/
+rain_and_wind.ogg          rain + wind bed; storm_wind falls back to rain   "Heavy Rain & Wind.aif"  jackcursham  https://freesound.org/people/jackcursham/sounds/467326/
+thunder_rumble.ogg         thunder on the storm word           "Thunder rumbling, underwater, outdoors" carroll27  https://freesound.org/people/carroll27/sounds/151854/
+thunder_storm.ogg          long thunder roll                   "Thunder Storm.wav"               beanogreen       https://freesound.org/people/beanogreen/sounds/613973/
+(The 7 files above were added 2026-12-04 from Freesound's HQ previews; CC0 checked on each page that day.)
+
+Not bundled yet (no CC0 file in our libraries): wood clack, cloth swish, rope creak, real low drums, fire crackle, war horn, sword.
+(Storm wind now falls back to the rain + wind bed.)
+Until a file is added, a kind plays its "fallback" from sfx_map.json, a real recording that is close (wood clack ->
+the ceramic clack above, a 55 ms clack like a wood hit; rope creak -> the clack, the sound of the puppet's own joints;
+drums -> the deep boom; sword -> the chop; cloth -> the swish). SOUND.md marks every stand-in. Fire has no stand-in:
+fire cues stay SILENT and qa_score.py FAILS until a fire file is added.
+
+CC0 files that fit these kinds (checked CC0 on Openverse, 2026-12-04; download only after the user says yes):
+  wood_clack        freesound 218460 "Wood block hit" (thomasjaunism), 670316 "Wood Knock Clean Close" (Geoff-Bremner-Audio)
+  drums_low         freesound 274223 "War Drum Loop" (PearceWilsonKing)
+  rope_creak        freesound 274800 "hanging1.wav" (jameswrowles)
+Add one: put a CC0 file named <kind>_<anything>.ogg in this folder (kinds are in sfx_map.json) and add a line above.
+Never add Mixkit, Pixabay or other "free but no redistribution" files here: they may be used in a video, not shipped inside a skill.
+
+Indian instruments (CC0, same rules) live in assets/indian/ with their own CREDITS.txt; sfx_map.json plays them as
+the kinds drone_tanpura, drone_harmonium, bansuri, sarangi, sitar, conch, conch_dark, bell, dhol, tabla and ghungroo.
+
+Music is never bundled. Use a track the user gives or downloads (for example from Mixkit) and name it in the film's SOUND.md.

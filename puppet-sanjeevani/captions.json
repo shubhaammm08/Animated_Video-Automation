@@ -1,0 +1,707 @@
+{
+ "mode": "hindi",
+ "cards": [
+  {
+   "start": 0.36,
+   "end": 1.667,
+   "words": [
+    {
+     "w": "लंका",
+     "start": 0.36,
+     "end": 0.843,
+     "accent": false
+    },
+    {
+     "w": "के",
+     "start": 0.843,
+     "end": 1.07,
+     "accent": false
+    },
+    {
+     "w": "युद्ध",
+     "start": 1.07,
+     "end": 1.383,
+     "accent": true
+    },
+    {
+     "w": "में",
+     "start": 1.439,
+     "end": 1.667,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 1.667,
+   "end": 3.059,
+   "words": [
+    {
+     "w": "जब",
+     "start": 1.667,
+     "end": 1.979,
+     "accent": false
+    },
+    {
+     "w": "लक्ष्मण",
+     "start": 1.979,
+     "end": 2.561,
+     "accent": true
+    },
+    {
+     "w": "शक्ति",
+     "start": 2.576,
+     "end": 3.059,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 3.059,
+   "end": 3.641,
+   "words": [
+    {
+     "w": "बाण",
+     "start": 3.059,
+     "end": 3.4,
+     "accent": true
+    },
+    {
+     "w": "से",
+     "start": 3.4,
+     "end": 3.641,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 3.641,
+   "end": 4.805,
+   "words": [
+    {
+     "w": "मूर्छित",
+     "start": 3.641,
+     "end": 4.223,
+     "accent": true
+    },
+    {
+     "w": "हो",
+     "start": 4.223,
+     "end": 4.422,
+     "accent": false
+    },
+    {
+     "w": "गए",
+     "start": 4.422,
+     "end": 4.777,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 5.005,
+   "end": 6.297,
+   "words": [
+    {
+     "w": "तब",
+     "start": 5.005,
+     "end": 5.317,
+     "accent": false
+    },
+    {
+     "w": "भोर",
+     "start": 5.317,
+     "end": 5.644,
+     "accent": false
+    },
+    {
+     "w": "से",
+     "start": 5.644,
+     "end": 5.871,
+     "accent": false
+    },
+    {
+     "w": "पहले",
+     "start": 5.871,
+     "end": 6.297,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 6.297,
+   "end": 8.336,
+   "words": [
+    {
+     "w": "समय",
+     "start": 6.297,
+     "end": 6.723,
+     "accent": false
+    },
+    {
+     "w": "बहुत",
+     "start": 6.723,
+     "end": 7.15,
+     "accent": true
+    },
+    {
+     "w": "कम",
+     "start": 7.192,
+     "end": 7.405,
+     "accent": false
+    },
+    {
+     "w": "था",
+     "start": 7.405,
+     "end": 7.746,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 8.536,
+   "end": 10.296,
+   "words": [
+    {
+     "w": "वैद्य",
+     "start": 8.536,
+     "end": 9.047,
+     "accent": false
+    },
+    {
+     "w": "सुषेण",
+     "start": 9.047,
+     "end": 9.573,
+     "accent": true
+    },
+    {
+     "w": "ने",
+     "start": 9.573,
+     "end": 9.757,
+     "accent": false
+    },
+    {
+     "w": "कहा",
+     "start": 9.757,
+     "end": 10.184,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 10.496,
+   "end": 12.47,
+   "words": [
+    {
+     "w": "केवल",
+     "start": 10.496,
+     "end": 10.936,
+     "accent": false
+    },
+    {
+     "w": "हिमालय",
+     "start": 10.936,
+     "end": 11.49,
+     "accent": false
+    },
+    {
+     "w": "की",
+     "start": 11.505,
+     "end": 11.675,
+     "accent": false
+    },
+    {
+     "w": "संजीवनी",
+     "start": 11.675,
+     "end": 12.47,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 12.513,
+   "end": 14.019,
+   "words": [
+    {
+     "w": "बूटी",
+     "start": 12.513,
+     "end": 12.925,
+     "accent": false
+    },
+    {
+     "w": "ही",
+     "start": 12.968,
+     "end": 13.152,
+     "accent": false
+    },
+    {
+     "w": "उनके",
+     "start": 13.238,
+     "end": 13.635,
+     "accent": false
+    },
+    {
+     "w": "प्राण",
+     "start": 13.635,
+     "end": 14.019,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 14.033,
+   "end": 15.845,
+   "words": [
+    {
+     "w": "बचा",
+     "start": 14.033,
+     "end": 14.402,
+     "accent": false
+    },
+    {
+     "w": "सकती",
+     "start": 14.402,
+     "end": 14.899,
+     "accent": true
+    },
+    {
+     "w": "है",
+     "start": 14.899,
+     "end": 15.255,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 16.045,
+   "end": 17.863,
+   "words": [
+    {
+     "w": "यह",
+     "start": 16.045,
+     "end": 16.343,
+     "accent": false
+    },
+    {
+     "w": "सुनते",
+     "start": 16.343,
+     "end": 16.854,
+     "accent": false
+    },
+    {
+     "w": "ही",
+     "start": 16.854,
+     "end": 17.039,
+     "accent": false
+    },
+    {
+     "w": "पवनपुत्र",
+     "start": 17.039,
+     "end": 17.863,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 17.863,
+   "end": 19.994,
+   "words": [
+    {
+     "w": "हनुमान",
+     "start": 17.863,
+     "end": 18.516,
+     "accent": true
+    },
+    {
+     "w": "महासागर",
+     "start": 18.516,
+     "end": 19.354,
+     "accent": false
+    },
+    {
+     "w": "पार",
+     "start": 19.354,
+     "end": 19.724,
+     "accent": false
+    },
+    {
+     "w": "कर",
+     "start": 19.724,
+     "end": 19.994,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 19.994,
+   "end": 21.3,
+   "words": [
+    {
+     "w": "द्रोणगिरि",
+     "start": 19.994,
+     "end": 20.59,
+     "accent": true
+    },
+    {
+     "w": "पर्वत",
+     "start": 20.619,
+     "end": 21.059,
+     "accent": false
+    },
+    {
+     "w": "पर",
+     "start": 21.059,
+     "end": 21.3,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 21.3,
+   "end": 22.714,
+   "words": [
+    {
+     "w": "जा",
+     "start": 21.3,
+     "end": 21.499,
+     "accent": false
+    },
+    {
+     "w": "पहुँचे",
+     "start": 21.514,
+     "end": 22.124,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 22.914,
+   "end": 24.718,
+   "words": [
+    {
+     "w": "जब",
+     "start": 22.914,
+     "end": 23.269,
+     "accent": false
+    },
+    {
+     "w": "वे",
+     "start": 23.269,
+     "end": 23.51,
+     "accent": false
+    },
+    {
+     "w": "औषधि",
+     "start": 23.581,
+     "end": 24.121,
+     "accent": false
+    },
+    {
+     "w": "पहचान",
+     "start": 24.121,
+     "end": 24.718,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 24.718,
+   "end": 25.414,
+   "words": [
+    {
+     "w": "न",
+     "start": 24.718,
+     "end": 24.931,
+     "accent": false
+    },
+    {
+     "w": "पाए",
+     "start": 24.931,
+     "end": 25.414,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 25.57,
+   "end": 27.388,
+   "words": [
+    {
+     "w": "तो",
+     "start": 25.57,
+     "end": 25.84,
+     "accent": false
+    },
+    {
+     "w": "उन्होंने",
+     "start": 25.84,
+     "end": 26.394,
+     "accent": false
+    },
+    {
+     "w": "पूरा",
+     "start": 26.408,
+     "end": 26.848,
+     "accent": false
+    },
+    {
+     "w": "द्रोणगिरि",
+     "start": 26.848,
+     "end": 27.388,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "start": 27.417,
+   "end": 28.61,
+   "words": [
+    {
+     "w": "पर्वत",
+     "start": 27.417,
+     "end": 27.885,
+     "accent": true
+    },
+    {
+     "w": "ही",
+     "start": 27.885,
+     "end": 28.113,
+     "accent": false
+    },
+    {
+     "w": "अपनी",
+     "start": 28.155,
+     "end": 28.61,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 28.624,
+   "end": 30.791,
+   "words": [
+    {
+     "w": "हथेली",
+     "start": 28.624,
+     "end": 29.178,
+     "accent": true
+    },
+    {
+     "w": "पर",
+     "start": 29.192,
+     "end": 29.391,
+     "accent": false
+    },
+    {
+     "w": "उठा",
+     "start": 29.434,
+     "end": 29.817,
+     "accent": false
+    },
+    {
+     "w": "लिया",
+     "start": 29.817,
+     "end": 30.201,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 30.991,
+   "end": 31.985,
+   "words": [
+    {
+     "w": "सूर्योदय",
+     "start": 30.991,
+     "end": 31.758,
+     "accent": true
+    },
+    {
+     "w": "से",
+     "start": 31.758,
+     "end": 31.985,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 31.985,
+   "end": 34.157,
+   "words": [
+    {
+     "w": "पहले",
+     "start": 31.985,
+     "end": 32.44,
+     "accent": false
+    },
+    {
+     "w": "ही",
+     "start": 32.454,
+     "end": 32.624,
+     "accent": false
+    },
+    {
+     "w": "संजीवनी",
+     "start": 32.624,
+     "end": 33.42,
+     "accent": true
+    },
+    {
+     "w": "पहुँची",
+     "start": 33.42,
+     "end": 34.031,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 34.357,
+   "end": 35.991,
+   "words": [
+    {
+     "w": "और",
+     "start": 34.357,
+     "end": 34.57,
+     "accent": false
+    },
+    {
+     "w": "लक्ष्मण",
+     "start": 34.57,
+     "end": 35.153,
+     "accent": true
+    },
+    {
+     "w": "पुनः",
+     "start": 35.181,
+     "end": 35.55,
+     "accent": false
+    },
+    {
+     "w": "स्वस्थ",
+     "start": 35.55,
+     "end": 35.991,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 36.019,
+   "end": 38.2,
+   "words": [
+    {
+     "w": "होकर",
+     "start": 36.019,
+     "end": 36.488,
+     "accent": true
+    },
+    {
+     "w": "उठ",
+     "start": 36.573,
+     "end": 36.744,
+     "accent": false
+    },
+    {
+     "w": "खड़े",
+     "start": 36.8,
+     "end": 37.212,
+     "accent": false
+    },
+    {
+     "w": "हुए",
+     "start": 37.212,
+     "end": 37.61,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 38.4,
+   "end": 39.465,
+   "words": [
+    {
+     "w": "सच्ची",
+     "start": 38.4,
+     "end": 38.925,
+     "accent": true
+    },
+    {
+     "w": "भक्ति",
+     "start": 38.925,
+     "end": 39.465,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 39.479,
+   "end": 41.042,
+   "words": [
+    {
+     "w": "और",
+     "start": 39.479,
+     "end": 39.735,
+     "accent": false
+    },
+    {
+     "w": "संकल्प",
+     "start": 39.735,
+     "end": 40.36,
+     "accent": true
+    },
+    {
+     "w": "के",
+     "start": 40.374,
+     "end": 40.573,
+     "accent": false
+    },
+    {
+     "w": "आगे",
+     "start": 40.658,
+     "end": 41.042,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 41.042,
+   "end": 42.249,
+   "words": [
+    {
+     "w": "कोई",
+     "start": 41.042,
+     "end": 41.397,
+     "accent": false
+    },
+    {
+     "w": "पर्वत",
+     "start": 41.425,
+     "end": 41.908,
+     "accent": true
+    },
+    {
+     "w": "बड़ा",
+     "start": 41.908,
+     "end": 42.249,
+     "accent": false
+    }
+   ]
+  },
+  {
+   "start": 42.249,
+   "end": 43.859,
+   "words": [
+    {
+     "w": "नहीं",
+     "start": 42.249,
+     "end": 42.576,
+     "accent": true
+    },
+    {
+     "w": "होता",
+     "start": 42.576,
+     "end": 43.059,
+     "accent": false
+    }
+   ]
+  }
+ ]
+}

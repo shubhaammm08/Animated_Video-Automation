@@ -1,0 +1,321 @@
+{
+ "_about": "Sound kinds used by scripts/sfx_cues.py. Every bundled file is CC0 (assets/sfx/CREDITS.txt; the Indian instruments in ../indian/ are listed in assets/indian/CREDITS.txt). files are relative to this folder. gain_db is the level of the file in the mix before mastering (one-shots: relative to the file as it is, peak-normalised; beds, and kinds with norm: true, relative to the file first set to -23 LUFS, a one-shot measured over the part that plays, so takes of different loudness play alike); lead is how many seconds before the cue the sound starts (a cut whoosh starts 2 frames early; the conch call opens with ~0.95 s of breath, so it leads by 0.95 s and the call itself lands on the cue). trim cuts a one-shot to that many seconds (a cue's end cuts it sooner) with a fade_out (default 0.15 s); fade_in brings it in softly. bed: true loops the file from the cue to its end and dips 6 dB under the voice; duck: true makes a one-shot (a music phrase) dip under the voice the same way. fallback: the kinds to play, in order, while this kind has no file (a stand-in, marked in SOUND.md). A cue with no file and no fallback is SILENT and qa_score.py fails the film. To fill a kind, drop a CC0 file named <kind>_anything.ogg|wav|mp3 into this folder (or pass --extra with your own map) and add it to CREDITS.txt. Indian kinds (beds drone_tanpura, drone_harmonium; music phrases bansuri, sarangi, sitar; moments conch, conch_dark, bell, dhol, tabla, ghungroo) are never placed automatically: write them as cues in the plan (a shot's sfx list or the top-level sfx.cues) or swap a planned kind (sfx.swap {\"title\": \"sitar\", \"lesson\": \"bell\"}). Their levels are the ones settled in the Sanjeevani film (tanpura bed -34 LUFS before mastering, harmonium -35, bansuri and sarangi phrases -32).",
+ "curtain": {
+  "files": [
+   "curtain_swoosh.ogg"
+  ],
+  "gain_db": -9,
+  "lead": 0,
+  "what": "long low swoosh for the curtain opening and closing"
+ },
+ "cut": {
+  "files": [
+   "whoosh_cut.ogg"
+  ],
+  "gain_db": -15,
+  "lead": 0.07,
+  "what": "short soft whoosh on a hard cut"
+ },
+ "dissolve": {
+  "files": [
+   "swish_soft.ogg"
+  ],
+  "gain_db": -19,
+  "lead": 0.35,
+  "trim": 1.1,
+  "what": "very soft swish under a dissolve"
+ },
+ "slit_riser": {
+  "files": [
+   "riser_soft.ogg"
+  ],
+  "gain_db": -15,
+  "lead": 0,
+  "ends_on_cue": true,
+  "what": "short swell that ends on the slit reveal"
+ },
+ "slit": {
+  "files": [
+   "whoosh_slit.ogg"
+  ],
+  "gain_db": -11,
+  "lead": 0.05,
+  "what": "whoosh as the light slit opens"
+ },
+ "title": {
+  "files": [
+   "hit_low.ogg"
+  ],
+  "gain_db": -13,
+  "lead": 0,
+  "trim": 2.5,
+  "what": "deep hit when a title plate lands"
+ },
+ "swish": {
+  "files": [
+   "swish_soft.ogg"
+  ],
+  "gain_db": -24,
+  "lead": 0.1,
+  "trim": 0.7,
+  "what": "small swish on a big arm move (stand-in for a cloth swish)"
+ },
+ "strike": {
+  "files": [
+   "chop.ogg"
+  ],
+  "gain_db": -17,
+  "lead": 0.05,
+  "what": "fast air chop on a strike"
+ },
+ "thud": {
+  "files": [
+   "thud_soft.ogg"
+  ],
+  "gain_db": -15,
+  "lead": 0,
+  "what": "soft heavy thud: a fall, a landing, a heavy step"
+ },
+ "battle_low": {
+  "files": [
+   "boom_deep.ogg"
+  ],
+  "gain_db": -17,
+  "lead": 0,
+  "what": "deep boom under the first blow of a battle shot (not a drum)"
+ },
+ "lesson": {
+  "files": [
+   "gong.ogg"
+  ],
+  "gain_db": -20,
+  "lead": 0,
+  "what": "soft gong under the lesson line"
+ },
+ "clack": {
+  "files": [
+   "clack_ceramic.ogg"
+  ],
+  "gain_db": -21,
+  "lead": 0,
+  "what": "short real clack (ceramic, CC0): the stand-in for a wood clack"
+ },
+ "wood_clack": {
+  "files": [],
+  "gain_db": -18,
+  "lead": 0,
+  "what": "real wood clack of a puppet joint or rod",
+  "fallback": [
+   "clack"
+  ]
+ },
+ "cloth_swish": {
+  "files": [],
+  "gain_db": -20,
+  "lead": 0.05,
+  "what": "real cloth swish",
+  "fallback": [
+   "swish"
+  ]
+ },
+ "rope_creak": {
+  "files": [],
+  "gain_db": -22,
+  "lead": 0,
+  "what": "rope creak when a hung prop appears",
+  "fallback": [
+   "wood_clack"
+  ]
+ },
+ "horse_whinny": {
+  "files": [],
+  "gain_db": -16,
+  "lead": 0,
+  "what": "horse whinny on rear",
+  "fallback": [
+   "wood_clack"
+  ]
+ },
+ "elephant_trumpet": {
+  "files": [],
+  "gain_db": -24,
+  "lead": 0,
+  "what": "elephant trumpet on trunk_swing",
+  "fallback": [
+   "wood_clack"
+  ]
+ },
+ "drums_low": {
+  "files": [],
+  "gain_db": -18,
+  "lead": 0,
+  "what": "real low drum hits in battle shots",
+  "fallback": [
+   "battle_low"
+  ]
+ },
+ "rain": {
+  "files": [],
+  "gain_db": -7,
+  "bed": true,
+  "what": "rain bed for storm shots",
+  "fallback": [
+   "storm_wind"
+  ]
+ },
+ "thunder": {
+  "files": [],
+  "gain_db": -10,
+  "lead": 0,
+  "what": "thunder on the storm word",
+  "fallback": [
+   "battle_low"
+  ],
+  "trim": 3
+ },
+ "storm_wind": {
+  "files": [],
+  "gain_db": -6,
+  "bed": true,
+  "what": "storm wind bed under night shots with hung clouds",
+  "fallback": [
+   "rain"
+  ]
+ },
+ "fire_crackle": {
+  "files": [],
+  "gain_db": -10,
+  "bed": true,
+  "what": "fire crackle bed under shots with fire pieces"
+ },
+ "war_horn": {
+  "files": [],
+  "gain_db": -22,
+  "lead": 0,
+  "what": "distant war horn as an army appears",
+  "fallback": [
+   "battle_low"
+  ]
+ },
+ "sword": {
+  "files": [],
+  "gain_db": -19,
+  "lead": 0,
+  "what": "metal sword slash on a strike",
+  "fallback": [
+   "strike"
+  ]
+ },
+ "drone_tanpura": {
+  "files": [
+   "../indian/drone_tanpura_a.ogg",
+   "../indian/drone_tanpura_b.ogg"
+  ],
+  "gain_db": -11,
+  "bed": true,
+  "what": "tanpura drone bed: calm, constant; under a whole film or a scene (cue with an end)"
+ },
+ "drone_harmonium": {
+  "files": [
+   "../indian/drone_harmonium.ogg"
+  ],
+  "gain_db": -12,
+  "bed": true,
+  "what": "warm harmonium drone bed: dawn, a court, prayer (cue with an end)"
+ },
+ "bansuri": {
+  "files": [
+   "../indian/bansuri_phrases.ogg",
+   "../indian/bansuri_low.ogg"
+  ],
+  "gain_db": -9,
+  "norm": true,
+  "duck": true,
+  "lead": 0,
+  "trim": 8,
+  "fade_in": 0.8,
+  "fade_out": 1.2,
+  "what": "bansuri flute phrase: a flight, night, Krishna, the moral line (up to 8 s; a cue end stops it sooner)"
+ },
+ "sarangi": {
+  "files": [
+   "../indian/sarangi_phrase.ogg"
+  ],
+  "gain_db": -9,
+  "norm": true,
+  "duck": true,
+  "lead": 0,
+  "trim": 8,
+  "fade_in": 0.8,
+  "fade_out": 1.6,
+  "what": "sarangi phrase: grief, parting (up to 8 s)"
+ },
+ "sitar": {
+  "files": [
+   "../indian/sitar_pluck.ogg"
+  ],
+  "gain_db": -21,
+  "lead": 0,
+  "what": "one sitar pluck: a title plate in a mythology film (sfx.swap {\"title\": \"sitar\"})"
+ },
+ "conch": {
+  "files": [
+   "../indian/conch_call.ogg"
+  ],
+  "gain_db": -23,
+  "lead": 0.95,
+  "trim": 3,
+  "what": "conch call: a god arrives, a war begins, dawn (the call lands on the cue)"
+ },
+ "conch_dark": {
+  "files": [
+   "../indian/conch_dark.ogg"
+  ],
+  "gain_db": -25,
+  "lead": 0,
+  "trim": 3,
+  "what": "dark conch: an omen, a demon arrives"
+ },
+ "bell": {
+  "files": [
+   "../indian/bell_temple.ogg",
+   "../indian/bell_shiva.ogg"
+  ],
+  "gain_db": -17.5,
+  "norm": true,
+  "lead": 0,
+  "trim": 5,
+  "fade_out": 1,
+  "what": "temple bell: a blessing, the lesson line (sfx.swap {\"lesson\": \"bell\"}); takes rotate: temple bells, then Shiva bells"
+ },
+ "dhol": {
+  "files": [
+   "../indian/dhol_beat.ogg"
+  ],
+  "gain_db": -18,
+  "lead": 0.05,
+  "trim": 3,
+  "fade_out": 0.5,
+  "what": "dhol beat: a battle starts, a celebration (3 s)"
+ },
+ "tabla": {
+  "files": [
+   "../indian/tabla_loop.ogg"
+  ],
+  "gain_db": -5,
+  "lead": 0,
+  "trim": 4,
+  "fade_out": 0.6,
+  "what": "light tabla rhythm: travel, a journey (4 s)"
+ },
+ "ghungroo": {
+  "files": [
+   "../indian/ghungroo_steps.ogg"
+  ],
+  "gain_db": -9,
+  "lead": 0.15,
+  "trim": 3,
+  "fade_out": 0.5,
+  "what": "ghungroo ankle bells: a dance, a goddess's steps (3 s)"
+ }
+}

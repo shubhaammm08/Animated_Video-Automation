@@ -1,0 +1,589 @@
+{
+  "total_duration": 56.71,
+  "music_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\music_bed.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "awakening",
+      "hinglish": "Subah ki pehli kiran ke saath, jab Baal Hanuman ki aankh khuli... toh unhe ek ajeeb si bhookh mehsoos hui.",
+      "words": [
+        {
+          "word": "Subah",
+          "start": 0.6,
+          "end": 1.05
+        },
+        {
+          "word": "ki",
+          "start": 1.05,
+          "end": 1.5
+        },
+        {
+          "word": "pehli",
+          "start": 1.5,
+          "end": 1.95
+        },
+        {
+          "word": "kiran",
+          "start": 1.95,
+          "end": 2.4
+        },
+        {
+          "word": "ke",
+          "start": 2.4,
+          "end": 2.85
+        },
+        {
+          "word": "saath,",
+          "start": 2.85,
+          "end": 3.3
+        },
+        {
+          "word": "jab",
+          "start": 3.3,
+          "end": 3.75
+        },
+        {
+          "word": "Baal",
+          "start": 3.75,
+          "end": 4.2
+        },
+        {
+          "word": "Hanuman",
+          "start": 4.2,
+          "end": 4.65
+        },
+        {
+          "word": "ki",
+          "start": 4.65,
+          "end": 5.1
+        },
+        {
+          "word": "aankh",
+          "start": 5.1,
+          "end": 5.55
+        },
+        {
+          "word": "khuli...",
+          "start": 5.55,
+          "end": 6.0
+        },
+        {
+          "word": "toh",
+          "start": 6.0,
+          "end": 6.45
+        },
+        {
+          "word": "unhe",
+          "start": 6.45,
+          "end": 6.9
+        },
+        {
+          "word": "ek",
+          "start": 6.9,
+          "end": 7.35
+        },
+        {
+          "word": "ajeeb",
+          "start": 7.35,
+          "end": 7.8
+        },
+        {
+          "word": "si",
+          "start": 7.8,
+          "end": 8.25
+        },
+        {
+          "word": "bhookh",
+          "start": 8.25,
+          "end": 8.7
+        },
+        {
+          "word": "mehsoos",
+          "start": 8.7,
+          "end": 9.15
+        },
+        {
+          "word": "hui.",
+          "start": 9.15,
+          "end": 9.6
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_01_awakening.wav",
+      "vo_start": 0.55,
+      "vo_dur": 9.1,
+      "scene_start": 0.0,
+      "scene_end": 10.8,
+      "scene_dur": 10.8
+    },
+    {
+      "id": 2,
+      "name": "sun_fruit",
+      "hinglish": "Unki nazar aasmaan mein chamakte Suraj par padi... aur unhe laga, yeh koi bada sa meetha phal hai!",
+      "words": [
+        {
+          "word": "Unki",
+          "start": 11.2,
+          "end": 11.68
+        },
+        {
+          "word": "nazar",
+          "start": 11.68,
+          "end": 12.16
+        },
+        {
+          "word": "aasmaan",
+          "start": 12.16,
+          "end": 12.64
+        },
+        {
+          "word": "mein",
+          "start": 12.64,
+          "end": 13.12
+        },
+        {
+          "word": "chamakte",
+          "start": 13.12,
+          "end": 13.6
+        },
+        {
+          "word": "Suraj",
+          "start": 13.6,
+          "end": 14.08
+        },
+        {
+          "word": "par",
+          "start": 14.08,
+          "end": 14.56
+        },
+        {
+          "word": "padi...",
+          "start": 14.56,
+          "end": 15.04
+        },
+        {
+          "word": "aur",
+          "start": 15.04,
+          "end": 15.52
+        },
+        {
+          "word": "unhe",
+          "start": 15.52,
+          "end": 16.0
+        },
+        {
+          "word": "laga,",
+          "start": 16.0,
+          "end": 16.48
+        },
+        {
+          "word": "yeh",
+          "start": 16.48,
+          "end": 16.96
+        },
+        {
+          "word": "koi",
+          "start": 16.96,
+          "end": 17.44
+        },
+        {
+          "word": "bada",
+          "start": 17.44,
+          "end": 17.92
+        },
+        {
+          "word": "sa",
+          "start": 17.92,
+          "end": 18.4
+        },
+        {
+          "word": "meetha",
+          "start": 18.4,
+          "end": 18.88
+        },
+        {
+          "word": "phal",
+          "start": 18.88,
+          "end": 19.36
+        },
+        {
+          "word": "hai!",
+          "start": 19.36,
+          "end": 19.84
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_02_sun_fruit.wav",
+      "vo_start": 11.15,
+      "vo_dur": 8.74,
+      "scene_start": 10.8,
+      "scene_end": 20.99,
+      "scene_dur": 10.19
+    },
+    {
+      "id": 3,
+      "name": "leap",
+      "hinglish": "Phir kya tha... bina ek pal soche, Pawanputra ne seedha aasmaan ki taraf chhalaang laga di!",
+      "words": [
+        {
+          "word": "Phir",
+          "start": 21.39,
+          "end": 21.888
+        },
+        {
+          "word": "kya",
+          "start": 21.888,
+          "end": 22.385
+        },
+        {
+          "word": "tha...",
+          "start": 22.385,
+          "end": 22.883
+        },
+        {
+          "word": "bina",
+          "start": 22.883,
+          "end": 23.38
+        },
+        {
+          "word": "ek",
+          "start": 23.38,
+          "end": 23.878
+        },
+        {
+          "word": "pal",
+          "start": 23.878,
+          "end": 24.375
+        },
+        {
+          "word": "soche,",
+          "start": 24.375,
+          "end": 24.873
+        },
+        {
+          "word": "Pawanputra",
+          "start": 24.873,
+          "end": 25.37
+        },
+        {
+          "word": "ne",
+          "start": 25.37,
+          "end": 25.868
+        },
+        {
+          "word": "seedha",
+          "start": 25.868,
+          "end": 26.365
+        },
+        {
+          "word": "aasmaan",
+          "start": 26.365,
+          "end": 26.863
+        },
+        {
+          "word": "ki",
+          "start": 26.863,
+          "end": 27.36
+        },
+        {
+          "word": "taraf",
+          "start": 27.36,
+          "end": 27.858
+        },
+        {
+          "word": "chhalaang",
+          "start": 27.858,
+          "end": 28.355
+        },
+        {
+          "word": "laga",
+          "start": 28.355,
+          "end": 28.853
+        },
+        {
+          "word": "di!",
+          "start": 28.853,
+          "end": 29.35
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_03_leap.wav",
+      "vo_start": 21.34,
+      "vo_dur": 8.06,
+      "scene_start": 20.99,
+      "scene_end": 30.45,
+      "scene_dur": 9.46
+    },
+    {
+      "id": 4,
+      "name": "swallow",
+      "hinglish": "Palak jhapakte hi, unhone chamakte Suraj ko ek phal ki tarah apne munh mein rakh liya...",
+      "words": [
+        {
+          "word": "Palak",
+          "start": 30.85,
+          "end": 31.255
+        },
+        {
+          "word": "jhapakte",
+          "start": 31.255,
+          "end": 31.66
+        },
+        {
+          "word": "hi,",
+          "start": 31.66,
+          "end": 32.065
+        },
+        {
+          "word": "unhone",
+          "start": 32.065,
+          "end": 32.47
+        },
+        {
+          "word": "chamakte",
+          "start": 32.47,
+          "end": 32.875
+        },
+        {
+          "word": "Suraj",
+          "start": 32.875,
+          "end": 33.28
+        },
+        {
+          "word": "ko",
+          "start": 33.28,
+          "end": 33.685
+        },
+        {
+          "word": "ek",
+          "start": 33.685,
+          "end": 34.09
+        },
+        {
+          "word": "phal",
+          "start": 34.09,
+          "end": 34.495
+        },
+        {
+          "word": "ki",
+          "start": 34.495,
+          "end": 34.9
+        },
+        {
+          "word": "tarah",
+          "start": 34.9,
+          "end": 35.305
+        },
+        {
+          "word": "apne",
+          "start": 35.305,
+          "end": 35.71
+        },
+        {
+          "word": "munh",
+          "start": 35.71,
+          "end": 36.115
+        },
+        {
+          "word": "mein",
+          "start": 36.115,
+          "end": 36.52
+        },
+        {
+          "word": "rakh",
+          "start": 36.52,
+          "end": 36.925
+        },
+        {
+          "word": "liya...",
+          "start": 36.925,
+          "end": 37.33
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_04_swallow.wav",
+      "vo_start": 30.8,
+      "vo_dur": 6.58,
+      "scene_start": 30.45,
+      "scene_end": 38.38,
+      "scene_dur": 7.93
+    },
+    {
+      "id": 5,
+      "name": "darkness",
+      "hinglish": "...aur dekhte hi dekhte, poori duniya mein ghana andhera chha gaya!",
+      "words": [
+        {
+          "word": "...aur",
+          "start": 38.78,
+          "end": 39.225
+        },
+        {
+          "word": "dekhte",
+          "start": 39.225,
+          "end": 39.669
+        },
+        {
+          "word": "hi",
+          "start": 39.669,
+          "end": 40.114
+        },
+        {
+          "word": "dekhte,",
+          "start": 40.114,
+          "end": 40.558
+        },
+        {
+          "word": "poori",
+          "start": 40.558,
+          "end": 41.003
+        },
+        {
+          "word": "duniya",
+          "start": 41.003,
+          "end": 41.447
+        },
+        {
+          "word": "mein",
+          "start": 41.447,
+          "end": 41.892
+        },
+        {
+          "word": "ghana",
+          "start": 41.892,
+          "end": 42.336
+        },
+        {
+          "word": "andhera",
+          "start": 42.336,
+          "end": 42.781
+        },
+        {
+          "word": "chha",
+          "start": 42.781,
+          "end": 43.225
+        },
+        {
+          "word": "gaya!",
+          "start": 43.225,
+          "end": 43.67
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_05_darkness.wav",
+      "vo_start": 38.73,
+      "vo_dur": 4.99,
+      "scene_start": 38.38,
+      "scene_end": 44.97,
+      "scene_dur": 6.59
+    },
+    {
+      "id": 6,
+      "name": "finale",
+      "hinglish": "Yeh kahani yaad dilati hai ki sachchi shakti aur masoomiyat ka koi muqabla nahi. Aisi kahaniyon ke liye follow karein!",
+      "words": [
+        {
+          "word": "Yeh",
+          "start": 45.37,
+          "end": 45.855
+        },
+        {
+          "word": "kahani",
+          "start": 45.855,
+          "end": 46.339
+        },
+        {
+          "word": "yaad",
+          "start": 46.339,
+          "end": 46.824
+        },
+        {
+          "word": "dilati",
+          "start": 46.824,
+          "end": 47.308
+        },
+        {
+          "word": "hai",
+          "start": 47.308,
+          "end": 47.793
+        },
+        {
+          "word": "ki",
+          "start": 47.793,
+          "end": 48.277
+        },
+        {
+          "word": "sachchi",
+          "start": 48.277,
+          "end": 48.762
+        },
+        {
+          "word": "shakti",
+          "start": 48.762,
+          "end": 49.246
+        },
+        {
+          "word": "aur",
+          "start": 49.246,
+          "end": 49.731
+        },
+        {
+          "word": "masoomiyat",
+          "start": 49.731,
+          "end": 50.215
+        },
+        {
+          "word": "ka",
+          "start": 50.215,
+          "end": 50.7
+        },
+        {
+          "word": "koi",
+          "start": 50.7,
+          "end": 51.184
+        },
+        {
+          "word": "muqabla",
+          "start": 51.184,
+          "end": 51.669
+        },
+        {
+          "word": "nahi.",
+          "start": 51.669,
+          "end": 52.153
+        },
+        {
+          "word": "Aisi",
+          "start": 52.153,
+          "end": 52.638
+        },
+        {
+          "word": "kahaniyon",
+          "start": 52.638,
+          "end": 53.122
+        },
+        {
+          "word": "ke",
+          "start": 53.122,
+          "end": 53.607
+        },
+        {
+          "word": "liye",
+          "start": 53.607,
+          "end": 54.091
+        },
+        {
+          "word": "follow",
+          "start": 54.091,
+          "end": 54.576
+        },
+        {
+          "word": "karein!",
+          "start": 54.576,
+          "end": 55.06
+        }
+      ],
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\mythology-3d-project\\assets\\audio\\vo\\scene_06_finale.wav",
+      "vo_start": 45.32,
+      "vo_dur": 9.79,
+      "scene_start": 44.97,
+      "scene_end": 56.71,
+      "scene_dur": 11.74
+    }
+  ]
+}

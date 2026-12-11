@@ -1,0 +1,290 @@
+{
+  "drawing_family": {
+    "baseline": "approved-midas-r3-v1",
+    "anchor": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.",
+    "references": [
+      "references/b8/character-style-board.jpg",
+      "references/b8/contact-sequence-board.jpg",
+      "references/b8/portrait-fullbody-board.jpg",
+      "references/b8/portrait-arm-direction-board.jpg",
+      "references/b8/portrait-opening-contact-board.jpg"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "S01-baal_hanuman",
+      "shot": "S01",
+      "kind": "cel",
+      "character_id": "baal_hanuman",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\characters\\hanuman_ref.png"
+      ],
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nIDENTITY: Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.\nREGIONS: {\"head\": \"Rounded monkey-child head with golden mukut crown and emerald gem\", \"torso\": \"Warm brown-tan chest with saffron silk dhoti\", \"limbs\": \"Expressive cartoon arms and legs with bold dark-brown contours\"}\nARM DIRECTION: Use character-relative left/right; draw palm, wrist and forearm returning naturally to this body, with consistent thumb, sleeve, skin and support. Check against the full character; do not blindly mirror. For an authored full-body view draw the complete head-to-feet pose; a close-up may intentionally continue beyond frame.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Gentle push-in toward Hanuman's curious upward gaze.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Dawn temple courtyard; Full figure\nNEW INFORMATION: Establishes Baal Hanuman waking up hungry in the temple courtyard at dawn.\nACTION/COMPLETE POSE: Baal Hanuman sits on the stone courtyard, rubs his tummy, and looks up.\nREACTION: Curious wide eyes as morning hunger strikes.\nCONTACT AUDIT: Hanuman seated firmly on stone tiles; left palm resting on stone floor, right hand on tummy.\nORDERED DRAWN STATES: [\"Baal Hanuman sits on the stone courtyard, rubs his tummy, and looks up.\", \"Curious wide eyes as morning hunger strikes.\"]",
+      "states_to_draw": [
+        "Baal Hanuman sits on the stone courtyard, rubs his tummy, and looks up.",
+        "Curious wide eyes as morning hunger strikes."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S01-background",
+      "shot": "S01",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_01_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Gentle push-in toward Hanuman's curious upward gaze.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Dawn temple courtyard; Full figure\nNEW INFORMATION: Establishes Baal Hanuman waking up hungry in the temple courtyard at dawn.\nACTION/COMPLETE POSE: Baal Hanuman sits on the stone courtyard, rubs his tummy, and looks up.\nREACTION: Curious wide eyes as morning hunger strikes.\nCONTACT AUDIT: Hanuman seated firmly on stone tiles; left palm resting on stone floor, right hand on tummy.\nENVIRONMENT BRIEF: Dawn temple courtyard\nORDERED DRAWN STATES: [\"Dawn temple courtyard; composition: Full figure\"]",
+      "states_to_draw": [
+        "Dawn temple courtyard; composition: Full figure"
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S02-baal_hanuman",
+      "shot": "S02",
+      "kind": "cel",
+      "character_id": "baal_hanuman",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\characters\\hanuman_ref.png"
+      ],
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nIDENTITY: Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.\nREGIONS: {\"head\": \"Rounded monkey-child head with golden mukut crown and emerald gem\", \"torso\": \"Warm brown-tan chest with saffron silk dhoti\", \"limbs\": \"Expressive cartoon arms and legs with bold dark-brown contours\"}\nARM DIRECTION: Use character-relative left/right; draw palm, wrist and forearm returning naturally to this body, with consistent thumb, sleeve, skin and support. Check against the full character; do not blindly mirror. For an authored full-body view draw the complete head-to-feet pose; a close-up may intentionally continue beyond frame.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Upward drift emphasizing the giant glowing sun above the spire.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Temple terrace overlooking dawn sky; Low-angle wide\nNEW INFORMATION: Reveals the blazing golden sun that Hanuman mistakes for a ripe fruit.\nACTION/COMPLETE POSE: Hanuman points excitedly toward the golden sun in the sky.\nREACTION: Excited open-mouthed wonder at the 'giant fruit'.\nCONTACT AUDIT: Hanuman standing firmly on stone terrace parapet; no floating feet.\nORDERED DRAWN STATES: [\"Hanuman points excitedly toward the golden sun in the sky.\", \"Excited open-mouthed wonder at the 'giant fruit'.\"]",
+      "states_to_draw": [
+        "Hanuman points excitedly toward the golden sun in the sky.",
+        "Excited open-mouthed wonder at the 'giant fruit'."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S02-background",
+      "shot": "S02",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_02_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Upward drift emphasizing the giant glowing sun above the spire.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Temple terrace overlooking dawn sky; Low-angle wide\nNEW INFORMATION: Reveals the blazing golden sun that Hanuman mistakes for a ripe fruit.\nACTION/COMPLETE POSE: Hanuman points excitedly toward the golden sun in the sky.\nREACTION: Excited open-mouthed wonder at the 'giant fruit'.\nCONTACT AUDIT: Hanuman standing firmly on stone terrace parapet; no floating feet.\nENVIRONMENT BRIEF: Temple terrace overlooking dawn sky\nORDERED DRAWN STATES: [\"Temple terrace overlooking dawn sky; composition: Low-angle wide\"]",
+      "states_to_draw": [
+        "Temple terrace overlooking dawn sky; composition: Low-angle wide"
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S03-baal_hanuman",
+      "shot": "S03",
+      "kind": "cel",
+      "character_id": "baal_hanuman",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\characters\\hanuman_ref.png"
+      ],
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nIDENTITY: Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.\nREGIONS: {\"head\": \"Rounded monkey-child head with golden mukut crown and emerald gem\", \"torso\": \"Warm brown-tan chest with saffron silk dhoti\", \"limbs\": \"Expressive cartoon arms and legs with bold dark-brown contours\"}\nARM DIRECTION: Use character-relative left/right; draw palm, wrist and forearm returning naturally to this body, with consistent thumb, sleeve, skin and support. Check against the full character; do not blindly mirror. For an authored full-body view draw the complete head-to-feet pose; a close-up may intentionally continue beyond frame.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Upward tracking zoom following Hanuman's leap.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Golden-orange cloud sky; Dynamic low-angle action\nNEW INFORMATION: Hanuman launches himself into the sky toward the sun.\nACTION/COMPLETE POSE: Hanuman soars upward through painted clouds with speed lines.\nREACTION: Determined joyful leap toward the sun.\nCONTACT AUDIT: Mid-air leap; no ground contact, wind trails surround body.\nORDERED DRAWN STATES: [\"Hanuman soars upward through painted clouds with speed lines.\", \"Determined joyful leap toward the sun.\"]",
+      "states_to_draw": [
+        "Hanuman soars upward through painted clouds with speed lines.",
+        "Determined joyful leap toward the sun."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S03-background",
+      "shot": "S03",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_03_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Upward tracking zoom following Hanuman's leap.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Golden-orange cloud sky; Dynamic low-angle action\nNEW INFORMATION: Hanuman launches himself into the sky toward the sun.\nACTION/COMPLETE POSE: Hanuman soars upward through painted clouds with speed lines.\nREACTION: Determined joyful leap toward the sun.\nCONTACT AUDIT: Mid-air leap; no ground contact, wind trails surround body.\nENVIRONMENT BRIEF: Golden-orange cloud sky\nORDERED DRAWN STATES: [\"Golden-orange cloud sky; composition: Dynamic low-angle action\"]",
+      "states_to_draw": [
+        "Golden-orange cloud sky; composition: Dynamic low-angle action"
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S04-baal_hanuman",
+      "shot": "S04",
+      "kind": "cel",
+      "character_id": "baal_hanuman",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\characters\\hanuman_ref.png"
+      ],
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nIDENTITY: Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.\nREGIONS: {\"head\": \"Rounded monkey-child head with golden mukut crown and emerald gem\", \"torso\": \"Warm brown-tan chest with saffron silk dhoti\", \"limbs\": \"Expressive cartoon arms and legs with bold dark-brown contours\"}\nARM DIRECTION: Use character-relative left/right; draw palm, wrist and forearm returning naturally to this body, with consistent thumb, sleeve, skin and support. Check against the full character; do not blindly mirror. For an authored full-body view draw the complete head-to-feet pose; a close-up may intentionally continue beyond frame.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Dramatic close-up push-in on glowing cheeks.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: High clouds mid-air; Close-up\nNEW INFORMATION: Hanuman catches and holds the glowing sun inside his puffed cheeks.\nACTION/COMPLETE POSE: Hanuman holds the sun in his mouth as golden light radiates from his cheeks.\nREACTION: Playful, wide-eyed innocence with puffed cheeks.\nCONTACT AUDIT: Mid-air close-up; no external prop contact.\nORDERED DRAWN STATES: [\"Hanuman holds the sun in his mouth as golden light radiates from his cheeks.\", \"Playful, wide-eyed innocence with puffed cheeks.\"]",
+      "states_to_draw": [
+        "Hanuman holds the sun in his mouth as golden light radiates from his cheeks.",
+        "Playful, wide-eyed innocence with puffed cheeks."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S04-background",
+      "shot": "S04",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_04_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Dramatic close-up push-in on glowing cheeks.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: High clouds mid-air; Close-up\nNEW INFORMATION: Hanuman catches and holds the glowing sun inside his puffed cheeks.\nACTION/COMPLETE POSE: Hanuman holds the sun in his mouth as golden light radiates from his cheeks.\nREACTION: Playful, wide-eyed innocence with puffed cheeks.\nCONTACT AUDIT: Mid-air close-up; no external prop contact.\nENVIRONMENT BRIEF: High clouds mid-air\nORDERED DRAWN STATES: [\"High clouds mid-air; composition: Close-up\"]",
+      "states_to_draw": [
+        "High clouds mid-air; composition: Close-up"
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S05-background",
+      "shot": "S05",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_05_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Slow horizontal pan across the darkened temple valley and diyas.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Ancient river valley under eclipse; Wide establishing\nNEW INFORMATION: Shows the entire world plunged into sudden eclipse darkness.\nACTION/COMPLETE POSE: Black eclipsed sun ring hangs over starry sky while clay diyas glow below.\nREACTION: Quiet cosmic awe across the darkened landscape.\nCONTACT AUDIT: Landscape establishing shot; no characters on screen.\nENVIRONMENT BRIEF: Ancient river valley under eclipse\nORDERED DRAWN STATES: [\"Ancient river valley under eclipse; composition: Wide establishing\"]",
+      "states_to_draw": [
+        "Ancient river valley under eclipse; composition: Wide establishing"
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S05-prop-1",
+      "shot": "S05",
+      "kind": "prop",
+      "prop_id": "fg_eclipse_stars",
+      "description": "fg_eclipse_stars",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\scenes\\fg_eclipse_stars.png"
+      ],
+      "reuse_candidates": [
+        "fg_eclipse_stars"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Isolated story prop, retaining the shared B8 drawing family. Do not invent a reaching hand or a new magical rule. When held, register the prop to the separately authored whole hand/forearm pose; reuse valid existing artwork before requesting new generation.\nPROP: fg_eclipse_stars\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Slow horizontal pan across the darkened temple valley and diyas.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Ancient river valley under eclipse; Wide establishing\nNEW INFORMATION: Shows the entire world plunged into sudden eclipse darkness.\nACTION/COMPLETE POSE: Black eclipsed sun ring hangs over starry sky while clay diyas glow below.\nREACTION: Quiet cosmic awe across the darkened landscape.\nCONTACT AUDIT: Landscape establishing shot; no characters on screen.\nORDERED DRAWN STATES: [\"Black eclipsed sun ring hangs over starry sky while clay diyas glow below.\", \"Quiet cosmic awe across the darkened landscape.\"]",
+      "states_to_draw": [
+        "Black eclipsed sun ring hangs over starry sky while clay diyas glow below.",
+        "Quiet cosmic awe across the darkened landscape."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S06-baal_hanuman",
+      "shot": "S06",
+      "kind": "cel",
+      "character_id": "baal_hanuman",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\assets\\characters\\hanuman_ref.png"
+      ],
+      "identity": "Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.",
+      "regions": {
+        "head": "Rounded monkey-child head with golden mukut crown and emerald gem",
+        "torso": "Warm brown-tan chest with saffron silk dhoti",
+        "limbs": "Expressive cartoon arms and legs with bold dark-brown contours"
+      },
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nIDENTITY: Cute toddler Baal Hanuman with warm brown-tan fur, expressive amber eyes, golden mukut crown with emerald gem, saffron dhoti, and curly tail.\nREGIONS: {\"head\": \"Rounded monkey-child head with golden mukut crown and emerald gem\", \"torso\": \"Warm brown-tan chest with saffron silk dhoti\", \"limbs\": \"Expressive cartoon arms and legs with bold dark-brown contours\"}\nARM DIRECTION: Use character-relative left/right; draw palm, wrist and forearm returning naturally to this body, with consistent thumb, sleeve, skin and support. Check against the full character; do not blindly mirror. For an authored full-body view draw the complete head-to-feet pose; a close-up may intentionally continue beyond frame.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Serene pull-back revealing radiant sunbeams behind Hanuman.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Parting golden clouds; Medium-full hero shot\nNEW INFORMATION: Concludes with the moral of pure strength and innocence.\nACTION/COMPLETE POSE: Hanuman floats serenely with outstretched hands and a gentle smile.\nREACTION: Warm, peaceful smile as golden light returns.\nCONTACT AUDIT: Mid-air floating pose; balanced arms and tail.\nORDERED DRAWN STATES: [\"Hanuman floats serenely with outstretched hands and a gentle smile.\", \"Warm, peaceful smile as golden light returns.\"]",
+      "states_to_draw": [
+        "Hanuman floats serenely with outstretched hands and a gentle smile.",
+        "Warm, peaceful smile as golden light returns."
+      ],
+      "tool_call_started": false
+    },
+    {
+      "id": "S06-background",
+      "shot": "S06",
+      "kind": "background",
+      "reference_paths": [
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\character-style-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\contact-sequence-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-fullbody-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-arm-direction-board.jpg",
+        "C:\\Users\\admin\\Desktop\\Video\\stickman-hanuman-reel\\references\\b8\\portrait-opening-contact-board.jpg"
+      ],
+      "reuse_candidates": [
+        "shot_06_bg"
+      ],
+      "prompt": "Expressive 2D cartoon in the attached approved B8 drawing family: dark-brown contours, grouped cel shading with painterly texture, simplified thin limbs, compact rounded cartoon hands and naturally narrow wrists. Match drawing density, stylization and lighting grammar across the cast. Hands and face share the same degree of simplification. Preserve the separately specified identity, skin tone, hair, costume and accessories. No photorealistic hands, extra limbs, new cuffs or stretched arms.\nTASK: Background/environment only; do not paint the cast into this layer. Preserve the shared B8 contour, cel-shading and texture grammar. Compose depth planes and clear staging space for the authored action. Reuse valid existing artwork before requesting new generation.\nTARGET CANVAS: 720x1280; compose natively for this aspect ratio. Preserve staging space for the intended framing, required contact/result and captions; do not center-crop landscape artwork.\nCAMERA / SPACE: Serene pull-back revealing radiant sunbeams behind Hanuman.; stage shared ground, feet/shadows and supported props coherently; separate local leaf/cloth motion from background camera movement. Stable holds are valid.\nSCENE/VIEW: Parting golden clouds; Medium-full hero shot\nNEW INFORMATION: Concludes with the moral of pure strength and innocence.\nACTION/COMPLETE POSE: Hanuman floats serenely with outstretched hands and a gentle smile.\nREACTION: Warm, peaceful smile as golden light returns.\nCONTACT AUDIT: Mid-air floating pose; balanced arms and tail.\nENVIRONMENT BRIEF: Parting golden clouds\nORDERED DRAWN STATES: [\"Parting golden clouds; composition: Medium-full hero shot\"]",
+      "states_to_draw": [
+        "Parting golden clouds; composition: Medium-full hero shot"
+      ],
+      "tool_call_started": false
+    }
+  ],
+  "note": "Planning only. Attach the actual reference_paths to the configured image tool. Review the director proposal before accurate artwork. No implicit generation, paid calls, or new-story use of Midas identity. Reuse candidates require actual validity review."
+}

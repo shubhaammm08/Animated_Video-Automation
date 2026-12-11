@@ -1,0 +1,5 @@
+{"title": "respect test", "format": "9x16", "fps": 30, "duration": 3, "captions": {"mode": "none", "cards": []},
+ "shots": [{"id": "rt", "start": 0, "end": 3, "sky": "amber", "transition_in": "cut", "camera": {"move": "none"}, "set": [{"piece": "floor"}],
+  "cast": [{"id": "ram", "type": "ram", "x": 0.3, "actions": [{"t": 0.5, "do": "fall"}]},
+           {"id": "rk", "type": "rakshasa", "x": 0.7, "facing": "left", "actions": [{"t": 0.5, "do": "fall"}]}]}],
+ "end": {"type": "none"}}

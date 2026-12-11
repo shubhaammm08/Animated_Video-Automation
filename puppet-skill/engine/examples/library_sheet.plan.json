@@ -1,0 +1,637 @@
+{
+ "title": "Library sheet (every piece, for checking)",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 36,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "people1",
+   "start": 0,
+   "end": 3,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "floor"
+    },
+    {
+     "piece": "sun",
+     "x": 0.5,
+     "y": 0.16
+    }
+   ],
+   "cast": [
+    {
+     "id": "k",
+     "type": "king",
+     "x": 0.2,
+     "scale": 0.82
+    },
+    {
+     "id": "w",
+     "type": "warrior",
+     "x": 0.52,
+     "scale": 0.82,
+     "opts": {
+      "held": "sword",
+      "cloak": true
+     }
+    },
+    {
+     "id": "q",
+     "type": "queen",
+     "x": 0.83,
+     "scale": 0.82,
+     "facing": "left",
+     "opts": {
+      "held": "lamp"
+     }
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "people2",
+   "start": 3,
+   "end": 6,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "ground"
+    },
+    {
+     "piece": "moon",
+     "phase": "crescent",
+     "x": 0.8,
+     "y": 0.15
+    }
+   ],
+   "cast": [
+    {
+     "id": "sg",
+     "type": "sage",
+     "x": 0.15,
+     "scale": 0.78
+    },
+    {
+     "id": "ch",
+     "type": "child",
+     "x": 0.37,
+     "scale": 0.9
+    },
+    {
+     "id": "vl",
+     "type": "villager",
+     "x": 0.6,
+     "scale": 0.78
+    },
+    {
+     "id": "ms",
+     "type": "messenger",
+     "x": 0.85,
+     "scale": 0.78,
+     "facing": "left"
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "horse_camel",
+   "start": 6,
+   "end": 9,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "dunes"
+    },
+    {
+     "piece": "palm",
+     "x": 0.9
+    }
+   ],
+   "cast": [
+    {
+     "id": "rider",
+     "type": "warrior",
+     "rides": "horse",
+     "x": 0.3,
+     "scale": 0.7,
+     "mount_opts": {
+      "coat": "bay"
+     }
+    },
+    {
+     "id": "cam",
+     "type": "camel",
+     "x": 0.74,
+     "scale": 0.62,
+     "facing": "left"
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "elephant",
+   "start": 9,
+   "end": 12,
+   "sky": "sea",
+   "set": [
+    {
+     "piece": "waves"
+    },
+    {
+     "piece": "clouds",
+     "count": 3
+    }
+   ],
+   "cast": [
+    {
+     "id": "porus",
+     "type": "king",
+     "opts": {
+      "headwear": "turban",
+      "held": "spear"
+     },
+     "rides": "elephant",
+     "x": 0.5,
+     "scale": 0.82,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 0.5,
+       "do": "trunk_swing"
+      }
+     ]
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "wild",
+   "start": 12,
+   "end": 15,
+   "sky": "night",
+   "set": [
+    {
+     "piece": "ground"
+    },
+    {
+     "piece": "stars",
+     "count": 5
+    },
+    {
+     "piece": "reeds",
+     "x": 0.02,
+     "layer": 3,
+     "y": 0.75
+    }
+   ],
+   "cast": [
+    {
+     "id": "lion",
+     "type": "lion",
+     "x": 0.3,
+     "scale": 0.8,
+     "actions": [
+      {
+       "t": 1.0,
+       "do": "roar"
+      }
+     ]
+    },
+    {
+     "id": "snake",
+     "type": "snake",
+     "x": 0.75,
+     "scale": 0.9,
+     "facing": "left"
+    },
+    {
+     "id": "eagle",
+     "type": "eagle",
+     "x": 0.62,
+     "y": 0.3,
+     "scale": 0.8
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "props1",
+   "start": 15,
+   "end": 18,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "floor"
+    },
+    {
+     "piece": "tent",
+     "x": 0.2,
+     "scale": 0.7
+    },
+    {
+     "piece": "hut",
+     "x": 0.82,
+     "scale": 0.7
+    },
+    {
+     "piece": "throne",
+     "x": 0.5,
+     "scale": 0.7
+    },
+    {
+     "piece": "torch",
+     "x": 0.06
+    },
+    {
+     "piece": "fire",
+     "x": 0.35,
+     "scale": 0.6
+    },
+    {
+     "piece": "tree",
+     "x": 0.95,
+     "scale": 0.8
+    },
+    {
+     "piece": "palace",
+     "x": 0.5
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "props2",
+   "start": 18,
+   "end": 21,
+   "sky": "sea",
+   "set": [
+    {
+     "piece": "city_gate",
+     "x": 0.5,
+     "y": 0.55,
+     "layer": 0
+    },
+    {
+     "piece": "waves",
+     "y": 0.6
+    },
+    {
+     "piece": "ship",
+     "x": 0.5,
+     "y": 0.66,
+     "scale": 0.8
+    },
+    {
+     "piece": "banner",
+     "x": 0.1,
+     "color": "teal"
+    },
+    {
+     "piece": "lamp",
+     "x": 0.8,
+     "y": 0.25
+    },
+    {
+     "piece": "chains",
+     "x": 0.92,
+     "y": 0.35
+    },
+    {
+     "piece": "arch",
+     "x": 0.5,
+     "layer": 3,
+     "y": 0.86,
+     "scale": 1.4
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "props3",
+   "start": 21,
+   "end": 24,
+   "sky": "dusk",
+   "set": [
+    {
+     "piece": "mountains"
+    },
+    {
+     "piece": "dunes"
+    },
+    {
+     "piece": "sun",
+     "x": 0.3,
+     "y": 0.22
+    },
+    {
+     "piece": "clouds",
+     "count": 2
+    },
+    {
+     "piece": "palm",
+     "x": 0.1
+    },
+    {
+     "piece": "reeds",
+     "x": 0.7,
+     "layer": 2,
+     "y": 0.72
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "storm",
+   "start": 24,
+   "end": 27,
+   "sky": "night",
+   "set": [
+    {
+     "piece": "army"
+    },
+    {
+     "piece": "bank"
+    },
+    {
+     "piece": "rain",
+     "lightning": [
+      0.3,
+      1.6
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "id": "w2",
+     "type": "warrior",
+     "x": 0.35,
+     "actions": [
+      {
+       "t": 0.3,
+       "do": "strike"
+      }
+     ]
+    },
+    {
+     "id": "w3",
+     "type": "warrior",
+     "x": 0.7,
+     "facing": "left",
+     "opts": {
+      "side": "indian",
+      "held": "spear"
+     },
+     "actions": [
+      {
+       "t": 0.6,
+       "do": "fall"
+      }
+     ]
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "options",
+   "start": 27,
+   "end": 30,
+   "sky": "void",
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "o1",
+     "type": "villager",
+     "x": 0.15,
+     "scale": 0.75,
+     "opts": {
+      "headwear": "none",
+      "beard": "full"
+     }
+    },
+    {
+     "id": "o2",
+     "type": "warrior",
+     "x": 0.38,
+     "scale": 0.75,
+     "opts": {
+      "headwear": "crown",
+      "beard": "short",
+      "costume": "tunic"
+     }
+    },
+    {
+     "id": "o3",
+     "type": "queen",
+     "x": 0.62,
+     "scale": 0.75,
+     "opts": {
+      "headwear": "none",
+      "held": "scroll"
+     },
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "kneel"
+      }
+     ]
+    },
+    {
+     "id": "o4",
+     "type": "sage",
+     "x": 0.86,
+     "scale": 0.75,
+     "facing": "left",
+     "opts": {
+      "headwear": "cap",
+      "skin": "dark"
+     },
+     "actions": [
+      {
+       "t": 0.2,
+       "do": "bow"
+      }
+     ],
+     "rods": true
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "sides",
+   "start": 30,
+   "end": 33,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "dunes"
+    }
+   ],
+   "cast": [
+    {
+     "id": "in1",
+     "type": "warrior",
+     "opts": {
+      "side": "indian"
+     },
+     "x": 0.14,
+     "scale": 0.8
+    },
+    {
+     "id": "in2",
+     "type": "indian_warrior",
+     "opts": {
+      "held": "spear",
+      "turbanColor": "white"
+     },
+     "x": 0.36,
+     "scale": 0.8
+    },
+    {
+     "id": "mc1",
+     "type": "warrior",
+     "opts": {
+      "side": "macedonian"
+     },
+     "x": 0.62,
+     "scale": 0.8,
+     "facing": "left"
+    },
+    {
+     "id": "mc2",
+     "type": "macedonian",
+     "opts": {
+      "held": "sword",
+      "cloak": true
+     },
+     "x": 0.86,
+     "scale": 0.8,
+     "facing": "left"
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  },
+  {
+   "id": "palace",
+   "start": 33,
+   "end": 36,
+   "sky": "amber",
+   "set": [
+    {
+     "piece": "palace",
+     "x": 0.62
+    },
+    {
+     "piece": "sun",
+     "x": 0.5,
+     "y": 0.13,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "alx",
+     "type": "king",
+     "opts": {
+      "headwear": "helmet_plume",
+      "held": "none",
+      "beard": "none",
+      "costume": "armor",
+      "color": "oxblood",
+      "pattern": "scale"
+     },
+     "x": 0.24,
+     "facing": "right",
+     "actions": [
+      {
+       "t": 1.0,
+       "do": "point"
+      }
+     ]
+    },
+    {
+     "id": "por",
+     "type": "king",
+     "opts": {
+      "headwear": "crown",
+      "held": "none",
+      "color": "indigo",
+      "skin": "brown"
+     },
+     "x": 0.6,
+     "facing": "left",
+     "actions": [
+      {
+       "t": 1.6,
+       "do": "turn"
+      },
+      {
+       "t": 2.2,
+       "do": "nod"
+      }
+     ]
+    },
+    {
+     "id": "eler",
+     "type": "warrior",
+     "opts": {
+      "side": "indian"
+     },
+     "rides": "elephant",
+     "x": 0.9,
+     "layer": 1,
+     "scale": 0.55,
+     "facing": "left"
+    }
+   ],
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   }
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

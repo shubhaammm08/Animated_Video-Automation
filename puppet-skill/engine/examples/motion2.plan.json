@@ -1,0 +1,78 @@
+{
+ "title": "Mythology pack 2 motion test",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 6,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "motion2",
+   "start": 0,
+   "end": 6,
+   "sky": "kshir",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "milk_ocean",
+     "y": 0.7
+    },
+    {
+     "piece": "moon",
+     "x": 0.84,
+     "y": 0.1,
+     "hang": true
+    }
+   ],
+   "cast": [
+    {
+     "id": "garuda",
+     "type": "garuda",
+     "x": -0.22,
+     "y": 0.36,
+     "scale": 0.62,
+     "facing": "right",
+     "opts": {
+      "flap": true
+     },
+     "actions": [
+      {
+       "t": 0,
+       "do": "fly",
+       "to": 1.22,
+       "y": 0.32,
+       "dur": 6
+      }
+     ]
+    },
+    {
+     "id": "shesh",
+     "type": "sheshnag",
+     "x": 0.64,
+     "y": 0.76,
+     "scale": 0.62,
+     "facing": "left"
+    },
+    {
+     "id": "vishnu",
+     "type": "vishnu",
+     "x": 0.28,
+     "y": 0.78,
+     "scale": 0.8,
+     "layer": 3,
+     "opts": {
+      "pose": "darshan"
+     }
+    }
+   ]
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}

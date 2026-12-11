@@ -1,0 +1,827 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "puppet-stage/plan.schema.json",
+  "title": "puppet-stage plan",
+  "description": "One film = one plan. Times are seconds. x/y are fractions of the frame at camera rest. Unknown keys never crash the engine: they are warned about and skipped (keys starting with _ are silent). See engine/README.md for the catalogue.",
+  "type": "object",
+  "required": [
+    "shots"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "9x16",
+        "16x9",
+        "both"
+      ],
+      "default": "9x16",
+      "description": "both = render twice with render.mjs --size 9x16 / --size 16x9"
+    },
+    "fps": {
+      "type": "number",
+      "default": 30
+    },
+    "duration": {
+      "type": "number",
+      "description": "seconds; defaults to the last shot end; the end curtain sits inside it"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 7
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "en_smallcaps",
+            "roman_urdu",
+            "urdu",
+            "none",
+            "hindi"
+          ],
+          "default": "none"
+        },
+        "font": {
+          "enum": [
+            "cormorant",
+            "cinzel",
+            "sans"
+          ],
+          "default": "cormorant",
+          "description": "cormorant | cinzel (small caps); sans = Poppins for Hindi cards. Hindi cards default to Tiro Devanagari Hindi"
+        },
+        "size": {
+          "type": "number",
+          "description": "px at 1080 wide; default 66 (urdu 76)"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "words"
+            ],
+            "properties": {
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "pos": {
+                "enum": [
+                  "high",
+                  "low"
+                ],
+                "description": "optional; default = auto (never over a face)"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "w"
+                  ],
+                  "properties": {
+                    "w": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "number"
+                    },
+                    "end": {
+                      "type": "number"
+                    },
+                    "accent": {
+                      "type": "boolean",
+                      "description": "hindi mode: the one gold word of the card"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "sky": {
+            "enum": [
+              "amber",
+              "night",
+              "sea",
+              "dusk",
+              "ember",
+              "void",
+              "day",
+              "storm",
+              "teal",
+              "sunset",
+              "fire",
+              "battle",
+              "black",
+              "dark",
+              "dawn",
+              "predawn",
+              "moonlit",
+              "kshir",
+              "kailash",
+              "lotus",
+              "sunrise",
+              "first_light",
+              "before_dawn",
+              "moonlight",
+              "moon",
+              "kshir_sagar",
+              "milk",
+              "vaikuntha",
+              "himalaya_night",
+              "snow",
+              "lake"
+            ],
+            "default": "amber"
+          },
+          "transition_in": {
+            "enum": [
+              "curtain_open",
+              "cut",
+              "dissolve",
+              "slit"
+            ],
+            "description": "first shot defaults to curtain_open, others to cut"
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "enum": [
+                  "push",
+                  "pull",
+                  "pan_left",
+                  "pan_right",
+                  "rise",
+                  "sink",
+                  "none",
+                  "still"
+                ],
+                "default": "push"
+              },
+              "amount": {
+                "type": "number",
+                "description": "TOTAL over the shot: zoom fraction (push/pull) or frame-width/height fraction (pans, rise/sink). Default = measured rates (110 px/s pan, 2.3%/s zoom)"
+              },
+              "focus": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "[x, y] zoom anchor, default [0.5, 0.55]"
+              }
+            }
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "urdu": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "number"
+              },
+              "hindi": {
+                "type": "string",
+                "description": "Devanagari title line (Yatra One plate)"
+              },
+              "font": {
+                "enum": [
+                  "yatra",
+                  "sans"
+                ]
+              },
+              "shape": {
+                "type": "string"
+              }
+            }
+          },
+          "set": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "piece"
+              ],
+              "properties": {
+                "piece": {
+                  "type": "string",
+                  "description": "see README: sky, land, plants, buildings, objects, weather"
+                },
+                "layer": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "0 far .. 3 in front of the cast; each piece has a default"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "hang": {
+                  "type": "boolean",
+                  "description": "hang it on a string from the fly bar (sways +-2 deg / 3.2 s)"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "cast": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "same id in later shots = same character (type/opts/rides of the first appearance are inherited; opts merge)"
+                },
+                "type": {
+                  "enum": [
+                    "king",
+                    "warrior",
+                    "queen",
+                    "sage",
+                    "child",
+                    "villager",
+                    "messenger",
+                    "indian_warrior",
+                    "macedonian",
+                    "soldier",
+                    "woman",
+                    "oldman",
+                    "old_man",
+                    "man",
+                    "boy",
+                    "girl",
+                    "archer",
+                    "hoplite",
+                    "horse",
+                    "elephant",
+                    "camel",
+                    "lion",
+                    "eagle",
+                    "snake",
+                    "ram",
+                    "lakshman",
+                    "sita",
+                    "hanuman",
+                    "ravan",
+                    "rakshasa",
+                    "vanara",
+                    "ram_exile",
+                    "lakshman_exile",
+                    "sushena",
+                    "meghnad",
+                    "vishnu",
+                    "lakshmi",
+                    "garuda",
+                    "yama",
+                    "urmila",
+                    "nidra",
+                    "ketu",
+                    "mohini",
+                    "luv",
+                    "kush",
+                    "valmiki",
+                    "shani",
+                    "shiva",
+                    "parvati",
+                    "ganesha",
+                    "krishna",
+                    "rama",
+                    "raam",
+                    "laxman",
+                    "lakshmana",
+                    "seeta",
+                    "hanumaan",
+                    "ravana",
+                    "raavan",
+                    "demon",
+                    "rakshas",
+                    "monkey_soldier",
+                    "vanar",
+                    "ram_vanvas",
+                    "rama_exile",
+                    "lakshman_vanvas",
+                    "laxman_exile",
+                    "sushen",
+                    "vaidya",
+                    "meghnath",
+                    "indrajit",
+                    "indrajeet",
+                    "narayan",
+                    "narayana",
+                    "vishnuji",
+                    "laxmi",
+                    "laxmiji",
+                    "garud",
+                    "yamraj",
+                    "yamaraj",
+                    "yamaraja",
+                    "nidra_devi",
+                    "yoganidra",
+                    "lav",
+                    "lava",
+                    "kusha",
+                    "valmiki_rishi",
+                    "shanidev",
+                    "shani_dev",
+                    "mahadev",
+                    "shankar",
+                    "bholenath",
+                    "parvathi",
+                    "uma",
+                    "ganesh",
+                    "ganpati",
+                    "ganapati",
+                    "vinayak",
+                    "kanha",
+                    "krishn",
+                    "golden_deer",
+                    "deer",
+                    "maricha",
+                    "sheshnag",
+                    "sheshnag5",
+                    "vasuki",
+                    "rahu",
+                    "buffalo",
+                    "bull",
+                    "nandi",
+                    "mouse",
+                    "crocodile",
+                    "crow",
+                    "jatayu",
+                    "gajendra",
+                    "vulture",
+                    "sheshnaga",
+                    "shesha",
+                    "sesh",
+                    "mushika",
+                    "mushak",
+                    "gaja",
+                    "makara",
+                    "kaka",
+                    "mahisha"
+                  ]
+                },
+                "opts": {
+                  "type": "object",
+                  "properties": {
+                    "side": {
+                      "enum": [
+                        "indian",
+                        "macedonian",
+                        "greek"
+                      ]
+                    },
+                    "skin": {
+                      "enum": [
+                        "light",
+                        "fair",
+                        "medium",
+                        "olive",
+                        "brown",
+                        "dark"
+                      ]
+                    },
+                    "costume": {
+                      "enum": [
+                        "robe",
+                        "armor",
+                        "dress",
+                        "tunic",
+                        "dhoti"
+                      ]
+                    },
+                    "pattern": {
+                      "enum": [
+                        "buti",
+                        "lozenge",
+                        "stripes",
+                        "checks",
+                        "leaf",
+                        "scale",
+                        "dots",
+                        "plain"
+                      ]
+                    },
+                    "color": {
+                      "enum": [
+                        "indigo",
+                        "oxblood",
+                        "terracotta",
+                        "teal",
+                        "sage",
+                        "ochre",
+                        "cream",
+                        "brown",
+                        "black",
+                        "white"
+                      ]
+                    },
+                    "headwear": {
+                      "enum": [
+                        "helmet_plume",
+                        "turban",
+                        "crown",
+                        "veil",
+                        "cap",
+                        "none"
+                      ]
+                    },
+                    "beard": {
+                      "enum": [
+                        "none",
+                        "short",
+                        "full"
+                      ]
+                    },
+                    "held": {
+                      "enum": [
+                        "sword",
+                        "spear",
+                        "bow",
+                        "staff",
+                        "scroll",
+                        "lamp",
+                        "none"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "rides": {
+                  "enum": [
+                    "horse",
+                    "elephant",
+                    "camel",
+                    null
+                  ]
+                },
+                "mount_opts": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "feet line; default = floor (0.71)"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "layer": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3,
+                  "default": 2
+                },
+                "facing": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "default": "right"
+                },
+                "rods": {
+                  "type": "boolean"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "t",
+                      "do"
+                    ],
+                    "properties": {
+                      "t": {
+                        "type": "number",
+                        "description": "seconds from the SHOT start"
+                      },
+                      "do": {
+                        "enum": [
+                          "raise_arm",
+                          "lower_arm",
+                          "point",
+                          "bow",
+                          "kneel",
+                          "stand",
+                          "walk",
+                          "turn",
+                          "nod",
+                          "strike",
+                          "fall",
+                          "trunk_swing",
+                          "rear",
+                          "enter_rise",
+                          "enter_drop",
+                          "exit_fade",
+                          "enter_fade",
+                          "speak",
+                          "roar",
+                          "flap",
+                          "idle",
+                          "fly",
+                          "draw_bow",
+                          "release",
+                          "throw",
+                          "sit_up",
+                          "open_eyes",
+                          "close_eyes"
+                        ]
+                      },
+                      "side": {
+                        "enum": [
+                          "front",
+                          "back"
+                        ]
+                      },
+                      "to": {
+                        "type": "number",
+                        "description": "walk target x (fraction)"
+                      },
+                      "dur": {
+                        "type": "number"
+                      },
+                      "times": {
+                        "type": "integer",
+                        "description": "nod count"
+                      },
+                      "y": {
+                        "type": "number",
+                        "description": "fly: end height (fraction of the frame)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "label": {
+            "type": "string",
+            "description": "storyboard label"
+          },
+          "board": {
+            "type": "number",
+            "description": "storyboard still time, seconds from the shot start"
+          },
+          "sfx": {
+            "type": "array",
+            "description": "sound cues for scripts/sfx_cues.py; t and end are seconds from the shot start",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "t": {
+                  "type": "number"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "a kind in assets/sfx/sfx_map.json"
+                },
+                "end": {
+                  "type": "number",
+                  "description": "beds: when the bed stops"
+                },
+                "desc": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "end": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "curtain_close",
+            "none"
+          ],
+          "default": "curtain_close"
+        },
+        "cta": {
+          "type": "string",
+          "description": "handle on the end card, e.g. aaqib_ai"
+        },
+        "cta_line": {
+          "type": "string"
+        },
+        "at": {
+          "type": "number",
+          "description": "curtain start; default duration - 2.4"
+        }
+      }
+    },
+    "sfx": {
+      "type": "object",
+      "description": "sound pass extras read by scripts/sfx_cues.py (the engine ignores them)",
+      "properties": {
+        "cues": {
+          "type": "array",
+          "description": "cues on the film clock (t, end in film seconds)",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "t": {
+                "type": "number"
+              },
+              "kind": {
+                "type": "string",
+                "description": "a kind in assets/sfx/sfx_map.json"
+              },
+              "end": {
+                "type": "number",
+                "description": "beds: when the bed stops"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "swap": {
+          "type": "object",
+          "description": "play another kind for a planned kind, e.g. {\"title\": \"sitar\", \"lesson\": \"bell\"}",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "drop": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "planned kinds to leave out (listed in SOUND.md)"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "title": "Alexander and Porus",
+      "format": "9x16",
+      "fps": 30,
+      "duration": 45.5,
+      "captions": {
+        "mode": "en_smallcaps",
+        "cards": [
+          {
+            "start": 4.4,
+            "end": 6,
+            "words": [
+              {
+                "w": "Jhelum.",
+                "start": 4.4,
+                "end": 5
+              },
+              {
+                "w": "326",
+                "start": 5.2,
+                "end": 5.6
+              },
+              {
+                "w": "BC.",
+                "start": 5.6,
+                "end": 6
+              }
+            ]
+          }
+        ]
+      },
+      "shots": [
+        {
+          "id": "s02",
+          "start": 4.32,
+          "end": 8.62,
+          "sky": "dusk",
+          "transition_in": "dissolve",
+          "camera": {
+            "move": "pan_right",
+            "amount": 0.05
+          },
+          "title": {
+            "urdu": "جہلم",
+            "en": "JHELUM · 326 BC"
+          },
+          "set": [
+            {
+              "piece": "mountain",
+              "layer": 0,
+              "x": 0.28
+            },
+            {
+              "piece": "river",
+              "layer": 1
+            },
+            {
+              "piece": "moon",
+              "x": 0.15,
+              "y": 0.17,
+              "hang": true
+            }
+          ],
+          "cast": [
+            {
+              "id": "porus",
+              "type": "king",
+              "opts": {
+                "headwear": "crown",
+                "held": "spear",
+                "skin": "brown"
+              },
+              "rides": "elephant",
+              "x": 0.6,
+              "facing": "left",
+              "actions": [
+                {
+                  "t": 0.4,
+                  "do": "enter_rise"
+                },
+                {
+                  "t": 1.2,
+                  "do": "trunk_swing"
+                }
+              ]
+            },
+            {
+              "id": "guard1",
+              "type": "warrior",
+              "opts": {
+                "side": "indian"
+              },
+              "x": 0.15,
+              "actions": [
+                {
+                  "t": 1,
+                  "do": "walk",
+                  "to": 0.3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "end": {
+        "type": "curtain_close",
+        "cta": "aaqib_ai"
+      }
+    }
+  ]
+}

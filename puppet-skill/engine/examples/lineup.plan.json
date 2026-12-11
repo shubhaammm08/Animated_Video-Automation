@@ -1,0 +1,296 @@
+{
+ "title": "Mythology pack line-up",
+ "format": "9x16",
+ "fps": 30,
+ "duration": 22.0,
+ "captions": {
+  "mode": "none",
+  "cards": []
+ },
+ "shots": [
+  {
+   "id": "ram",
+   "label": "Ram",
+   "start": 0.0,
+   "end": 2.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "ram_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "ram"
+    }
+   ]
+  },
+  {
+   "id": "lakshman",
+   "label": "Lakshman",
+   "start": 2.0,
+   "end": 4.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "lakshman_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "lakshman"
+    }
+   ]
+  },
+  {
+   "id": "sita",
+   "label": "Sita",
+   "start": 4.0,
+   "end": 6.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "sita_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "sita"
+    }
+   ]
+  },
+  {
+   "id": "hanuman",
+   "label": "Hanuman",
+   "start": 6.0,
+   "end": 8.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "hanuman"
+    }
+   ]
+  },
+  {
+   "id": "hanuman_lift",
+   "label": "Hanuman lifting",
+   "start": 8.0,
+   "end": 10.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman_lift_c",
+     "x": 0.36,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "hanuman",
+     "opts": {
+      "pose": "lift"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hanuman_fly",
+   "label": "Hanuman flying",
+   "start": 10.0,
+   "end": 12.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "hanuman_fly_c",
+     "x": 0.36,
+     "scale": 1.08,
+     "facing": "right",
+     "type": "hanuman",
+     "opts": {
+      "pose": "fly",
+      "held": "mountain"
+     },
+     "y": 0.7
+    }
+   ]
+  },
+  {
+   "id": "ravan",
+   "label": "Ravan",
+   "start": 12.0,
+   "end": 14.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "ravan_c",
+     "x": 0.52,
+     "scale": 0.86,
+     "facing": "right",
+     "type": "ravan"
+    }
+   ]
+  },
+  {
+   "id": "rakshasa",
+   "label": "Rakshasa",
+   "start": 14.0,
+   "end": 16.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "rakshasa_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "rakshasa"
+    }
+   ]
+  },
+  {
+   "id": "vanara",
+   "label": "Vanara",
+   "start": 16.0,
+   "end": 18.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "vanara_c",
+     "x": 0.5,
+     "scale": 1.3,
+     "facing": "right",
+     "type": "vanara"
+    }
+   ]
+  },
+  {
+   "id": "deer",
+   "label": "Golden deer",
+   "start": 18.0,
+   "end": 20.0,
+   "sky": "amber",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "floor"
+    }
+   ],
+   "cast": [
+    {
+     "id": "deer_c",
+     "x": 0.5,
+     "scale": 1.2,
+     "facing": "right",
+     "type": "golden_deer"
+    }
+   ]
+  },
+  {
+   "id": "pushpak",
+   "label": "Pushpak vimana",
+   "start": 20.0,
+   "end": 22.0,
+   "sky": "dusk",
+   "transition_in": "cut",
+   "camera": {
+    "move": "none"
+   },
+   "set": [
+    {
+     "piece": "clouds",
+     "count": 3
+    },
+    {
+     "piece": "pushpak",
+     "x": 0.5,
+     "y": 0.52,
+     "scale": 1.1
+    }
+   ]
+  }
+ ],
+ "end": {
+  "type": "none"
+ }
+}
