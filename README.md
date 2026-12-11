@@ -1,14 +1,28 @@
 # Animated Video Automation
 
-A collection of 8 end-to-end `9:16` animated video projects, skills, and open-source production pipelines.
+A collection of 8 end-to-end `9:16` animated video projects, open-source production skills, and reference assets.
 
 ## Directory Layout
 
 - `projects/` — All 8 animated video projects (source scripts, audio, assets, previews, and final MP4s)
-- `skills/` — Production skills (`animated-video-production`, `puppet-skill`, and `stickman-video-director`)
+- `skills/` — Installed open-source animation & character creation skills
 - `references/` — Reference clips (`Video-28326.mp4`)
 
-## Projects Index
+## Skills Index (`skills/`)
+
+| Skill | Source / Author | Purpose |
+| --- | --- | --- |
+| `animated-video-production` | Local skill | End-to-end animation production brief, script, storyboard, audio & QA |
+| `puppet-skill` | Local skill (`puppet`) | Flat jointed-puppet shadow-box theatre with Indian instruments & `-14 LUFS` QA |
+| `tholu-bommalata-gods` | Custom skill | Andhra Pradesh Tholu Bommalata Hindu deity character & prop creator |
+| `stickman-video-director` | `kaomei/stickman-video-director` | 20-style stickman/whiteboard/mythology director (`B8`, `B9`, etc.) |
+| `mytho-animator-skill` | `i-amraj/mytho-animator-skill` | Hindu mythology animation & Granth storytelling skill |
+| `free-stickman-skill` | `i-amraj/free_stick_man_video_skill` | Forward-kinematics (FK) 2D stickman rigging & Playwright renderer |
+| `remotion-skills` | `remotion-dev/skills` | Official React/TypeScript motion graphics & spring physics skills |
+| `blender-mcp` | `ahujasid/blender-mcp` | True 3D modeling, rigging & EEVEE/Cycles rendering via Blender MCP |
+| `manim-skill` | `adithya-s-k/manim_skill` | Python Manim mathematical & technical explainer animations |
+
+## Projects Index (`projects/`)
 
 | # | Folder | Style | Language | Final MP4 |
 | --- | --- | --- | --- | --- |
