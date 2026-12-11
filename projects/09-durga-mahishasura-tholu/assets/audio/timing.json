@@ -1,0 +1,50 @@
+{
+  "total_duration": 25.87,
+  "master_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\09-durga-mahishasura-tholu\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "speaker": "NARRATOR",
+      "text": "जब महिषासुर के अहंकार ने स्वर्ग को हिला दिया, तब प्रकट हुईं माँ दुर्गा!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\09-durga-mahishasura-tholu\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.55,
+      "vo_dur": 5.35,
+      "scene_start": 0.0,
+      "scene_end": 6.35,
+      "scene_dur": 6.35
+    },
+    {
+      "id": 2,
+      "speaker": "MAHISHASURA",
+      "text": "हे देवी! मेरे बल के आगे कोई नहीं टिक सकता!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\09-durga-mahishasura-tholu\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 6.6,
+      "vo_dur": 4.87,
+      "scene_start": 6.35,
+      "scene_end": 11.92,
+      "scene_dur": 5.57
+    },
+    {
+      "id": 3,
+      "speaker": "MAA DURGA",
+      "text": "अहंकार का अंत निश्चित है, महिषासुर। अब धर्म की रक्षा होगी!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\09-durga-mahishasura-tholu\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 12.17,
+      "vo_dur": 6.31,
+      "scene_start": 11.92,
+      "scene_end": 18.98,
+      "scene_dur": 7.06
+    },
+    {
+      "id": 4,
+      "speaker": "NARRATOR",
+      "text": "माँ के त्रिशूल से अधर्म का नाश हुआ। जय माता दी!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\09-durga-mahishasura-tholu\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 19.23,
+      "vo_dur": 5.04,
+      "scene_start": 18.98,
+      "scene_end": 25.87,
+      "scene_dur": 6.89
+    }
+  ]
+}

@@ -34,3 +34,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 06 | `projects/06-hanuman-sanjeevani-puppet` | `puppet` Skill (Flat Jointed Puppet) | Hindi | `out/hanuman_sanjeevani_9x16.mp4` |
 | 07 | `projects/07-bhikshatana-tholu-telugu` | Tholu Bommalata (Code Puppets) | Telugu + EN subs | `renders/final/bhikshatana-tholu-bommalata-9x16.mp4` |
 | 08 | `projects/08-bhikshatana-tholu-hindi` | Tholu Bommalata (Custom Cutouts v2) | Hindi | `renders/final/bhikshatana-hindi-v2-9x16.mp4` |
+| 09 | `projects/09-durga-mahishasura-tholu` | Tholu Bommalata (Interactive Dual-Voice) | Hindi | `renders/final/durga-mahishasura-tholu-9x16.mp4` |
