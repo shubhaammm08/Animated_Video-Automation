@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 **/node_modules/
-stickman-video-director/
+skills/stickman-video-director/
+mythology-reel-project/
 .DS_Store
 Thumbs.db
