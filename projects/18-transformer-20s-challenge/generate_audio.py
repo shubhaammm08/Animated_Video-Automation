@@ -1,9 +1,8 @@
 """
-Upgraded 20.00s High-Retention Audio for Full Transformer Pipeline:
-- Instant 0.0s hook boom + whoosh
-- Curiosity-gap VO (en-US-AndrewNeural +12%)
-- Rising synth arpeggio + 0.28s strategic silence drop before "BLUE" slams at 84%
-- Accelerating heartbeat ticks in final 3s + RMS sidechain ducking
+Upgraded ~29s Interactive Teacher Audio for Full Transformer Pipeline:
+- Energetic Teacher VO (en-US-AndrewNeural) + 3-second Viewer Quiz ("Guess A, B, or C!")
+- Sub-bass booms, whooshes, 3..2..1 quiz ticks, 0.28s silence drop before reveal
+- Exports 30fps lip_sync_rms so the on-screen Teacher lip-syncs to every word
 """
 import asyncio
 import json
@@ -26,23 +25,28 @@ FPS = 30
 LINES = [
     {
         "id": 1,
-        "text": "ChatGPT predicts your next word in milliseconds—here is how in 20 seconds!",
-        "words": ["CHATGPT", "PREDICTS", "YOUR", "NEXT", "WORD", "IN", "MILLISECONDS—", "WATCH!"],
+        "text": "ChatGPT predicts your next word in milliseconds! Let's trace how—stay sharp!",
+        "words": ["CHATGPT", "PREDICTS", "YOUR", "NEXT", "WORD", "IN", "MILLISECONDS!", "WATCH!"],
     },
     {
         "id": 2,
-        "text": "First, text shatters into numbered tokens, then morphs into meaning vectors.",
-        "words": ["1.", "TEXT", "SHATTERS", "INTO", "TOKENS", "->", "MEANING", "VECTORS."],
+        "text": "Step one: text shatters into numbered tokens, then morphs into meaning vectors.",
+        "words": ["STEP", "1:", "TEXT", "SPLITS", "INTO", "TOKENS", "->", "VECTORS."],
     },
     {
         "id": 3,
-        "text": "Next, Query times Key fires attention beams across every word at once!",
-        "words": ["2.", "Q·K^T", "FIRES", "ATTENTION", "BEAMS", "ACROSS", "EVERY", "WORD!"],
+        "text": "Step two: Query times Key fires attention beams across every word at once!",
+        "words": ["STEP", "2:", "Q·K^T", "FIRES", "ATTENTION", "BEAMS", "EVERYWHERE!"],
     },
     {
         "id": 4,
-        "text": "Finally, Softmax scores the universe—and \"BLUE\" wins at 84 percent!",
-        "words": ["3.", "SOFTMAX", "SCORES", "ALL—", "\"BLUE\"", "WINS", "84%!"],
+        "text": "Now YOUR turn! The sky is... what? Comment A, B, or C in three, two, one!",
+        "words": ["YOUR", "TURN!", "COMMENT", "A,", "B,", "OR", "C", "IN", "3...", "2...", "1!"],
+    },
+    {
+        "id": 5,
+        "text": "Time's up! Softmax scores the universe—and A, \"BLUE\", wins at 84 percent!",
+        "words": ["TIME'S", "UP!", "SOFTMAX", "PICKS", "A:", "\"BLUE\"", "AT", "84%!"],
     },
 ]
 
@@ -52,7 +56,7 @@ async def synth_all():
     for item in LINES:
         mp3_path = os.path.join(VO_DIR, f"l{item['id']:02d}.mp3")
         wav_path = os.path.join(VO_DIR, f"l{item['id']:02d}.wav")
-        comm = edge_tts.Communicate(item["text"], VOICE, rate="+12%", pitch="+1Hz")
+        comm = edge_tts.Communicate(item["text"], VOICE, rate="+8%", pitch="+1Hz")
         await comm.save(mp3_path)
         subprocess.run(
             ["ffmpeg", "-y", "-i", mp3_path, "-ar", str(SR), "-ac", "1", wav_path],
@@ -71,7 +75,7 @@ def read_wav_mono(path: str) -> np.ndarray:
 
 def add_boom(buf: np.ndarray, t0: float, amp: float = 0.45):
     i0 = max(0, int(t0 * SR))
-    i1 = min(len(buf), i0 + int(0.65 * SR))
+    i1 = min(len(buf), i0 + int(0.60 * SR))
     if i1 <= i0:
         return
     lt = np.arange(i1 - i0, dtype=np.float32) / SR
@@ -79,7 +83,7 @@ def add_boom(buf: np.ndarray, t0: float, amp: float = 0.45):
     buf[i0:i1] += amp * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 4.5)
 
 
-def add_whoosh(buf: np.ndarray, t0: float, dur: float = 0.35, amp: float = 0.24, seed: int = 1):
+def add_whoosh(buf: np.ndarray, t0: float, dur: float = 0.35, amp: float = 0.22, seed: int = 1):
     rng = np.random.default_rng(seed)
     i0 = max(0, int(t0 * SR))
     i1 = min(len(buf), int((t0 + dur) * SR))
@@ -93,12 +97,12 @@ def add_whoosh(buf: np.ndarray, t0: float, dur: float = 0.35, amp: float = 0.24,
 
 def add_tick(buf: np.ndarray, t0: float, accent: bool = False):
     i0 = max(0, int(t0 * SR))
-    i1 = min(len(buf), i0 + int(0.04 * SR))
+    i1 = min(len(buf), i0 + int(0.05 * SR))
     if i1 <= i0:
         return
     lt = np.arange(i1 - i0, dtype=np.float32) / SR
-    f = 1550.0 if accent else 1020.0
-    buf[i0:i1] += (0.16 if accent else 0.08) * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 70.0)
+    f = 1600.0 if accent else 1020.0
+    buf[i0:i1] += (0.20 if accent else 0.08) * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 65.0)
 
 
 def add_chime(buf: np.ndarray, t0: float, freq: float = 880.0, amp: float = 0.24):
@@ -120,8 +124,9 @@ def main() -> None:
     for idx, item in enumerate(LINES):
         vo = read_wav_mono(item["vo_wav"])
         vo_dur = len(vo) / SR
-        lead = 0.12 if idx == 0 else (0.38 if idx == 3 else 0.18)
-        tail = 0.25
+        lead = 0.14 if idx == 0 else (0.38 if idx == 4 else 0.20)
+        # Extra 1.4s pause at end of Scene 4 so viewers have time to think in 3..2..1!
+        tail = 1.40 if idx == 3 else (0.90 if idx == 4 else 0.30)
         sc_start = round(cur, 3)
         vo_start = round(cur + lead, 3)
         sc_dur = round(lead + vo_dur + tail, 3)
@@ -150,10 +155,7 @@ def main() -> None:
         })
         cur = sc_end
 
-    total_dur = max(20.0, round(cur + 0.5, 3))
-    scenes[-1]["scene_end"] = total_dur
-    scenes[-1]["scene_dur"] = round(total_dur - scenes[-1]["scene_start"], 3)
-
+    total_dur = round(cur, 3)
     n_total = int(round(total_dur * SR))
     t = np.arange(n_total, dtype=np.float32) / SR
 
@@ -164,17 +166,15 @@ def main() -> None:
         i1 = min(n_total, i0 + len(vo))
         vo_track[i0:i1] += vo[: i1 - i0] * 0.96
 
-    # Strategic 0.28s silence drop right before Stage 4 winner
-    sil_start = scenes[3]["scene_start"] - 0.28
-    hit4_t = scenes[3]["scene_start"] + 0.04
+    sil_start = scenes[4]["scene_start"] - 0.30
+    hit5_t = scenes[4]["scene_start"] + 0.04
 
-    # Driving tech synth arpeggio + sub-bass
     score = 0.08 * np.sin(2 * np.pi * 110.0 * t)
     arp = [220.0, 277.18, 329.63, 440.0]
     ct = 0.0
     ai = 0
     while ct < total_dur - 0.4:
-        if sil_start <= ct <= hit4_t:
+        if sil_start <= ct <= hit5_t:
             ct += 0.18
             continue
         i0 = int(ct * SR)
@@ -184,35 +184,35 @@ def main() -> None:
         ai += 1
         ct += 0.22
 
-    score[int(max(0, sil_start) * SR) : int(hit4_t * SR)] = 0.0
+    score[int(max(0, sil_start) * SR) : int(hit5_t * SR)] = 0.0
 
-    # Instant 0s hook boom + stage whooshes + silence drop slam + final chime
     add_boom(score, 0.01, amp=0.45)
     add_whoosh(score, 0.02, 0.35, amp=0.25, seed=1)
-    for sc in scenes[1:3]:
+    for sc in scenes[1:4]:
         add_whoosh(score, sc["scene_start"], 0.32, amp=0.22, seed=sc["id"])
-        add_boom(score, sc["scene_start"] + 0.02, amp=0.30)
-    add_boom(score, hit4_t, amp=0.52)
-    add_chime(score, max(0.0, total_dur - 1.1), freq=880.0, amp=0.24)
+        add_boom(score, sc["scene_start"] + 0.02, amp=0.28)
+    add_boom(score, hit5_t, amp=0.52)
+    add_chime(score, hit5_t + 0.08, freq=880.0, amp=0.24)
 
-    for sec in range(int(total_dur)):
-        add_tick(score, float(sec), accent=(sec >= int(total_dur) - 3))
-        if sec >= int(total_dur) - 3:
-            add_tick(score, sec + 0.5, accent=True)
+    # 3..2..1 Quiz Ticks during Scene 4!
+    s4_end = scenes[3]["scene_end"]
+    for k in range(3):
+        add_tick(score, s4_end - 3.0 + k, accent=True)
 
-    fade_out = int(0.35 * SR)
+    fade_out = int(0.4 * SR)
     score[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
 
     win = int(SR / FPS)
     n_frames = int(round(total_dur * FPS))
+    lip_sync_rms = []
     duck = np.ones(n_total, dtype=np.float32)
     for fidx in range(n_frames):
         s0 = int(fidx * win)
         s1 = min(n_total, s0 + win)
-        if s1 > s0:
-            rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2)))
-            if rms > 0.02:
-                duck[s0:s1] = 0.36
+        rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2))) if s1 > s0 else 0.0
+        lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
+        if rms > 0.02:
+            duck[s0:s1] = 0.36
     duck = np.convolve(duck, np.ones(700, dtype=np.float32) / 700.0, mode="same")
 
     master = np.clip(vo_track + score * duck, -0.95, 0.95)
@@ -227,9 +227,10 @@ def main() -> None:
         json.dump({
             "total_duration": total_dur,
             "fps": FPS,
-            "hit4_t": round(hit4_t, 3),
+            "hit5_t": round(hit5_t, 3),
             "master_wav": MASTER_WAV,
             "scenes": scenes,
+            "lip_sync_rms": lip_sync_rms,
         }, f, ensure_ascii=False, indent=2)
 
     print(f"Generated {MASTER_WAV} ({total_dur:.2f}s, {n_frames} frames)")

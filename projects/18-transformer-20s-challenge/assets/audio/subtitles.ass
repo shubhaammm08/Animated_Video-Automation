@@ -1,5 +1,5 @@
 [Script Info]
-Title: Transformer Pipeline 20s Hook - Word-Pop Captions
+Title: Interactive AI Teacher Transformer - Word-Pop Captions
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -8,38 +8,49 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: PopCap,Poppins,54,&H00FFFFFF,&H00FFFFFF,&H0004060E,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,65,65,185,1
+Style: PopCap,Poppins,52,&H00FFFFFF,&H00FFFFFF,&H0004060E,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,65,65,165,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.12,0:00:00.69,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}CHATGPT{\r} PREDICTS YOUR
-Dialogue: 1,0:00:00.69,0:00:01.27,PopCap,,0,0,0,,CHATGPT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}PREDICTS{\r} YOUR
-Dialogue: 1,0:00:01.27,0:00:01.94,PopCap,,0,0,0,,CHATGPT PREDICTS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}YOUR{\r}
-Dialogue: 1,0:00:01.84,0:00:02.41,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}NEXT{\r} WORD IN
-Dialogue: 1,0:00:02.41,0:00:02.98,PopCap,,0,0,0,,NEXT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WORD{\r} IN
-Dialogue: 1,0:00:02.98,0:00:03.66,PopCap,,0,0,0,,NEXT WORD {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}IN{\r}
-Dialogue: 1,0:00:03.56,0:00:04.13,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}MILLISECONDS—{\r} WATCH!
-Dialogue: 1,0:00:04.13,0:00:04.80,PopCap,,0,0,0,,MILLISECONDS— {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WATCH!{\r}
-Dialogue: 1,0:00:05.13,0:00:05.64,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}1.{\r} TEXT SHATTERS
-Dialogue: 1,0:00:05.64,0:00:06.15,PopCap,,0,0,0,,1. {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TEXT{\r} SHATTERS
-Dialogue: 1,0:00:06.15,0:00:06.76,PopCap,,0,0,0,,1. TEXT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}SHATTERS{\r}
-Dialogue: 1,0:00:06.66,0:00:07.17,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}INTO{\r} TOKENS ->
-Dialogue: 1,0:00:07.17,0:00:07.68,PopCap,,0,0,0,,INTO {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TOKENS{\r} ->
-Dialogue: 1,0:00:07.68,0:00:08.29,PopCap,,0,0,0,,INTO TOKENS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}->{\r}
-Dialogue: 1,0:00:08.19,0:00:08.70,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}MEANING{\r} VECTORS.
-Dialogue: 1,0:00:08.70,0:00:09.31,PopCap,,0,0,0,,MEANING {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}VECTORS.{\r}
-Dialogue: 1,0:00:09.64,0:00:10.14,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}2.{\r} Q·K^T FIRES
-Dialogue: 1,0:00:10.14,0:00:10.65,PopCap,,0,0,0,,2. {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}Q·K^T{\r} FIRES
-Dialogue: 1,0:00:10.65,0:00:11.25,PopCap,,0,0,0,,2. Q·K^T {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}FIRES{\r}
-Dialogue: 1,0:00:11.15,0:00:11.65,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}ATTENTION{\r} BEAMS ACROSS
-Dialogue: 1,0:00:11.65,0:00:12.15,PopCap,,0,0,0,,ATTENTION {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}BEAMS{\r} ACROSS
-Dialogue: 1,0:00:12.15,0:00:12.75,PopCap,,0,0,0,,ATTENTION BEAMS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}ACROSS{\r}
-Dialogue: 1,0:00:12.65,0:00:13.15,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}EVERY{\r} WORD!
-Dialogue: 1,0:00:13.15,0:00:13.75,PopCap,,0,0,0,,EVERY {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WORD!{\r}
-Dialogue: 1,0:00:14.28,0:00:14.96,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}3.{\r} SOFTMAX SCORES
-Dialogue: 1,0:00:14.96,0:00:15.65,PopCap,,0,0,0,,3. {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}SOFTMAX{\r} SCORES
-Dialogue: 1,0:00:15.65,0:00:16.43,PopCap,,0,0,0,,3. SOFTMAX {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}SCORES{\r}
-Dialogue: 1,0:00:16.33,0:00:17.01,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}ALL—{\r} "BLUE" WINS
-Dialogue: 1,0:00:17.01,0:00:17.69,PopCap,,0,0,0,,ALL— {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}"BLUE"{\r} WINS
-Dialogue: 1,0:00:17.69,0:00:18.48,PopCap,,0,0,0,,ALL— "BLUE" {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WINS{\r}
-Dialogue: 1,0:00:18.38,0:00:19.16,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}84%!{\r}
+Dialogue: 1,0:00:00.14,0:00:00.75,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}CHATGPT{\r} PREDICTS YOUR
+Dialogue: 1,0:00:00.75,0:00:01.35,PopCap,,0,0,0,,CHATGPT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}PREDICTS{\r} YOUR
+Dialogue: 1,0:00:01.35,0:00:02.08,PopCap,,0,0,0,,CHATGPT PREDICTS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}YOUR{\r}
+Dialogue: 1,0:00:01.96,0:00:02.56,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}NEXT{\r} WORD IN
+Dialogue: 1,0:00:02.56,0:00:03.17,PopCap,,0,0,0,,NEXT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WORD{\r} IN
+Dialogue: 1,0:00:03.17,0:00:03.90,PopCap,,0,0,0,,NEXT WORD {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}IN{\r}
+Dialogue: 1,0:00:03.78,0:00:04.38,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}MILLISECONDS!{\r} WATCH!
+Dialogue: 1,0:00:04.38,0:00:05.11,PopCap,,0,0,0,,MILLISECONDS! {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}WATCH!{\r}
+Dialogue: 1,0:00:05.49,0:00:06.04,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}STEP{\r} 1: TEXT
+Dialogue: 1,0:00:06.04,0:00:06.59,PopCap,,0,0,0,,STEP {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}1:{\r} TEXT
+Dialogue: 1,0:00:06.59,0:00:07.25,PopCap,,0,0,0,,STEP 1: {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TEXT{\r}
+Dialogue: 1,0:00:07.13,0:00:07.68,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}SPLITS{\r} INTO TOKENS
+Dialogue: 1,0:00:07.68,0:00:08.23,PopCap,,0,0,0,,SPLITS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}INTO{\r} TOKENS
+Dialogue: 1,0:00:08.23,0:00:08.90,PopCap,,0,0,0,,SPLITS INTO {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TOKENS{\r}
+Dialogue: 1,0:00:08.78,0:00:09.33,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}->{\r} VECTORS.
+Dialogue: 1,0:00:09.33,0:00:10.00,PopCap,,0,0,0,,-> {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}VECTORS.{\r}
+Dialogue: 1,0:00:10.38,0:00:11.02,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}STEP{\r} 2: Q·K^T
+Dialogue: 1,0:00:11.02,0:00:11.65,PopCap,,0,0,0,,STEP {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}2:{\r} Q·K^T
+Dialogue: 1,0:00:11.65,0:00:12.41,PopCap,,0,0,0,,STEP 2: {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}Q·K^T{\r}
+Dialogue: 1,0:00:12.29,0:00:12.93,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}FIRES{\r} ATTENTION BEAMS
+Dialogue: 1,0:00:12.93,0:00:13.57,PopCap,,0,0,0,,FIRES {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}ATTENTION{\r} BEAMS
+Dialogue: 1,0:00:13.57,0:00:14.33,PopCap,,0,0,0,,FIRES ATTENTION {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}BEAMS{\r}
+Dialogue: 1,0:00:14.21,0:00:14.96,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}EVERYWHERE!{\r}
+Dialogue: 1,0:00:15.34,0:00:15.90,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}YOUR{\r} TURN! COMMENT
+Dialogue: 1,0:00:15.90,0:00:16.45,PopCap,,0,0,0,,YOUR {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TURN!{\r} COMMENT
+Dialogue: 1,0:00:16.45,0:00:17.12,PopCap,,0,0,0,,YOUR TURN! {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}COMMENT{\r}
+Dialogue: 1,0:00:17.00,0:00:17.55,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}A,{\r} B, OR
+Dialogue: 1,0:00:17.55,0:00:18.10,PopCap,,0,0,0,,A, {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}B,{\r} OR
+Dialogue: 1,0:00:18.10,0:00:18.78,PopCap,,0,0,0,,A, B, {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}OR{\r}
+Dialogue: 1,0:00:18.66,0:00:19.21,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}C{\r} IN 3...
+Dialogue: 1,0:00:19.21,0:00:19.76,PopCap,,0,0,0,,C {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}IN{\r} 3...
+Dialogue: 1,0:00:19.76,0:00:20.43,PopCap,,0,0,0,,C IN {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}3...{\r}
+Dialogue: 1,0:00:20.31,0:00:20.86,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}2...{\r} 1!
+Dialogue: 1,0:00:20.86,0:00:21.54,PopCap,,0,0,0,,2... {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}1!{\r}
+Dialogue: 1,0:00:23.20,0:00:23.85,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}TIME'S{\r} UP! SOFTMAX
+Dialogue: 1,0:00:23.85,0:00:24.50,PopCap,,0,0,0,,TIME'S {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}UP!{\r} SOFTMAX
+Dialogue: 1,0:00:24.50,0:00:25.27,PopCap,,0,0,0,,TIME'S UP! {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}SOFTMAX{\r}
+Dialogue: 1,0:00:25.15,0:00:25.80,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}PICKS{\r} A: "BLUE"
+Dialogue: 1,0:00:25.80,0:00:26.45,PopCap,,0,0,0,,PICKS {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}A:{\r} "BLUE"
+Dialogue: 1,0:00:26.45,0:00:27.22,PopCap,,0,0,0,,PICKS A: {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}"BLUE"{\r}
+Dialogue: 1,0:00:27.10,0:00:27.75,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}AT{\r} 84%!
+Dialogue: 1,0:00:27.75,0:00:28.52,PopCap,,0,0,0,,AT {\c&H0038C8FF&\fscx118\fscy118\t(0,75,\fscx105\fscy105)}84%!{\r}
