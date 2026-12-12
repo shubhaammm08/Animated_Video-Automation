@@ -4,7 +4,8 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 
 ## Directory Layout
 
-- `projects/` — All 8 animated video projects (source scripts, audio, assets, previews, and final MP4s)
+- `VIDEO_PRODUCTION_PLAYBOOK.md` — Mandatory pre-flight checklist of mistakes avoided, technical rules, and user preferences
+- `projects/` — All animated video projects (source scripts, audio, assets, previews, and final MP4s)
 - `skills/` — Installed open-source animation & character creation skills
 - `references/` — Reference clips (`Video-28326.mp4`)
 
@@ -21,6 +22,8 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | `remotion-skills` | `remotion-dev/skills` | Official React/TypeScript motion graphics & spring physics skills |
 | `blender-mcp` | `ahujasid/blender-mcp` | True 3D modeling, rigging & EEVEE/Cycles rendering via Blender MCP |
 | `manim-skill` | `adithya-s-k/manim_skill` | Python Manim mathematical & technical explainer animations |
+| `viewer-psychology-soundtrack` | Custom skill | Retention hooks, pattern interrupts, silence drops, Foley & RMS ducking |
+| `articulated-2d-animator` | Custom skill | 30fps two-bone limb kinematics, RMS lip-sync, blinking, tail/cloth & parallax |
 
 ## Projects Index (`projects/`)
 
