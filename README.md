@@ -35,3 +35,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 07 | `projects/07-bhikshatana-tholu-telugu` | Tholu Bommalata (Code Puppets) | Telugu + EN subs | `renders/final/bhikshatana-tholu-bommalata-9x16.mp4` |
 | 08 | `projects/08-bhikshatana-tholu-hindi` | Tholu Bommalata (Custom Cutouts v2) | Hindi | `renders/final/bhikshatana-hindi-v2-9x16.mp4` |
 | 09 | `projects/09-durga-mahishasura-tholu` | Tholu Bommalata (Interactive Dual-Voice) | Hindi | `renders/final/durga-mahishasura-tholu-9x16.mp4` |
+| 10 | `projects/10-durga-mahishasura-3d-blender` | 3D CGI + Blender (Interactive Dual-Voice) | Hindi + EN | `renders/final/durga-mahishasura-3d-9x16.mp4` |

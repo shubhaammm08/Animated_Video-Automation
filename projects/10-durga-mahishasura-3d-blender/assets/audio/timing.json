@@ -1,0 +1,66 @@
+{
+  "total_duration": 38.33,
+  "master_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "speaker": "NARRATOR",
+      "text": "जब महिषासुर के अहंकार ने तीनों लोकों को हिला दिया, तब देवताओं की पुकार पर प्रकट हुईं माँ दुर्गा!",
+      "en": "When Mahishasura's arrogance shook the three worlds, Maa Durga appeared!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.7,
+      "vo_dur": 7.44,
+      "scene_start": 0.0,
+      "scene_end": 9.04,
+      "scene_dur": 9.04
+    },
+    {
+      "id": 2,
+      "speaker": "MAHISHASURA",
+      "text": "हे देवी! मेरे बल और वरदान के आगे कोई नहीं टिक सकता!",
+      "en": "O Goddess! None can stand before my strength and boon!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 9.34,
+      "vo_dur": 5.86,
+      "scene_start": 9.04,
+      "scene_end": 16.05,
+      "scene_dur": 7.01
+    },
+    {
+      "id": 3,
+      "speaker": "MAA DURGA",
+      "text": "अहंकार का अंत निश्चित है, महिषासुर। अब धर्म की रक्षा होगी!",
+      "en": "The end of arrogance is certain, Mahishasura. Dharma shall prevail!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 16.35,
+      "vo_dur": 6.58,
+      "scene_start": 16.05,
+      "scene_end": 23.83,
+      "scene_dur": 7.78
+    },
+    {
+      "id": 4,
+      "speaker": "NARRATOR",
+      "text": "भीषण संग्राम के बाद, माँ दुर्गा के दिव्य त्रिशूल से अधर्म का नाश हुआ!",
+      "en": "After a fierce battle, Maa Durga's divine Trishul destroyed adharma!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 24.13,
+      "vo_dur": 5.64,
+      "scene_start": 23.83,
+      "scene_end": 30.77,
+      "scene_dur": 6.94
+    },
+    {
+      "id": 5,
+      "speaker": "MAA DURGA",
+      "text": "जहाँ धर्म है, वहीं विजय है। जय माता दी!",
+      "en": "Where there is Dharma, there is victory. Jai Mata Di!",
+      "vo_wav": "C:\\Users\\admin\\Desktop\\Video\\projects\\10-durga-mahishasura-3d-blender\\assets\\audio\\vo\\l05.wav",
+      "vo_start": 31.07,
+      "vo_dur": 5.06,
+      "scene_start": 30.77,
+      "scene_end": 38.33,
+      "scene_dur": 7.56
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[Script Info]
+Title: Maa Durga vs Mahishasura 3D
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TitleHi,Tiro Devanagari Hindi,66,&H0066D9FF,&H000000FF,&H00080614,&HC0000000,0,0,0,0,100,100,0,0,1,4,2,8,60,60,110,1
+Style: TitleEn,Cormorant,38,&H00E8ECFF,&H000000FF,&H00080614,&HC0000000,-1,0,0,0,100,100,2,0,1,3,2,8,60,60,192,1
+Style: SpeakerDurga,Tiro Devanagari Hindi,36,&H0066D9FF,&H000000FF,&H000A0812,&HC0000000,0,0,0,0,100,100,0,0,1,3,1,2,60,60,335,1
+Style: SpeakerAsura,Tiro Devanagari Hindi,36,&H005566FF,&H000000FF,&H000A0812,&HC0000000,0,0,0,0,100,100,0,0,1,3,1,2,60,60,335,1
+Style: SubHi,Tiro Devanagari Hindi,48,&H00FFFFFF,&H000000FF,&H00080610,&HB0000000,0,0,0,0,100,100,0,0,1,4,2,2,64,64,205,1
+Style: SubEn,Cormorant,36,&H00DCE6FF,&H000000FF,&H00080610,&HB0000000,-1,0,0,0,100,100,0.5,0,1,3,2,2,64,64,95,1
+Style: FinaleHi,Tiro Devanagari Hindi,92,&H0066D9FF,&H000000FF,&H000A0812,&HD0000000,0,0,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+Style: FinaleEn,Cormorant,46,&H00FFFFFF,&H000000FF,&H000A0812,&HD0000000,-1,0,0,0,100,100,4,0,1,3,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:02.35,TitleHi,,0,0,0,,{\fad(250,350)}॥ महिषासुर मर्दिनी ॥
+Dialogue: 2,0:00:00.15,0:00:02.35,TitleEn,,0,0,0,,{\fad(250,350)}MAA DURGA VS MAHISHASURA
+Dialogue: 1,0:00:00.60,0:00:08.39,SubHi,,0,0,0,,{\fad(150,150)}जब महिषासुर के अहंकार ने तीनों लोकों को हिला दिया, तब देवताओं की पुकार पर प्रकट हुईं माँ दुर्गा!
+Dialogue: 1,0:00:00.60,0:00:08.39,SubEn,,0,0,0,,{\fad(150,150)}When Mahishasura's arrogance shook the three worlds, Maa Durga appeared!
+Dialogue: 1,0:00:09.24,0:00:15.45,SpeakerAsura,,0,0,0,,{\fad(150,150)}[ महिषासुर  |  MAHISHASURA ]
+Dialogue: 1,0:00:09.24,0:00:15.45,SubHi,,0,0,0,,{\fad(150,150)}हे देवी! मेरे बल और वरदान के आगे कोई नहीं टिक सकता!
+Dialogue: 1,0:00:09.24,0:00:15.45,SubEn,,0,0,0,,{\fad(150,150)}O Goddess! None can stand before my strength and boon!
+Dialogue: 1,0:00:16.25,0:00:23.18,SpeakerDurga,,0,0,0,,{\fad(150,150)}[ माँ दुर्गा  |  MAA DURGA ]
+Dialogue: 1,0:00:16.25,0:00:23.18,SubHi,,0,0,0,,{\fad(150,150)}अहंकार का अंत निश्चित है, महिषासुर। अब धर्म की रक्षा होगी!
+Dialogue: 1,0:00:16.25,0:00:23.18,SubEn,,0,0,0,,{\fad(150,150)}The end of arrogance is certain, Mahishasura. Dharma shall prevail!
+Dialogue: 1,0:00:24.03,0:00:30.02,SubHi,,0,0,0,,{\fad(150,150)}भीषण संग्राम के बाद, माँ दुर्गा के दिव्य त्रिशूल से अधर्म का नाश हुआ!
+Dialogue: 1,0:00:24.03,0:00:30.02,SubEn,,0,0,0,,{\fad(150,150)}After a fierce battle, Maa Durga's divine Trishul destroyed adharma!
+Dialogue: 1,0:00:30.97,0:00:36.38,SpeakerDurga,,0,0,0,,{\fad(150,150)}[ माँ दुर्गा  |  MAA DURGA ]
+Dialogue: 1,0:00:30.97,0:00:36.38,SubHi,,0,0,0,,{\fad(150,150)}जहाँ धर्म है, वहीं विजय है। जय माता दी!
+Dialogue: 1,0:00:30.97,0:00:36.38,SubEn,,0,0,0,,{\fad(150,150)}Where there is Dharma, there is victory. Jai Mata Di!
+Dialogue: 3,0:00:35.43,0:00:38.33,FinaleHi,,0,0,0,,{\pos(540,910)\fad(400,200)}॥ जय माता दी ॥
+Dialogue: 3,0:00:35.43,0:00:38.33,FinaleEn,,0,0,0,,{\pos(540,1010)\fad(400,200)}JAI MATA DI
