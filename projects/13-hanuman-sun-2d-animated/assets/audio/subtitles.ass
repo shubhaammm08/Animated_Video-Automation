@@ -1,0 +1,25 @@
+[Script Info]
+Title: Baal Hanuman & The Sun (Articulated 2D Animation)
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTitle,Cinzel,58,&H0045D6FF,&H000000FF,&H00120804,&HC0000000,-1,0,0,0,100,100,2,0,1,4,2,8,60,60,115,1
+Style: SubEn,Poppins,44,&H00FFFFFF,&H000000FF,&H00100804,&HC0000000,-1,0,0,0,100,100,0.5,0,1,4,2,2,64,64,140,1
+Style: FinaleMain,Cinzel,72,&H0045D6FF,&H000000FF,&H00120804,&HD0000000,-1,0,0,0,100,100,3,0,1,5,3,5,60,60,0,1
+Style: FinaleSub,Poppins,36,&H00FFFFFF,&H000000FF,&H00120804,&HD0000000,-1,0,0,0,100,100,2,0,1,3,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.20,HookTitle,,0,0,0,,{\fad(80,250)}THE BOY WHO ATE THE SUN
+Dialogue: 1,0:00:00.20,0:00:06.77,SubEn,,0,0,0,,{\fad(100,120)}Have you heard? A tiny monkey mistook the Sun for a mango—and swallowed it!
+Dialogue: 1,0:00:07.21,0:00:14.01,SubEn,,0,0,0,,{\fad(100,120)}Hungry Baal Hanuman leaped so high into the sky that even the clouds fell behind!
+Dialogue: 1,0:00:14.45,0:00:21.57,SubEn,,0,0,0,,{\fad(100,120)}The gods trembled at the Sun's heat, yet little Hanuman smiled and flew closer!
+Dialogue: 1,0:00:22.01,0:00:28.84,SubEn,,0,0,0,,{\fad(100,120)}Then Lord Indra hurled his thunderbolt... and silence fell across the universe!
+Dialogue: 1,0:00:29.28,0:00:36.54,SubEn,,0,0,0,,{\fad(100,120)}Seeing his boundless power, the gods blessed him with immortality! Jai Bajrangbali!
+Dialogue: 3,0:00:35.16,0:00:37.26,FinaleMain,,0,0,0,,{\pos(540,420)\fad(250,200)}JAI BAJRANGBALI
+Dialogue: 3,0:00:35.16,0:00:37.26,FinaleSub,,0,0,0,,{\pos(540,505)\fad(250,200)}BAAL HANUMAN · ARTICULATED 2D
