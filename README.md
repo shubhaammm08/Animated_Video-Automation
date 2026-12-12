@@ -37,3 +37,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 09 | `projects/09-durga-mahishasura-tholu` | Tholu Bommalata (Interactive Dual-Voice) | Hindi | `renders/final/durga-mahishasura-tholu-9x16.mp4` |
 | 10 | `projects/10-durga-mahishasura-3d-blender` | 3D CGI + Blender (Interactive Dual-Voice) | Hindi + EN | `renders/final/durga-mahishasura-3d-9x16.mp4` |
 | 11 | `projects/11-krishna-ghibli-stickman-a8` | A8 Studio Ghibli Stickman | Hindi + EN | `renders/final/krishna-ghibli-stickman-9x16.mp4` |
+| 12 | `projects/12-boy-who-cried-mammoth-a3` | A3 Prehistoric Dark Comedy (Aesop's Fable) | English | `renders/final/mammoth-boy-a3-9x16.mp4` |

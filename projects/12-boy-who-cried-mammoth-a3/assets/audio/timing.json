@@ -1,0 +1,56 @@
+{
+  "total_duration": 43.1,
+  "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Every village needs a lookout. Unfortunately, ours hired Pip — who was deeply bored.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.45,
+      "vo_dur": 6.816,
+      "scene_start": 0.0,
+      "scene_end": 7.966,
+      "scene_dur": 7.966
+    },
+    {
+      "id": 2,
+      "text": "\"MAMMOTH!\" he screamed. The tribe sprinted uphill with clubs, only to find Pip laughing.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 8.316,
+      "vo_dur": 6.984,
+      "scene_start": 7.966,
+      "scene_end": 16.0,
+      "scene_dur": 8.034
+    },
+    {
+      "id": 3,
+      "text": "The next day: \"MAMMOTH!\" Again, everyone ran. Again, zero mammoths. Just pure disappointment.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 16.35,
+      "vo_dur": 9.744,
+      "scene_start": 16.0,
+      "scene_end": 26.794,
+      "scene_dur": 10.794
+    },
+    {
+      "id": 4,
+      "text": "On day three, a real ten-ton mammoth showed up. Pip blew his horn as hard as he could.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 27.144,
+      "vo_dur": 6.6,
+      "scene_start": 26.794,
+      "scene_end": 34.444,
+      "scene_dur": 7.65
+    },
+    {
+      "id": 5,
+      "text": "The tribe didn't even blink. Moral of the story: nobody believes a liar — even when he's lunch.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\12-boy-who-cried-mammoth-a3\\assets\\audio\\vo\\l05.wav",
+      "vo_start": 34.794,
+      "vo_dur": 7.056,
+      "scene_start": 34.444,
+      "scene_end": 43.1,
+      "scene_dur": 8.656
+    }
+  ]
+}
