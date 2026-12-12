@@ -1,0 +1,57 @@
+[Script Info]
+Title: Samudra Manthan Unified 2D - Word-Pop Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cinzel,54,&H0038D4FF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,3,0,1,5,3,8,60,60,115,1
+Style: PopCap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H00080610,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,70,70,210,1
+Style: FinaleHi,Tiro Devanagari Hindi,86,&H0038D4FF,&H000000FF,&H00080610,&H00000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+Style: FinaleEn,Cinzel,44,&H00FFFFFF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,4,0,1,4,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.40,HookTop,,0,0,0,,{\fad(60,250)}SAMUDRA MANTHAN
+Dialogue: 1,0:00:00.22,0:00:00.96,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DEVAS{\r} AND ASURAS CHURNED
+Dialogue: 1,0:00:00.96,0:00:01.70,PopCap,,0,0,0,,DEVAS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} ASURAS CHURNED
+Dialogue: 1,0:00:01.70,0:00:02.44,PopCap,,0,0,0,,DEVAS AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ASURAS{\r} CHURNED
+Dialogue: 1,0:00:02.44,0:00:03.33,PopCap,,0,0,0,,DEVAS AND ASURAS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CHURNED{\r}
+Dialogue: 1,0:00:03.19,0:00:03.93,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} OCEAN WITH VASUKI
+Dialogue: 1,0:00:03.93,0:00:04.67,PopCap,,0,0,0,,THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}OCEAN{\r} WITH VASUKI
+Dialogue: 1,0:00:04.67,0:00:05.41,PopCap,,0,0,0,,THE OCEAN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WITH{\r} VASUKI
+Dialogue: 1,0:00:05.41,0:00:06.29,PopCap,,0,0,0,,THE OCEAN WITH {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}VASUKI{\r}
+Dialogue: 1,0:00:06.15,0:00:06.89,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} KURMA...
+Dialogue: 1,0:00:06.89,0:00:07.78,PopCap,,0,0,0,,AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}KURMA...{\r}
+Dialogue: 1,0:00:08.39,0:00:08.94,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DEADLY{\r} HALAHALA POISON ERUPTED
+Dialogue: 1,0:00:08.94,0:00:09.49,PopCap,,0,0,0,,DEADLY {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HALAHALA{\r} POISON ERUPTED
+Dialogue: 1,0:00:09.49,0:00:10.05,PopCap,,0,0,0,,DEADLY HALAHALA {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}POISON{\r} ERUPTED
+Dialogue: 1,0:00:10.05,0:00:10.74,PopCap,,0,0,0,,DEADLY HALAHALA POISON {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ERUPTED{\r}
+Dialogue: 1,0:00:10.60,0:00:11.16,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FIRST—{\r} AND EVERYONE FLED
+Dialogue: 1,0:00:11.16,0:00:11.71,PopCap,,0,0,0,,FIRST— {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} EVERYONE FLED
+Dialogue: 1,0:00:11.71,0:00:12.27,PopCap,,0,0,0,,FIRST— AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EVERYONE{\r} FLED
+Dialogue: 1,0:00:12.27,0:00:12.96,PopCap,,0,0,0,,FIRST— AND EVERYONE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FLED{\r}
+Dialogue: 1,0:00:12.82,0:00:13.38,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IN{\r} FEAR!
+Dialogue: 1,0:00:13.38,0:00:14.07,PopCap,,0,0,0,,IN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FEAR!{\r}
+Dialogue: 1,0:00:14.90,0:00:15.59,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ONLY{\r} MAHADEV STEPPED FORWARD...
+Dialogue: 1,0:00:15.59,0:00:16.28,PopCap,,0,0,0,,ONLY {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}MAHADEV{\r} STEPPED FORWARD...
+Dialogue: 1,0:00:16.28,0:00:16.97,PopCap,,0,0,0,,ONLY MAHADEV {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}STEPPED{\r} FORWARD...
+Dialogue: 1,0:00:16.97,0:00:17.80,PopCap,,0,0,0,,ONLY MAHADEV STEPPED {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FORWARD...{\r}
+Dialogue: 1,0:00:17.66,0:00:18.35,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} DRANK THE POISON
+Dialogue: 1,0:00:18.35,0:00:19.04,PopCap,,0,0,0,,AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DRANK{\r} THE POISON
+Dialogue: 1,0:00:19.04,0:00:19.73,PopCap,,0,0,0,,AND DRANK {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} POISON
+Dialogue: 1,0:00:19.73,0:00:20.57,PopCap,,0,0,0,,AND DRANK THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}POISON{\r}
+Dialogue: 1,0:00:20.43,0:00:21.26,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HIMSELF!{\r}
+Dialogue: 1,0:00:21.87,0:00:22.73,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HIS{\r} THROAT TURNED BLUE—
+Dialogue: 1,0:00:22.73,0:00:23.59,PopCap,,0,0,0,,HIS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THROAT{\r} TURNED BLUE—
+Dialogue: 1,0:00:23.59,0:00:24.45,PopCap,,0,0,0,,HIS THROAT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}TURNED{\r} BLUE—
+Dialogue: 1,0:00:24.45,0:00:25.45,PopCap,,0,0,0,,HIS THROAT TURNED {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BLUE—{\r}
+Dialogue: 1,0:00:25.31,0:00:26.17,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}NEELKANTH!{\r} HAR HAR MAHADEV!
+Dialogue: 1,0:00:26.17,0:00:27.03,PopCap,,0,0,0,,NEELKANTH! {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r} HAR MAHADEV!
+Dialogue: 1,0:00:27.03,0:00:27.89,PopCap,,0,0,0,,NEELKANTH! HAR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r} MAHADEV!
+Dialogue: 1,0:00:27.89,0:00:28.89,PopCap,,0,0,0,,NEELKANTH! HAR HAR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}MAHADEV!{\r}
+Dialogue: 3,0:00:27.70,0:00:29.90,FinaleHi,,0,0,0,,{\pos(540,420)\fad(250,200)}॥ हर हर महादेव ॥
+Dialogue: 3,0:00:27.70,0:00:29.90,FinaleEn,,0,0,0,,{\pos(540,515)\fad(250,200)}HAR HAR MAHADEV

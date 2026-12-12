@@ -1,0 +1,241 @@
+{
+  "total_duration": 29.904,
+  "fps": 30,
+  "impact_t": 14.42,
+  "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\16-samudra-manthan-unified-2d\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "hi": "जब देवताओं और असुरों ने कछुए कूर्म पर मंदराचल पर्वत रखकर वासुकि नाग से समुद्र मथा...",
+      "en_words": [
+        {
+          "word": "DEVAS",
+          "start": 0.22,
+          "end": 0.962
+        },
+        {
+          "word": "AND",
+          "start": 0.962,
+          "end": 1.703
+        },
+        {
+          "word": "ASURAS",
+          "start": 1.703,
+          "end": 2.445
+        },
+        {
+          "word": "CHURNED",
+          "start": 2.445,
+          "end": 3.186
+        },
+        {
+          "word": "THE",
+          "start": 3.186,
+          "end": 3.928
+        },
+        {
+          "word": "OCEAN",
+          "start": 3.928,
+          "end": 4.67
+        },
+        {
+          "word": "WITH",
+          "start": 4.67,
+          "end": 5.411
+        },
+        {
+          "word": "VASUKI",
+          "start": 5.411,
+          "end": 6.153
+        },
+        {
+          "word": "AND",
+          "start": 6.153,
+          "end": 6.894
+        },
+        {
+          "word": "KURMA...",
+          "start": 6.894,
+          "end": 7.636
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\16-samudra-manthan-unified-2d\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.22,
+      "vo_dur": 7.416,
+      "scene_start": 0.0,
+      "scene_end": 8.086,
+      "scene_dur": 8.086
+    },
+    {
+      "id": 2,
+      "hi": "तो अमृत से पहले भयानक हलाहल विष निकला—और सब डरकर भाग गए!",
+      "en_words": [
+        {
+          "word": "DEADLY",
+          "start": 8.386,
+          "end": 8.94
+        },
+        {
+          "word": "HALAHALA",
+          "start": 8.94,
+          "end": 9.495
+        },
+        {
+          "word": "POISON",
+          "start": 9.495,
+          "end": 10.049
+        },
+        {
+          "word": "ERUPTED",
+          "start": 10.049,
+          "end": 10.604
+        },
+        {
+          "word": "FIRST—",
+          "start": 10.604,
+          "end": 11.158
+        },
+        {
+          "word": "AND",
+          "start": 11.158,
+          "end": 11.712
+        },
+        {
+          "word": "EVERYONE",
+          "start": 11.712,
+          "end": 12.267
+        },
+        {
+          "word": "FLED",
+          "start": 12.267,
+          "end": 12.821
+        },
+        {
+          "word": "IN",
+          "start": 12.821,
+          "end": 13.376
+        },
+        {
+          "word": "FEAR!",
+          "start": 13.376,
+          "end": 13.93
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\16-samudra-manthan-unified-2d\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 8.386,
+      "vo_dur": 5.544,
+      "scene_start": 8.086,
+      "scene_end": 14.38,
+      "scene_dur": 6.294
+    },
+    {
+      "id": 3,
+      "hi": "पर महादेव आगे आए... और सृष्टि को बचाने के लिए विष खुद पी लिया!",
+      "en_words": [
+        {
+          "word": "ONLY",
+          "start": 14.9,
+          "end": 15.591
+        },
+        {
+          "word": "MAHADEV",
+          "start": 15.591,
+          "end": 16.281
+        },
+        {
+          "word": "STEPPED",
+          "start": 16.281,
+          "end": 16.972
+        },
+        {
+          "word": "FORWARD...",
+          "start": 16.972,
+          "end": 17.663
+        },
+        {
+          "word": "AND",
+          "start": 17.663,
+          "end": 18.353
+        },
+        {
+          "word": "DRANK",
+          "start": 18.353,
+          "end": 19.044
+        },
+        {
+          "word": "THE",
+          "start": 19.044,
+          "end": 19.735
+        },
+        {
+          "word": "POISON",
+          "start": 19.735,
+          "end": 20.425
+        },
+        {
+          "word": "HIMSELF!",
+          "start": 20.425,
+          "end": 21.116
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\16-samudra-manthan-unified-2d\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 14.9,
+      "vo_dur": 6.216,
+      "scene_start": 14.38,
+      "scene_end": 21.566,
+      "scene_dur": 7.186
+    },
+    {
+      "id": 4,
+      "hi": "विष से उनका कंठ नीला हो गया—और वे कहलाए नीलकंठ! हर हर महादेव!",
+      "en_words": [
+        {
+          "word": "HIS",
+          "start": 21.866,
+          "end": 22.727
+        },
+        {
+          "word": "THROAT",
+          "start": 22.727,
+          "end": 23.588
+        },
+        {
+          "word": "TURNED",
+          "start": 23.588,
+          "end": 24.449
+        },
+        {
+          "word": "BLUE—",
+          "start": 24.449,
+          "end": 25.31
+        },
+        {
+          "word": "NEELKANTH!",
+          "start": 25.31,
+          "end": 26.171
+        },
+        {
+          "word": "HAR",
+          "start": 26.171,
+          "end": 27.032
+        },
+        {
+          "word": "HAR",
+          "start": 27.032,
+          "end": 27.893
+        },
+        {
+          "word": "MAHADEV!",
+          "start": 27.893,
+          "end": 28.754
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\16-samudra-manthan-unified-2d\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 21.866,
+      "vo_dur": 6.888,
+      "scene_start": 21.566,
+      "scene_end": 29.904,
+      "scene_dur": 8.338
+    }
+  ]
+}
