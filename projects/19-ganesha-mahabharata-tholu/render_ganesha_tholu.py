@@ -1,13 +1,14 @@
 """
-Render 30.92s Traditional Andhra Pradesh Tholu Bommalata Leather Shadow Puppetry:
+Upgraded 30.92s Multi-Angle Tholu Bommalata Leather Shadow Puppetry:
 "Lord Ganesha Writing the Mahabharata (Breaking His Tusk)"
-- Warm oil-lamp backlit parchment screen (#FFCE62) with flickering glow
-- Authentic pigments: Crimson (#B91C1C), Turmeric (#EAB308), Leaf Green (#15803D),
-  Terracotta-Ochre (#D69852), Deep Leather Outline (#180E0A), Brass-Pin Rivets (#F5B22A)
-- Punched pinhole perforations across crowns, dhotis, canopies & temple arch
-- Articulated Sage Ved Vyasa & Lord Ganesha puppets (swaying trunk, writing arm,
-  snapping stylus -> breaking tusk -> writing with broken tusk on Taalpatra scroll!)
-- Word-by-Word Gold/White Pop English captions (NO dark bar)
+- 2x supersampled master stage (2160x3840) -> razor-sharp 2.5x extreme close-ups!
+- 4-Angle Virtual Camera Cuts:
+  1. Wide Establishing + Slow Push-In (Vyasa + Ganesha under swaying canopy)
+  2. Tight 2.25x Close-Up on Hand & Taalpatra Scroll (live ink strokes + stylus snap)
+  3. Extreme 2.45x Close-Up on Ganesha's Face & Tusk Break (flash + spring recoil)
+  4. Pull-Back Two-Shot Finale (Vyasa bowing in awe as Ganesha writes with broken tusk)
+- Ornate perforated leather filigree, Rudraksha garlands, hanging brass oil lamps,
+  and Word-by-Word Gold/White Pop captions (NO dark bar)
 """
 import json
 import math
@@ -27,6 +28,7 @@ OUT_MP4 = os.path.join(OUT_DIR, "ganesha-mahabharata-tholu-9x16.mp4")
 LOG_PATH = os.path.join(OUT_DIR, "ffmpeg_render.log")
 
 W, H = 1080, 1920
+SW, SH = 2160, 3840  # 2x master stage for crisp 2.5x close-ups
 FPS = 30
 
 OUTLINE = (24, 14, 10)
@@ -36,6 +38,11 @@ LEAF_GREEN = (21, 128, 61)
 OCHRE = (214, 152, 82)
 BRASS = (245, 178, 42)
 LAMP_GLOW = (255, 206, 98)
+
+
+def ease_in_out(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return t * t * (3.0 - 2.0 * t)
 
 
 def ass_time(sec: float) -> str:
@@ -96,157 +103,178 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         f.write(header + "\n".join(events) + "\n")
 
 
-def make_backlit_screen() -> Image.Image:
-    """Warm oil-lamp backlit parchment leather screen (#FFCE62 center -> deep amber edges)."""
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    dx = (xx - W * 0.5) / (W * 0.65)
-    dy = (yy - H * 0.48) / (H * 0.55)
+def make_backlit_screen_2x() -> Image.Image:
+    yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
+    dx = (xx - SW * 0.5) / (SW * 0.65)
+    dy = (yy - SH * 0.52) / (SH * 0.55)
     dist = np.sqrt(dx * dx + dy * dy)
-    glow = np.clip(1.0 - dist * 0.65, 0.25, 1.0)
+    glow = np.clip(1.0 - dist * 0.65, 0.24, 1.0)
     rng = np.random.default_rng(108)
-    grain = rng.normal(0.0, 4.5, (H, W)).astype(np.float32)
+    grain = rng.normal(0.0, 4.0, (SH, SW)).astype(np.float32)
 
-    arr = np.zeros((H, W, 3), dtype=np.float32)
+    arr = np.zeros((SH, SW, 3), dtype=np.float32)
     arr[:, :, 0] = np.clip(255 * glow + grain, 0, 255)
     arr[:, :, 1] = np.clip(198 * glow + 14 + grain, 0, 255)
     arr[:, :, 2] = np.clip(92 * glow + 6 + grain, 0, 255)
     return Image.fromarray(arr.astype(np.uint8), mode="RGB")
 
 
-def punch_dots(draw: ImageDraw.ImageDraw, pts, r: int = 3):
-    """Draw backlit pinhole perforations (#FFCE62) along leather borders."""
+def punch_dots(draw: ImageDraw.ImageDraw, pts, r: int = 6):
     for x, y in pts:
-        draw.ellipse([x - r, y - r, x + r, y + r], fill=LAMP_GLOW, outline=OUTLINE, width=1)
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=LAMP_GLOW, outline=OUTLINE, width=2)
 
 
-def draw_rivet(draw: ImageDraw.ImageDraw, x: float, y: float, r: float = 6):
-    draw.ellipse([x - r, y - r, x + r, y + r], fill=BRASS, outline=OUTLINE, width=2)
+def draw_rivet(draw: ImageDraw.ImageDraw, x: float, y: float, r: float = 11):
+    draw.ellipse([x - r, y - r, x + r, y + r], fill=BRASS, outline=OUTLINE, width=4)
+
+
+def draw_hanging_lamp(draw: ImageDraw.ImageDraw, cx: float, y_top: float, length: float, t: float):
+    sway = 16 * math.sin(t * 2.1 + cx * 0.01)
+    bx, by = cx + sway, y_top + length
+    draw.line([(cx, y_top), (bx, by)], fill=OUTLINE, width=6)
+    draw.ellipse([bx - 55, by - 55, bx + 55, by + 55], fill=(255, 195, 70, 90))
+    draw.polygon([(bx - 28, by), (bx + 28, by), (bx + 18, by + 26), (bx - 18, by + 26)], fill=BRASS, outline=OUTLINE, width=4)
+    draw.polygon([(bx - 10, by), (bx, by - 36), (bx + 10, by)], fill=(255, 240, 145))
 
 
 def draw_perforated_canopy(draw: ImageDraw.ImageDraw, t: float):
-    """Swaying Tholu Bommalata leaf-green perforated tree canopies & temple arch."""
-    sway = 8 * math.sin(t * 1.4)
-    # Top arch frame (crimson + turmeric)
-    draw.polygon([(0, 0), (W, 0), (W, 130), (880, 185), (540, 120), (200, 185), (0, 130)], fill=CRIMSON, outline=OUTLINE, width=6)
-    punch_dots(draw, [(x, 105) for x in range(40, W - 20, 34)], r=4)
-    # Leaf-green perforated canopy clusters left & right
-    for cx, cy, rad in [(90 + sway, 240, 115), (210 + sway, 195, 95), (990 - sway, 240, 115), (870 - sway, 195, 95)]:
-        draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=LEAF_GREEN, outline=OUTLINE, width=5)
-        dots = [(cx + math.cos(a) * (rad * 0.65), cy + math.sin(a) * (rad * 0.65)) for a in np.linspace(0, math.tau, 10, endpoint=False)]
-        punch_dots(draw, dots, r=4)
+    sway = 14 * math.sin(t * 1.4)
+    draw.polygon([(0, 0), (SW, 0), (SW, 260), (1760, 370), (1080, 240), (400, 370), (0, 260)], fill=CRIMSON, outline=OUTLINE, width=10)
+    punch_dots(draw, [(x, 210) for x in range(80, SW - 40, 68)], r=7)
+    for cx, cy, rad in [(180 + sway, 480, 230), (420 + sway, 390, 190), (1980 - sway, 480, 230), (1740 - sway, 390, 190)]:
+        draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=LEAF_GREEN, outline=OUTLINE, width=9)
+        dots = [(cx + math.cos(a) * (rad * 0.65), cy + math.sin(a) * (rad * 0.65)) for a in np.linspace(0, math.tau, 12, endpoint=False)]
+        punch_dots(draw, dots, r=7)
+    draw_hanging_lamp(draw, 320, 220, 290, t)
+    draw_hanging_lamp(draw, 1840, 220, 290, t)
 
 
-def draw_vyasa_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, gesture: float):
-    """Articulated Sage Ved Vyasa leather puppet dictating on the left."""
-    # Seated crimson/ochre dhoti & torso
-    draw.polygon([(cx - 85, cy + 40), (cx + 85, cy + 40), (cx + 110, cy + 165), (cx - 110, cy + 165)], fill=CRIMSON, outline=OUTLINE, width=5)
-    punch_dots(draw, [(x, cy + 145) for x in range(int(cx - 90), int(cx + 95), 24)], r=3)
-    draw.polygon([(cx - 58, cy - 85), (cx + 58, cy - 85), (cx + 75, cy + 45), (cx - 75, cy + 45)], fill=OCHRE, outline=OUTLINE, width=5)
-    # Saffron shawl
-    draw.polygon([(cx - 60, cy - 85), (cx + 20, cy - 85), (cx + 68, cy + 45), (cx - 42, cy + 45)], fill=TURMERIC, outline=OUTLINE, width=4)
+def draw_vyasa_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, gesture: float, bow: float):
+    """Ornate Sage Ved Vyasa puppet in 2x stage space."""
+    lean = 40 * bow
+    # Dhoti + perforated hem
+    draw.polygon([(cx - 170, cy + 80), (cx + 170, cy + 80), (cx + 220, cy + 330), (cx - 220, cy + 330)], fill=CRIMSON, outline=OUTLINE, width=9)
+    punch_dots(draw, [(x, cy + 290) for x in range(int(cx - 180), int(cx + 190), 46)], r=6)
+    # Torso + shawl
+    draw.polygon([(cx - 116 + lean * 0.4, cy - 170), (cx + 116 + lean * 0.4, cy - 170), (cx + 150, cy + 90), (cx - 150, cy + 90)], fill=OCHRE, outline=OUTLINE, width=9)
+    draw.polygon([(cx - 120 + lean * 0.4, cy - 170), (cx + 40 + lean * 0.4, cy - 170), (cx + 136, cy + 90), (cx - 84, cy + 90)], fill=TURMERIC, outline=OUTLINE, width=7)
 
-    # Articulated dictating right arm + brass-pin rivets
-    sh = (cx + 52, cy - 68)
-    ang = -0.35 + 0.25 * math.sin(t * 4.0) * gesture
-    elb = (sh[0] + math.cos(ang) * 75, sh[1] + math.sin(ang) * 75)
-    hand = (elb[0] + math.cos(ang - 0.5) * 72, elb[1] + math.sin(ang - 0.5) * 72)
-    draw.line([sh, elb, hand], fill=OCHRE, width=24, joint="curve")
-    draw.line([sh, elb, hand], fill=OUTLINE, width=4, joint="curve")
+    # Articulated arm (gesturing or bowing namaste)
+    sh = (cx + 104 + lean * 0.4, cy - 136)
+    ang = -0.35 + 0.28 * math.sin(t * 4.0) * gesture + 0.55 * bow
+    elb = (sh[0] + math.cos(ang) * 150, sh[1] + math.sin(ang) * 150)
+    hand = (elb[0] + math.cos(ang - 0.6) * 144, elb[1] + math.sin(ang - 0.6) * 144)
+    draw.line([sh, elb, hand], fill=OCHRE, width=46, joint="curve")
+    draw.line([sh, elb, hand], fill=OUTLINE, width=8, joint="curve")
     draw_rivet(draw, *sh)
     draw_rivet(draw, *elb)
     draw_rivet(draw, *hand)
 
-    # Head, topknot, white beard
-    hy = cy - 145
-    draw.ellipse([cx - 48, hy - 48, cx + 48, hy + 48], fill=OCHRE, outline=OUTLINE, width=5)
-    draw.ellipse([cx - 24, hy - 78, cx + 18, hy - 42], fill=OUTLINE)  # Jata topknot
-    draw.polygon([(cx - 34, hy + 15), (cx + 42, hy + 15), (cx + 18, hy + 95), (cx - 18, hy + 95)], fill=(248, 244, 234), outline=OUTLINE, width=4)
-    draw.ellipse([cx + 12, hy - 14, cx + 26, hy], fill=OUTLINE)  # Profile eye
+    # Head, topknot, beard
+    hx, hy = cx + lean, cy - 290 + 35 * bow
+    draw.ellipse([hx - 96, hy - 96, hx + 96, hy + 96], fill=OCHRE, outline=OUTLINE, width=9)
+    draw.ellipse([hx - 48, hy - 156, hx + 36, hy - 84], fill=OUTLINE)
+    draw.polygon([(hx - 68, hy + 30), (hx + 84, hy + 30), (hx + 36, hy + 190), (hx - 36, hy + 190)], fill=(248, 244, 234), outline=OUTLINE, width=7)
+    draw.ellipse([hx + 24, hy - 28, hx + 52, hy], fill=OUTLINE)
 
 
-def draw_ganesha_puppet(
-    draw: ImageDraw.ImageDraw,
-    cx: float,
-    cy: float,
-    t: float,
-    sid: int,
-    p: float,
-    tusk_broken: bool,
-):
-    """Articulated Lord Ganesha leather puppet with golden crown, brass rivets, swaying trunk & writing arm."""
-    # Back halo mandala (perforated turmeric gold)
-    hr = 215
-    draw.ellipse([cx - hr, cy - 70 - hr, cx + hr, cy - 70 + hr], outline=TURMERIC, width=8)
-    punch_dots(draw, [(cx + math.cos(a) * (hr - 18), cy - 70 + math.sin(a) * (hr - 18)) for a in np.linspace(0, math.tau, 24, endpoint=False)], r=4)
+def draw_ganesha_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, sid: int, p: float, tusk_broken: bool):
+    """Ornate Lord Ganesha puppet in 2x stage space with lotus halo, garlands & writing arm."""
+    # Back perforated mandala halo
+    hr = 430
+    draw.ellipse([cx - hr, cy - 140 - hr, cx + hr, cy - 140 + hr], outline=TURMERIC, width=14)
+    punch_dots(draw, [(cx + math.cos(a) * (hr - 34), cy - 140 + math.sin(a) * (hr - 34)) for a in np.linspace(0, math.tau, 28, endpoint=False)], r=7)
 
-    # Seated Crimson & Turmeric Dhoti
-    draw.polygon([(cx - 115, cy + 45), (cx + 115, cy + 45), (cx + 145, cy + 175), (cx - 145, cy + 175)], fill=CRIMSON, outline=OUTLINE, width=6)
-    punch_dots(draw, [(x, cy + 155) for x in range(int(cx - 120), int(cx + 125), 26)], r=4)
+    # Crimson & Turmeric Dhoti with filigree dots
+    draw.polygon([(cx - 230, cy + 90), (cx + 230, cy + 90), (cx + 290, cy + 350), (cx - 290, cy + 350)], fill=CRIMSON, outline=OUTLINE, width=10)
+    punch_dots(draw, [(x, cy + 310) for x in range(int(cx - 240), int(cx + 250), 48)], r=7)
 
-    # Terracotta-ochre Torso + Turmeric Sacred Sash
-    draw.polygon([(cx - 82, cy - 85), (cx + 82, cy - 85), (cx + 102, cy + 50), (cx - 102, cy + 50)], fill=OCHRE, outline=OUTLINE, width=6)
-    draw.line([(cx - 72, cy - 75), (cx + 86, cy + 42)], fill=TURMERIC, width=22)
-    draw.line([(cx - 72, cy - 75), (cx + 86, cy + 42)], fill=OUTLINE, width=4)
+    # Terracotta torso + sacred sash + beaded garland
+    draw.polygon([(cx - 164, cy - 170), (cx + 164, cy - 170), (cx + 204, cy + 100), (cx - 204, cy + 100)], fill=OCHRE, outline=OUTLINE, width=10)
+    draw.line([(cx - 144, cy - 150), (cx + 172, cy + 84)], fill=TURMERIC, width=40)
+    draw.line([(cx - 144, cy - 150), (cx + 172, cy + 84)], fill=OUTLINE, width=7)
+    draw.arc([cx - 110, cy - 190, cx + 110, cy - 20], 15, 165, fill=TURMERIC, width=18)
 
-    # Left Arm (holding Modaka / blessing)
-    l_sh = (cx - 78, cy - 68)
-    l_elb = (l_sh[0] - 65, l_sh[1] + 55)
-    l_hand = (l_elb[0] - 35, l_elb[1] - 42 + 12 * math.sin(t * 2.5))
-    draw.line([l_sh, l_elb, l_hand], fill=OCHRE, width=28, joint="curve")
-    draw.line([l_sh, l_elb, l_hand], fill=OUTLINE, width=4, joint="curve")
+    # Left Arm
+    l_sh = (cx - 156, cy - 136)
+    l_elb = (l_sh[0] - 130, l_sh[1] + 110)
+    l_hand = (l_elb[0] - 70, l_elb[1] - 84 + 22 * math.sin(t * 2.5))
+    draw.line([l_sh, l_elb, l_hand], fill=OCHRE, width=54, joint="curve")
+    draw.line([l_sh, l_elb, l_hand], fill=OUTLINE, width=8, joint="curve")
     draw_rivet(draw, *l_sh)
     draw_rivet(draw, *l_elb)
     draw_rivet(draw, *l_hand)
 
-    # Right Writing Arm (moves across the Taalpatra scroll, snaps back when stylus breaks, then writes with tusk!)
-    r_sh = (cx + 78, cy - 68)
-    write_x = 45 * math.sin(t * 7.0)
+    # Right Writing Arm
+    r_sh = (cx + 156, cy - 136)
+    write_x = 90 * math.sin(t * 7.0)
     if sid == 3 and p < 0.35:
-        # Raising hand to cheek/tusk!
-        r_elb = (r_sh[0] + 65, r_sh[1] - 10)
-        r_hand = (cx + 35, cy - 110)
+        r_elb = (r_sh[0] + 130, r_sh[1] - 20)
+        r_hand = (cx + 70, cy - 220)
     else:
-        r_elb = (r_sh[0] + 55, r_sh[1] + 55)
-        r_hand = (cx - 40 + write_x, cy + 95 + 8 * math.cos(t * 9.0))
-    draw.line([r_sh, r_elb, r_hand], fill=OCHRE, width=28, joint="curve")
-    draw.line([r_sh, l_elb[0] * 0 + r_elb[0], r_elb[1]] if False else [r_sh, r_elb, r_hand], fill=OUTLINE, width=4, joint="curve")
+        r_elb = (r_sh[0] + 110, r_sh[1] + 110)
+        r_hand = (cx - 80 + write_x, cy + 190 + 14 * math.cos(t * 9.0))
+    draw.line([r_sh, r_elb, r_hand], fill=OCHRE, width=54, joint="curve")
+    draw.line([r_sh, r_elb, r_hand], fill=OUTLINE, width=8, joint="curve")
     draw_rivet(draw, *r_sh)
     draw_rivet(draw, *r_elb)
     draw_rivet(draw, *r_hand)
 
-    # Stylus or Broken Tusk Pen in right hand
+    # Stylus or Broken Tusk Pen
     pen_col = (255, 248, 228) if tusk_broken else (180, 120, 50)
-    draw.line([r_hand, (r_hand[0] - 28, r_hand[1] + 38)], fill=pen_col, width=8)
-    draw.line([r_hand, (r_hand[0] - 28, r_hand[1] + 38)], fill=OUTLINE, width=2)
+    draw.line([r_hand, (r_hand[0] - 56, r_hand[1] + 76)], fill=pen_col, width=14)
+    draw.line([r_hand, (r_hand[0] - 56, r_hand[1] + 76)], fill=OUTLINE, width=4)
 
-    # Elephant Head, Ears, Golden Crown & Perforations
-    hy = cy - 155
+    # Elephant Head, Ears, Ornate Crown
+    hy = cy - 310
     for side in (-1, 1):
-        draw.ellipse([cx + side * 68 - 44, hy - 48, cx + side * 68 + 44, hy + 52], fill=OCHRE, outline=OUTLINE, width=5)
-    draw.ellipse([cx - 64, hy - 62, cx + 64, hy + 58], fill=OCHRE, outline=OUTLINE, width=6)
+        draw.ellipse([cx + side * 136 - 88, hy - 96, cx + side * 136 + 88, hy + 104], fill=OCHRE, outline=OUTLINE, width=9)
+        punch_dots(draw, [(cx + side * 155, hy - 20), (cx + side * 155, hy + 24)], r=5)
+    draw.ellipse([cx - 128, hy - 124, cx + 128, hy + 116], fill=OCHRE, outline=OUTLINE, width=10)
 
-    # Golden Kirita Mukuta Crown with punched perforations
-    crown = [(cx - 52, hy - 52), (cx - 32, hy - 145), (cx, hy - 175), (cx + 32, hy - 145), (cx + 52, hy - 52)]
-    draw.polygon(crown, fill=TURMERIC, outline=OUTLINE, width=5)
-    punch_dots(draw, [(cx - 24, hy - 80), (cx, hy - 105), (cx + 24, hy - 80), (cx, hy - 65)], r=4)
+    crown = [(cx - 104, hy - 104), (cx - 64, hy - 290), (cx, hy - 350), (cx + 64, hy - 290), (cx + 104, hy - 104)]
+    draw.polygon(crown, fill=TURMERIC, outline=OUTLINE, width=9)
+    punch_dots(draw, [(cx - 48, hy - 160), (cx, hy - 210), (cx + 48, hy - 160), (cx, hy - 130)], r=7)
 
-    # Eyes & Tilak
     for side in (-1, 1):
-        draw.ellipse([cx + side * 26 - 8, hy - 18, cx + side * 26 + 8, hy - 2], fill=OUTLINE)
-    draw.line([(cx, hy - 44), (cx, hy - 24)], fill=CRIMSON, width=6)
+        draw.ellipse([cx + side * 52 - 16, hy - 36, cx + side * 52 + 16, hy - 4], fill=OUTLINE)
+    draw.line([(cx, hy - 88), (cx, hy - 48)], fill=CRIMSON, width=10)
 
-    # Left Tusk (always intact) & Right Tusk (intact -> breaks in Scene 3!)
-    draw.arc([cx - 56, hy + 18, cx - 16, hy + 68], 70, 220, fill=(255, 248, 232), width=10)
+    # Tusks
+    draw.arc([cx - 112, hy + 36, cx - 32, hy + 136], 70, 220, fill=(255, 248, 232), width=18)
     if not tusk_broken:
-        draw.arc([cx + 16, hy + 18, cx + 56, hy + 68], 320, 110, fill=(255, 248, 232), width=10)
+        draw.arc([cx + 32, hy + 36, cx + 112, hy + 136], 320, 110, fill=(255, 248, 232), width=18)
     else:
-        draw.line([(cx + 24, hy + 26), (cx + 34, hy + 40)], fill=(255, 248, 232), width=8)  # Short broken stump!
+        draw.line([(cx + 48, hy + 52), (cx + 68, hy + 80)], fill=(255, 248, 232), width=14)
 
-    # Swaying Elephant Trunk
-    sway_tr = 18 * math.sin(t * 2.8)
-    trunk_pts = [(cx, hy + 12), (cx - 12 + sway_tr * 0.4, hy + 55), (cx - 28 + sway_tr, hy + 95), (cx - 10 + sway_tr, hy + 115)]
-    draw.line(trunk_pts, fill=OCHRE, width=28, joint="curve")
-    draw.line(trunk_pts, fill=OUTLINE, width=4, joint="curve")
+    # Swaying Trunk
+    sway_tr = 36 * math.sin(t * 2.8)
+    trunk_pts = [(cx, hy + 24), (cx - 24 + sway_tr * 0.4, hy + 110), (cx - 56 + sway_tr, hy + 190), (cx - 20 + sway_tr, hy + 230)]
+    draw.line(trunk_pts, fill=OCHRE, width=54, joint="curve")
+    draw.line(trunk_pts, fill=OUTLINE, width=8, joint="curve")
+
+
+# 4-Angle Virtual Camera: (z0, z1, cx0, cy0, cx1, cy1)
+CAM_ANGLES = {
+    1: (1.00, 1.18, 0.50, 0.52, 0.52, 0.55),   # Shot 1: Wide Establishing + Slow Push-In
+    2: (2.10, 2.30, 0.62, 0.67, 0.60, 0.68),   # Shot 2: Tight Close-Up on Hand & Taalpatra Scroll!
+    3: (2.30, 2.48, 0.65, 0.54, 0.65, 0.52),   # Shot 3: Extreme Close-Up on Ganesha Face & Tusk Break!
+    4: (1.75, 1.02, 0.56, 0.58, 0.50, 0.52),   # Shot 4: Smooth Pull-Back Two-Shot Finale!
+}
+
+
+def apply_camera(stage: Image.Image, sid: int, p: float, shake_xy=(0.0, 0.0)) -> Image.Image:
+    z0, z1, cx0, cy0, cx1, cy1 = CAM_ANGLES[sid]
+    ep = ease_in_out(p)
+    z = z0 + (z1 - z0) * ep
+    cx = cx0 + (cx1 - cx0) * ep
+    cy = cy0 + (cy1 - cy0) * ep
+
+    cw = SW / z
+    ch = SH / z
+    x0 = max(0.0, min(SW - cw, cx * SW - cw * 0.5 + shake_xy[0]))
+    y0 = max(0.0, min(SH - ch, cy * SH - ch * 0.5 + shake_xy[1]))
+    return stage.transform((W, H), Image.Transform.EXTENT, (x0, y0, x0 + cw, y0 + ch), resample=Image.Resampling.BILINEAR)
 
 
 def main() -> None:
@@ -255,14 +283,14 @@ def main() -> None:
         timing = json.load(f)
 
     write_word_pop_ass(timing)
-    screen_base = make_backlit_screen()
+    screen_base = make_backlit_screen_2x()
     scenes = timing["scenes"]
     total_dur = timing["total_duration"]
     total_frames = int(round(total_dur * FPS))
     snap_t = timing["snap_t"]
 
     rng = random.Random(108)
-    sparks = [{"x": rng.uniform(0, W), "y": rng.uniform(250, 1550), "vy": rng.uniform(25, 70), "r": rng.uniform(2, 4)} for _ in range(28)]
+    sparks = [{"x": rng.uniform(0, SW), "y": rng.uniform(400, 3100), "vy": rng.uniform(50, 140), "r": rng.uniform(4, 8)} for _ in range(34)]
 
     ass_esc = ASS_PATH.replace("\\", "/").replace(":", "\\:")
     fonts_esc = FONTS_DIR.replace("\\", "/").replace(":", "\\:")
@@ -295,36 +323,44 @@ def main() -> None:
                 sid = sc["id"]
                 p = (t - sc["scene_start"]) / max(0.01, sc["scene_dur"])
 
-                # Warm oil-lamp flicker
                 flicker = 0.96 + 0.04 * math.sin(t * 11.0) + 0.02 * math.cos(t * 19.0)
                 arr = np.clip(np.asarray(screen_base, dtype=np.float32) * flicker, 0, 255).astype(np.uint8)
-                frame = Image.fromarray(arr, mode="RGB")
-                draw = ImageDraw.Draw(frame, "RGBA")
+                stage = Image.fromarray(arr, mode="RGB")
+                draw = ImageDraw.Draw(stage, "RGBA")
 
                 draw_perforated_canopy(draw, t)
 
-                # Ground shadow stage + Palm-leaf Taalpatra scroll in front of Ganesha
-                draw.rectangle([0, 1410, W, 1540], fill=(128, 72, 32), outline=OUTLINE, width=5)
-                draw.rounded_rectangle([490, 1295, 860, 1405], radius=16, fill=(245, 224, 165), outline=OUTLINE, width=5)
+                # Ground shadow stage + Palm-leaf Taalpatra scroll with live writing lines!
+                draw.rectangle([0, 2820, SW, 3080], fill=(128, 72, 32), outline=OUTLINE, width=10)
+                draw.rounded_rectangle([980, 2590, 1720, 2810], radius=28, fill=(245, 224, 165), outline=OUTLINE, width=10)
+                n_lines = min(4, 1 + int(t / 7.0))
+                for li in range(n_lines):
+                    draw.line([(1040, 2645 + li * 42), (1650, 2645 + li * 42)], fill=(95, 52, 24), width=8)
 
                 tusk_broken = (t >= snap_t + 0.15)
-                draw_vyasa_puppet(draw, 225, 1235, t, 1.0 if sid in (1, 2) else 0.4)
-                draw_ganesha_puppet(draw, 705, 1225, t, sid, p, tusk_broken)
+                bow = 1.0 if sid == 4 else 0.0
+                draw_vyasa_puppet(draw, 450, 2470, t, 1.0 if sid in (1, 2) else 0.3, bow)
+                draw_ganesha_puppet(draw, 1410, 2450, t, sid, p, tusk_broken)
 
-                # Flash on tusk break!
                 dt_snap = t - snap_t
                 if 0.0 <= dt_snap <= 0.18:
-                    fa = int(170 * (1.0 - dt_snap / 0.18))
-                    draw.rectangle([0, 0, W, H], fill=(255, 242, 185, fa))
+                    fa = int(175 * (1.0 - dt_snap / 0.18))
+                    draw.rectangle([0, 0, SW, SH], fill=(255, 242, 185, fa))
 
-                # Oil-lamp floating sparks
                 for sp in sparks:
-                    sy = (sp["y"] - sp["vy"] * t) % 1450 + 140
-                    sx = (sp["x"] + 16 * math.sin(t * 2.0 + sp["y"])) % W
+                    sy = (sp["y"] - sp["vy"] * t) % 2900 + 280
+                    sx = (sp["x"] + 32 * math.sin(t * 2.0 + sp["y"])) % SW
                     r = sp["r"]
                     draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, 235, 145, 175))
 
-                proc.stdin.write(frame.tobytes())
+                # Camera shake on tusk break
+                shk = (0.0, 0.0)
+                if 0.0 <= dt_snap <= 0.45:
+                    amp = 34.0 * math.exp(-dt_snap * 8.0)
+                    shk = (amp * math.sin(t * 72.0), amp * math.cos(t * 64.0))
+
+                out_frame = apply_camera(stage, sid, p, shk)
+                proc.stdin.write(out_frame.tobytes())
                 if fidx % 150 == 0:
                     print(f"  Frame {fidx}/{total_frames} ({100.0 * fidx / total_frames:.0f}%)", flush=True)
         finally:
