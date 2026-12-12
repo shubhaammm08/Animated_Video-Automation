@@ -1,0 +1,63 @@
+[Script Info]
+Title: Samudra Manthan - Neelkanth (Word-Pop Captions)
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cinzel,54,&H0038D4FF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,3,0,1,5,3,8,60,60,115,1
+Style: PopCap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H00080610,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,70,70,210,1
+Style: FinaleHi,Tiro Devanagari Hindi,86,&H0038D4FF,&H000000FF,&H00080610,&H00000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+Style: FinaleEn,Cinzel,44,&H00FFFFFF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,4,0,1,4,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.40,HookTop,,0,0,0,,{\fad(60,250)}THE SECRET OF NEELKANTH
+Dialogue: 1,0:00:00.22,0:00:00.73,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WHEN{\r} THE OCEAN WAS
+Dialogue: 1,0:00:00.73,0:00:01.23,PopCap,,0,0,0,,WHEN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} OCEAN WAS
+Dialogue: 1,0:00:01.23,0:00:01.74,PopCap,,0,0,0,,WHEN THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}OCEAN{\r} WAS
+Dialogue: 1,0:00:01.74,0:00:02.39,PopCap,,0,0,0,,WHEN THE OCEAN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WAS{\r}
+Dialogue: 1,0:00:02.25,0:00:02.75,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CHURNED,{\r} EVERYONE CHASED THE
+Dialogue: 1,0:00:02.75,0:00:03.26,PopCap,,0,0,0,,CHURNED, {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EVERYONE{\r} CHASED THE
+Dialogue: 1,0:00:03.26,0:00:03.77,PopCap,,0,0,0,,CHURNED, EVERYONE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CHASED{\r} THE
+Dialogue: 1,0:00:03.77,0:00:04.41,PopCap,,0,0,0,,CHURNED, EVERYONE CHASED {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r}
+Dialogue: 1,0:00:04.27,0:00:04.92,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}NECTAR...{\r}
+Dialogue: 1,0:00:05.53,0:00:06.20,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BUT{\r} DEADLY POISON EMERGED
+Dialogue: 1,0:00:06.20,0:00:06.87,PopCap,,0,0,0,,BUT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DEADLY{\r} POISON EMERGED
+Dialogue: 1,0:00:06.87,0:00:07.54,PopCap,,0,0,0,,BUT DEADLY {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}POISON{\r} EMERGED
+Dialogue: 1,0:00:07.54,0:00:08.35,PopCap,,0,0,0,,BUT DEADLY POISON {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EMERGED{\r}
+Dialogue: 1,0:00:08.21,0:00:08.88,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FIRST—{\r} BURNING THE UNIVERSE!
+Dialogue: 1,0:00:08.88,0:00:09.54,PopCap,,0,0,0,,FIRST— {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BURNING{\r} THE UNIVERSE!
+Dialogue: 1,0:00:09.54,0:00:10.21,PopCap,,0,0,0,,FIRST— BURNING {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} UNIVERSE!
+Dialogue: 1,0:00:10.21,0:00:11.02,PopCap,,0,0,0,,FIRST— BURNING THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}UNIVERSE!{\r}
+Dialogue: 1,0:00:11.88,0:00:12.79,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WHEN{\r} EVERYONE FLED... MAHADEV
+Dialogue: 1,0:00:12.79,0:00:13.69,PopCap,,0,0,0,,WHEN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EVERYONE{\r} FLED... MAHADEV
+Dialogue: 1,0:00:13.69,0:00:14.60,PopCap,,0,0,0,,WHEN EVERYONE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FLED...{\r} MAHADEV
+Dialogue: 1,0:00:14.60,0:00:15.65,PopCap,,0,0,0,,WHEN EVERYONE FLED... {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}MAHADEV{\r}
+Dialogue: 1,0:00:15.51,0:00:16.41,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DRANK{\r} THE POISON HIMSELF!
+Dialogue: 1,0:00:16.41,0:00:17.32,PopCap,,0,0,0,,DRANK {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} POISON HIMSELF!
+Dialogue: 1,0:00:17.32,0:00:18.22,PopCap,,0,0,0,,DRANK THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}POISON{\r} HIMSELF!
+Dialogue: 1,0:00:18.22,0:00:19.27,PopCap,,0,0,0,,DRANK THE POISON {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HIMSELF!{\r}
+Dialogue: 1,0:00:19.88,0:00:20.50,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HIS{\r} THROAT TURNED BLUE—
+Dialogue: 1,0:00:20.50,0:00:21.12,PopCap,,0,0,0,,HIS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THROAT{\r} TURNED BLUE—
+Dialogue: 1,0:00:21.12,0:00:21.73,PopCap,,0,0,0,,HIS THROAT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}TURNED{\r} BLUE—
+Dialogue: 1,0:00:21.73,0:00:22.49,PopCap,,0,0,0,,HIS THROAT TURNED {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BLUE—{\r}
+Dialogue: 1,0:00:22.35,0:00:22.97,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} HE BECAME NEELKANTH!
+Dialogue: 1,0:00:22.97,0:00:23.59,PopCap,,0,0,0,,AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HE{\r} BECAME NEELKANTH!
+Dialogue: 1,0:00:23.59,0:00:24.21,PopCap,,0,0,0,,AND HE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BECAME{\r} NEELKANTH!
+Dialogue: 1,0:00:24.21,0:00:24.96,PopCap,,0,0,0,,AND HE BECAME {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}NEELKANTH!{\r}
+Dialogue: 1,0:00:25.57,0:00:26.31,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}TRUE{\r} GREATNESS IS ABSORBING
+Dialogue: 1,0:00:26.31,0:00:27.05,PopCap,,0,0,0,,TRUE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}GREATNESS{\r} IS ABSORBING
+Dialogue: 1,0:00:27.05,0:00:27.79,PopCap,,0,0,0,,TRUE GREATNESS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IS{\r} ABSORBING
+Dialogue: 1,0:00:27.79,0:00:28.67,PopCap,,0,0,0,,TRUE GREATNESS IS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ABSORBING{\r}
+Dialogue: 1,0:00:28.53,0:00:29.27,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}PAIN{\r} FOR OTHERS. HAR
+Dialogue: 1,0:00:29.27,0:00:30.01,PopCap,,0,0,0,,PAIN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FOR{\r} OTHERS. HAR
+Dialogue: 1,0:00:30.01,0:00:30.75,PopCap,,0,0,0,,PAIN FOR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}OTHERS.{\r} HAR
+Dialogue: 1,0:00:30.75,0:00:31.63,PopCap,,0,0,0,,PAIN FOR OTHERS. {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r}
+Dialogue: 1,0:00:31.49,0:00:32.23,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r} MAHADEV!
+Dialogue: 1,0:00:32.23,0:00:33.11,PopCap,,0,0,0,,HAR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}MAHADEV!{\r}
+Dialogue: 3,0:00:31.82,0:00:34.12,FinaleHi,,0,0,0,,{\pos(540,420)\fad(250,200)}॥ हर हर महादेव ॥
+Dialogue: 3,0:00:31.82,0:00:34.12,FinaleEn,,0,0,0,,{\pos(540,515)\fad(250,200)}HAR HAR MAHADEV

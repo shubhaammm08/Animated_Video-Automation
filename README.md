@@ -44,3 +44,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 12 | `projects/12-boy-who-cried-mammoth-a3` | A3 Prehistoric Dark Comedy (Aesop's Fable) | English | `renders/final/mammoth-boy-a3-9x16.mp4` |
 | 13 | `projects/13-hanuman-sun-2d-animated` | Articulated 2D Animation + Psychology Score | Hindi + EN Subs | `renders/final/hanuman-sun-2d-animated-9x16.mp4` |
 | 14 | `projects/14-shiva-anime-cutout-proof` | Reference-Guided Parallax + Word-Pop Captions Proof | Hindi + Gold/White Pop | `renders/final/shiva-anime-proof-9x16.mp4` |
+| 15 | `projects/15-neelkanth-meaningful-story` | Samudra Manthan Neelkanth (Scene-Matched BGs + Word-Pop) | Hindi + Gold/White Pop | `renders/final/neelkanth-story-9x16.mp4` |
