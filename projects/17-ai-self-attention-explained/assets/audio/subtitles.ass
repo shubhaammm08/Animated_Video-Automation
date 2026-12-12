@@ -1,0 +1,62 @@
+[Script Info]
+Title: Self-Attention Explained - Word-Pop Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cinzel,52,&H0038D4FF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,3,0,1,5,3,8,60,60,115,1
+Style: PopCap,Poppins,48,&H00FFFFFF,&H00FFFFFF,&H00080610,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,70,70,210,1
+Style: FinaleMain,Cinzel,58,&H0038D4FF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,3,0,1,5,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.60,HookTop,,0,0,0,,{\fad(60,250)}HOW CHATGPT THINKS
+Dialogue: 1,0:00:00.20,0:00:01.01,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SELF-ATTENTION{\r} SOUNDS HARD— LEARN
+Dialogue: 1,0:00:01.01,0:00:01.82,PopCap,,0,0,0,,SELF-ATTENTION {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SOUNDS{\r} HARD— LEARN
+Dialogue: 1,0:00:01.82,0:00:02.63,PopCap,,0,0,0,,SELF-ATTENTION SOUNDS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HARD—{\r} LEARN
+Dialogue: 1,0:00:02.63,0:00:03.58,PopCap,,0,0,0,,SELF-ATTENTION SOUNDS HARD— {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}LEARN{\r}
+Dialogue: 1,0:00:03.44,0:00:04.25,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IT{\r} IN 30 SECONDS!
+Dialogue: 1,0:00:04.25,0:00:05.06,PopCap,,0,0,0,,IT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IN{\r} 30 SECONDS!
+Dialogue: 1,0:00:05.06,0:00:05.87,PopCap,,0,0,0,,IT IN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}30{\r} SECONDS!
+Dialogue: 1,0:00:05.87,0:00:06.82,PopCap,,0,0,0,,IT IN 30 {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SECONDS!{\r}
+Dialogue: 1,0:00:07.36,0:00:07.83,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}READ{\r} THIS: "THE DOG
+Dialogue: 1,0:00:07.83,0:00:08.29,PopCap,,0,0,0,,READ {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THIS:{\r} "THE DOG
+Dialogue: 1,0:00:08.29,0:00:08.76,PopCap,,0,0,0,,READ THIS: {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"THE{\r} DOG
+Dialogue: 1,0:00:08.76,0:00:09.37,PopCap,,0,0,0,,READ THIS: "THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DOG{\r}
+Dialogue: 1,0:00:09.23,0:00:09.70,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CHASED{\r} THE BALL BECAUSE
+Dialogue: 1,0:00:09.70,0:00:10.16,PopCap,,0,0,0,,CHASED {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THE{\r} BALL BECAUSE
+Dialogue: 1,0:00:10.16,0:00:10.63,PopCap,,0,0,0,,CHASED THE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BALL{\r} BECAUSE
+Dialogue: 1,0:00:10.63,0:00:11.24,PopCap,,0,0,0,,CHASED THE BALL {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BECAUSE{\r}
+Dialogue: 1,0:00:11.10,0:00:11.56,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IT{\r} WAS FAST."
+Dialogue: 1,0:00:11.56,0:00:12.03,PopCap,,0,0,0,,IT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WAS{\r} FAST."
+Dialogue: 1,0:00:12.03,0:00:12.64,PopCap,,0,0,0,,IT WAS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FAST."{\r}
+Dialogue: 1,0:00:13.18,0:00:14.14,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WHAT{\r} IS "IT"? AI
+Dialogue: 1,0:00:14.14,0:00:15.10,PopCap,,0,0,0,,WHAT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IS{\r} "IT"? AI
+Dialogue: 1,0:00:15.10,0:00:16.06,PopCap,,0,0,0,,WHAT IS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"IT"?{\r} AI
+Dialogue: 1,0:00:16.06,0:00:17.16,PopCap,,0,0,0,,WHAT IS "IT"? {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AI{\r}
+Dialogue: 1,0:00:17.02,0:00:17.98,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}LINKS{\r} WORDS— 90% ATTENTION
+Dialogue: 1,0:00:17.98,0:00:18.94,PopCap,,0,0,0,,LINKS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WORDS—{\r} 90% ATTENTION
+Dialogue: 1,0:00:18.94,0:00:19.90,PopCap,,0,0,0,,LINKS WORDS— {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}90%{\r} ATTENTION
+Dialogue: 1,0:00:19.90,0:00:21.00,PopCap,,0,0,0,,LINKS WORDS— 90% {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ATTENTION{\r}
+Dialogue: 1,0:00:20.86,0:00:21.82,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ON{\r} "DOG"!
+Dialogue: 1,0:00:21.82,0:00:22.92,PopCap,,0,0,0,,ON {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"DOG"!{\r}
+Dialogue: 1,0:00:23.46,0:00:24.10,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}NOW{\r} FLIP ONE WORD...
+Dialogue: 1,0:00:24.10,0:00:24.75,PopCap,,0,0,0,,NOW {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}FLIP{\r} ONE WORD...
+Dialogue: 1,0:00:24.75,0:00:25.39,PopCap,,0,0,0,,NOW FLIP {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ONE{\r} WORD...
+Dialogue: 1,0:00:25.39,0:00:26.18,PopCap,,0,0,0,,NOW FLIP ONE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WORD...{\r}
+Dialogue: 1,0:00:26.04,0:00:26.68,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CHANGE{\r} "FAST" TO "ROUND"!
+Dialogue: 1,0:00:26.68,0:00:27.33,PopCap,,0,0,0,,CHANGE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"FAST"{\r} TO "ROUND"!
+Dialogue: 1,0:00:27.33,0:00:27.97,PopCap,,0,0,0,,CHANGE "FAST" {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}TO{\r} "ROUND"!
+Dialogue: 1,0:00:27.97,0:00:28.76,PopCap,,0,0,0,,CHANGE "FAST" TO {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"ROUND"!{\r}
+Dialogue: 1,0:00:29.50,0:00:30.47,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}BOOM!{\r} ATTENTION SNAPS TO
+Dialogue: 1,0:00:30.47,0:00:31.44,PopCap,,0,0,0,,BOOM! {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}ATTENTION{\r} SNAPS TO
+Dialogue: 1,0:00:31.44,0:00:32.42,PopCap,,0,0,0,,BOOM! ATTENTION {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SNAPS{\r} TO
+Dialogue: 1,0:00:32.42,0:00:33.53,PopCap,,0,0,0,,BOOM! ATTENTION SNAPS {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}TO{\r}
+Dialogue: 1,0:00:33.39,0:00:34.37,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}"BALL"!{\r} THAT'S SELF-ATTENTION!
+Dialogue: 1,0:00:34.37,0:00:35.34,PopCap,,0,0,0,,"BALL"! {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THAT'S{\r} SELF-ATTENTION!
+Dialogue: 1,0:00:35.34,0:00:36.45,PopCap,,0,0,0,,"BALL"! THAT'S {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SELF-ATTENTION!{\r}
+Dialogue: 3,0:00:35.21,0:00:37.31,FinaleMain,,0,0,0,,{\pos(540,360)\fad(220,200)}SELF-ATTENTION = CONTEXT

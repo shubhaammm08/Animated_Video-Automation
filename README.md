@@ -46,3 +46,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 14 | `projects/14-shiva-anime-cutout-proof` | Reference-Guided Parallax + Word-Pop Captions Proof | Hindi + Gold/White Pop | `renders/final/shiva-anime-proof-9x16.mp4` |
 | 15 | `projects/15-neelkanth-meaningful-story` | Samudra Manthan Neelkanth (Scene-Matched BGs + Word-Pop) | Hindi + Gold/White Pop | `renders/final/neelkanth-story-9x16.mp4` |
 | 16 | `projects/16-samudra-manthan-unified-2d` | Unified Parchment-Ink 2D Samudra Manthan (Full Cast) | Hindi + Gold/White Pop | `renders/final/samudra-manthan-unified-9x16.mp4` |
+| 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | `renders/final/self-attention-explained-9x16.mp4` |
