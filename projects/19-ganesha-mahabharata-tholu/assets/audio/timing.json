@@ -1,0 +1,231 @@
+{
+  "total_duration": 30.922,
+  "fps": 30,
+  "snap_t": 14.244,
+  "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\19-ganesha-mahabharata-tholu\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "hi": "जब महर्षि वेदव्यास ने महाभारत रचा, तो उन्हें ऐसा लेखक चाहिए था जो कभी न रुके।",
+      "en_words": [
+        {
+          "word": "VED",
+          "start": 0.25,
+          "end": 1.053
+        },
+        {
+          "word": "VYASA",
+          "start": 1.053,
+          "end": 1.855
+        },
+        {
+          "word": "NEEDED",
+          "start": 1.855,
+          "end": 2.658
+        },
+        {
+          "word": "A",
+          "start": 2.658,
+          "end": 3.461
+        },
+        {
+          "word": "SCRIBE",
+          "start": 3.461,
+          "end": 4.263
+        },
+        {
+          "word": "WHO",
+          "start": 4.263,
+          "end": 5.066
+        },
+        {
+          "word": "WOULD",
+          "start": 5.066,
+          "end": 5.869
+        },
+        {
+          "word": "NEVER",
+          "start": 5.869,
+          "end": 6.671
+        },
+        {
+          "word": "STOP.",
+          "start": 6.671,
+          "end": 7.474
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\19-ganesha-mahabharata-tholu\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.25,
+      "vo_dur": 7.224,
+      "scene_start": 0.0,
+      "scene_end": 7.924,
+      "scene_dur": 7.924
+    },
+    {
+      "id": 2,
+      "hi": "भगवान गणेश मान गए—पर लिखते-लिखते अचानक उनकी कलम टूट गई!",
+      "en_words": [
+        {
+          "word": "LORD",
+          "start": 8.224,
+          "end": 8.914
+        },
+        {
+          "word": "GANESHA",
+          "start": 8.914,
+          "end": 9.604
+        },
+        {
+          "word": "AGREED—",
+          "start": 9.604,
+          "end": 10.294
+        },
+        {
+          "word": "THEN",
+          "start": 10.294,
+          "end": 10.984
+        },
+        {
+          "word": "SUDDENLY",
+          "start": 10.984,
+          "end": 11.674
+        },
+        {
+          "word": "HIS",
+          "start": 11.674,
+          "end": 12.364
+        },
+        {
+          "word": "STYLUS",
+          "start": 12.364,
+          "end": 13.054
+        },
+        {
+          "word": "SNAPPED!",
+          "start": 13.054,
+          "end": 13.744
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\19-ganesha-mahabharata-tholu\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 8.224,
+      "vo_dur": 5.52,
+      "scene_start": 7.924,
+      "scene_end": 14.194,
+      "scene_dur": 6.27
+    },
+    {
+      "id": 3,
+      "hi": "ज्ञान की धारा न रुके... इसलिए गजानन ने अपना एक दाँत तोड़कर कलम बना लिया!",
+      "en_words": [
+        {
+          "word": "SO",
+          "start": 14.694,
+          "end": 15.421
+        },
+        {
+          "word": "WISDOM",
+          "start": 15.421,
+          "end": 16.148
+        },
+        {
+          "word": "WOULD",
+          "start": 16.148,
+          "end": 16.876
+        },
+        {
+          "word": "NOT",
+          "start": 16.876,
+          "end": 17.603
+        },
+        {
+          "word": "STOP...",
+          "start": 17.603,
+          "end": 18.33
+        },
+        {
+          "word": "HE",
+          "start": 18.33,
+          "end": 19.057
+        },
+        {
+          "word": "BROKE",
+          "start": 19.057,
+          "end": 19.784
+        },
+        {
+          "word": "HIS",
+          "start": 19.784,
+          "end": 20.512
+        },
+        {
+          "word": "OWN",
+          "start": 20.512,
+          "end": 21.239
+        },
+        {
+          "word": "TUSK!",
+          "start": 21.239,
+          "end": 21.966
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\19-ganesha-mahabharata-tholu\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 14.694,
+      "vo_dur": 7.272,
+      "scene_start": 14.194,
+      "scene_end": 22.416,
+      "scene_dur": 8.222
+    },
+    {
+      "id": 4,
+      "hi": "सच्चा समर्पण बहाने नहीं, रास्ता खोजता है। गणपति बप्पा मोरया!",
+      "en_words": [
+        {
+          "word": "TRUE",
+          "start": 22.716,
+          "end": 23.598
+        },
+        {
+          "word": "DEVOTION",
+          "start": 23.598,
+          "end": 24.48
+        },
+        {
+          "word": "FINDS",
+          "start": 24.48,
+          "end": 25.362
+        },
+        {
+          "word": "A",
+          "start": 25.362,
+          "end": 26.244
+        },
+        {
+          "word": "WAY.",
+          "start": 26.244,
+          "end": 27.126
+        },
+        {
+          "word": "GANPATI",
+          "start": 27.126,
+          "end": 28.008
+        },
+        {
+          "word": "BAPPA",
+          "start": 28.008,
+          "end": 28.89
+        },
+        {
+          "word": "MORYA!",
+          "start": 28.89,
+          "end": 29.772
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\19-ganesha-mahabharata-tholu\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 22.716,
+      "vo_dur": 7.056,
+      "scene_start": 22.416,
+      "scene_end": 30.922,
+      "scene_dur": 8.506
+    }
+  ]
+}

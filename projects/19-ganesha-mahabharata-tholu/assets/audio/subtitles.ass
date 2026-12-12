@@ -1,0 +1,53 @@
+[Script Info]
+Title: Ganesha Mahabharata Tholu Bommalata - Word-Pop Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookHi,Tiro Devanagari Hindi,60,&H0038D4FF,&H000000FF,&H00120804,&H00000000,0,0,0,0,100,100,0,0,1,5,3,8,60,60,115,1
+Style: PopCap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H00100804,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,65,65,195,1
+Style: FinaleHi,Tiro Devanagari Hindi,74,&H0038D4FF,&H000000FF,&H00120804,&H00000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.60,HookHi,,0,0,0,,{\fad(120,280)}॥ श्री गणेशाय नमः ॥
+Dialogue: 1,0:00:00.25,0:00:01.05,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}VED{\r} VYASA NEEDED
+Dialogue: 1,0:00:01.05,0:00:01.85,PopCap,,0,0,0,,VED {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}VYASA{\r} NEEDED
+Dialogue: 1,0:00:01.85,0:00:02.78,PopCap,,0,0,0,,VED VYASA {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}NEEDED{\r}
+Dialogue: 1,0:00:02.66,0:00:03.46,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}A{\r} SCRIBE WHO
+Dialogue: 1,0:00:03.46,0:00:04.26,PopCap,,0,0,0,,A {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}SCRIBE{\r} WHO
+Dialogue: 1,0:00:04.26,0:00:05.19,PopCap,,0,0,0,,A SCRIBE {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}WHO{\r}
+Dialogue: 1,0:00:05.07,0:00:05.87,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}WOULD{\r} NEVER STOP.
+Dialogue: 1,0:00:05.87,0:00:06.67,PopCap,,0,0,0,,WOULD {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}NEVER{\r} STOP.
+Dialogue: 1,0:00:06.67,0:00:07.59,PopCap,,0,0,0,,WOULD NEVER {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}STOP.{\r}
+Dialogue: 1,0:00:08.22,0:00:08.91,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}LORD{\r} GANESHA AGREED—
+Dialogue: 1,0:00:08.91,0:00:09.60,PopCap,,0,0,0,,LORD {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}GANESHA{\r} AGREED—
+Dialogue: 1,0:00:09.60,0:00:10.41,PopCap,,0,0,0,,LORD GANESHA {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}AGREED—{\r}
+Dialogue: 1,0:00:10.29,0:00:10.98,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}THEN{\r} SUDDENLY HIS
+Dialogue: 1,0:00:10.98,0:00:11.67,PopCap,,0,0,0,,THEN {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}SUDDENLY{\r} HIS
+Dialogue: 1,0:00:11.67,0:00:12.48,PopCap,,0,0,0,,THEN SUDDENLY {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}HIS{\r}
+Dialogue: 1,0:00:12.36,0:00:13.05,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}STYLUS{\r} SNAPPED!
+Dialogue: 1,0:00:13.05,0:00:13.86,PopCap,,0,0,0,,STYLUS {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}SNAPPED!{\r}
+Dialogue: 1,0:00:14.69,0:00:15.42,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}SO{\r} WISDOM WOULD
+Dialogue: 1,0:00:15.42,0:00:16.15,PopCap,,0,0,0,,SO {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}WISDOM{\r} WOULD
+Dialogue: 1,0:00:16.15,0:00:17.00,PopCap,,0,0,0,,SO WISDOM {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}WOULD{\r}
+Dialogue: 1,0:00:16.88,0:00:17.60,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}NOT{\r} STOP... HE
+Dialogue: 1,0:00:17.60,0:00:18.33,PopCap,,0,0,0,,NOT {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}STOP...{\r} HE
+Dialogue: 1,0:00:18.33,0:00:19.18,PopCap,,0,0,0,,NOT STOP... {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}HE{\r}
+Dialogue: 1,0:00:19.06,0:00:19.78,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}BROKE{\r} HIS OWN
+Dialogue: 1,0:00:19.78,0:00:20.51,PopCap,,0,0,0,,BROKE {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}HIS{\r} OWN
+Dialogue: 1,0:00:20.51,0:00:21.36,PopCap,,0,0,0,,BROKE HIS {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}OWN{\r}
+Dialogue: 1,0:00:21.24,0:00:22.09,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}TUSK!{\r}
+Dialogue: 1,0:00:22.72,0:00:23.60,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}TRUE{\r} DEVOTION FINDS
+Dialogue: 1,0:00:23.60,0:00:24.48,PopCap,,0,0,0,,TRUE {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}DEVOTION{\r} FINDS
+Dialogue: 1,0:00:24.48,0:00:25.48,PopCap,,0,0,0,,TRUE DEVOTION {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}FINDS{\r}
+Dialogue: 1,0:00:25.36,0:00:26.24,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}A{\r} WAY. GANPATI
+Dialogue: 1,0:00:26.24,0:00:27.13,PopCap,,0,0,0,,A {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}WAY.{\r} GANPATI
+Dialogue: 1,0:00:27.13,0:00:28.13,PopCap,,0,0,0,,A WAY. {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}GANPATI{\r}
+Dialogue: 1,0:00:28.01,0:00:28.89,PopCap,,0,0,0,,{\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}BAPPA{\r} MORYA!
+Dialogue: 1,0:00:28.89,0:00:29.89,PopCap,,0,0,0,,BAPPA {\c&H0038C8FF&\fscx116\fscy116\t(0,80,\fscx104\fscy104)}MORYA!{\r}
+Dialogue: 3,0:00:28.62,0:00:30.92,FinaleHi,,0,0,0,,{\pos(540,420)\fad(250,200)}॥ गणपति बप्पा मोरया ॥

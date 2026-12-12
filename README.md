@@ -48,3 +48,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 16 | `projects/16-samudra-manthan-unified-2d` | Unified Parchment-Ink 2D Samudra Manthan (Full Cast) | Hindi + Gold/White Pop | `renders/final/samudra-manthan-unified-9x16.mp4` |
 | 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | `renders/final/self-attention-explained-9x16.mp4` |
 | 18 | `projects/18-transformer-20s-challenge` | Full Transformer Pipeline (Interactive Teacher + 3s Viewer Quiz) | English + Gold/White Pop | `renders/final/transformer-20s-9x16.mp4` |
+| 19 | `projects/19-ganesha-mahabharata-tholu` | Tholu Bommalata Ganesha & Mahabharata (Perforated Leather Rig) | Hindi + Gold/White Pop | `renders/final/ganesha-mahabharata-tholu-9x16.mp4` |
