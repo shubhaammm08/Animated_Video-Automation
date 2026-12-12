@@ -1,0 +1,144 @@
+{
+  "total_duration": 18.628,
+  "fps": 30,
+  "impact_t": 3.724,
+  "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\14-shiva-anime-cutout-proof\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "hi": "जब अधर्म सीमा पार कर जाए...",
+      "en_words": [
+        {
+          "word": "WHEN",
+          "start": 0.2,
+          "end": 0.805
+        },
+        {
+          "word": "EVIL",
+          "start": 0.805,
+          "end": 1.41
+        },
+        {
+          "word": "CROSSES",
+          "start": 1.41,
+          "end": 2.014
+        },
+        {
+          "word": "EVERY",
+          "start": 2.014,
+          "end": 2.619
+        },
+        {
+          "word": "LIMIT...",
+          "start": 2.619,
+          "end": 3.224
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\14-shiva-anime-cutout-proof\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.2,
+      "vo_dur": 3.024,
+      "scene_start": 0.0,
+      "scene_end": 3.674,
+      "scene_dur": 3.674
+    },
+    {
+      "id": 2,
+      "hi": "तब मौन टूटता है... और महादेव का तीसरा नेत्र खुलता है!",
+      "en_words": [
+        {
+          "word": "SILENCE",
+          "start": 4.224,
+          "end": 5.167
+        },
+        {
+          "word": "SHATTERS...",
+          "start": 5.167,
+          "end": 6.11
+        },
+        {
+          "word": "AND",
+          "start": 6.11,
+          "end": 7.053
+        },
+        {
+          "word": "SHIVA'S",
+          "start": 7.053,
+          "end": 7.995
+        },
+        {
+          "word": "THIRD",
+          "start": 7.995,
+          "end": 8.938
+        },
+        {
+          "word": "EYE",
+          "start": 8.938,
+          "end": 9.881
+        },
+        {
+          "word": "AWAKENS!",
+          "start": 9.881,
+          "end": 10.824
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\14-shiva-anime-cutout-proof\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 4.224,
+      "vo_dur": 6.6,
+      "scene_start": 3.674,
+      "scene_end": 11.274,
+      "scene_dur": 7.6
+    },
+    {
+      "id": 3,
+      "hi": "प्रलय नहीं, यह धर्म का पुनर्जन्म है। हर हर महादेव!",
+      "en_words": [
+        {
+          "word": "NOT",
+          "start": 11.624,
+          "end": 12.362
+        },
+        {
+          "word": "DESTRUCTION—",
+          "start": 12.362,
+          "end": 13.1
+        },
+        {
+          "word": "DHARMA",
+          "start": 13.1,
+          "end": 13.838
+        },
+        {
+          "word": "IS",
+          "start": 13.838,
+          "end": 14.576
+        },
+        {
+          "word": "REBORN!",
+          "start": 14.576,
+          "end": 15.314
+        },
+        {
+          "word": "HAR",
+          "start": 15.314,
+          "end": 16.052
+        },
+        {
+          "word": "HAR",
+          "start": 16.052,
+          "end": 16.79
+        },
+        {
+          "word": "MAHADEV!",
+          "start": 16.79,
+          "end": 17.528
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\14-shiva-anime-cutout-proof\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 11.624,
+      "vo_dur": 5.904,
+      "scene_start": 11.274,
+      "scene_end": 18.628,
+      "scene_dur": 7.354
+    }
+  ]
+}

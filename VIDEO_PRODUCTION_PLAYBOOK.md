@@ -8,7 +8,9 @@
 - **Cost & Tooling**: 100% free and open-source tools only (`Python`, `Pillow`, `NumPy`, `edge-tts`, `FFmpeg`, `Blender`). Never use paid APIs without explicit user approval.
 - **Format**: Default to **9:16 vertical** (`1080×1920`, `30 fps`, H.264 + AAC) for Reels/Shorts unless 16:9 is requested.
 - **Language & Subtitles**: Energetic **Hindi narration** (`edge-tts` `hi-IN-MadhurNeural` / `hi-IN-SwaraNeural`) with **English** (or dual Hindi + English) subtitles, unless the story specifically calls for English narration.
-- **True Animation Over Static Slideshows**: Avoid static-image Ken Burns pans when real animation is expected. Use `skills/articulated-2d-animator/SKILL.md` (two-bone limb kinematics, RMS-driven lip-sync, natural blinking, tail/cloth physics, 3-layer parallax, speed lines, and camera physics) or multi-layer cutout puppetry.
+- **True Animation Over Static Slideshows**: Avoid static-image Ken Burns pans AND avoid both "funny/simple" circle-head stickmen AND flat Python `draw.polygon` human anatomy when serious/epic tone is requested. Use **AI-illustrated / multi-layer cutout PNG rigs** (separate articulated character limbs, flowing hair/cloth, weapon props) over **3–4 layer painted/scraped parallax backgrounds** with atmospheric depth.
+- **Reference-Guided Generation**: Always run `skills/reference-image-scraper/scrape_refs.py` to fetch real visual references (anatomy, poses, costumes, temple/environment lighting) and inspect them before generating characters or backgrounds.
+- **Modern Viral Captions (No Ugly Dark Bar)**: Never put a flat dark rectangle bar behind subtitles. Use **Word-by-Word Gold/White Pop Highlight** captions (bold font, crisp dark outline + subtle glow, active spoken word highlighted in gold/saffron with subtle scale pop).
 - **Editable Deliverables**: Always save reproducible Python scripts, `.ass` subtitles, `timing.json`, audio stems, and `.blend` files alongside the final MP4, and push cleanly to `origin/main`.
 
 ---

@@ -1,0 +1,38 @@
+[Script Info]
+Title: Rudra Awakening - Word-by-Word Pop Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HookTop,Cinzel,56,&H0038D4FF,&H000000FF,&H00080610,&H00000000,-1,0,0,0,100,100,3,0,1,5,3,8,60,60,120,1
+Style: PopCap,Poppins,52,&H00FFFFFF,&H00FFFFFF,&H00080610,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,70,70,220,1
+Style: FinaleHi,Tiro Devanagari Hindi,82,&H0038D4FF,&H000000FF,&H00080610,&H00000000,0,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:02.20,HookTop,,0,0,0,,{\fad(60,250)}RUDRA AWAKENS
+Dialogue: 1,0:00:00.20,0:00:00.81,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}WHEN{\r} EVIL CROSSES EVERY
+Dialogue: 1,0:00:00.81,0:00:01.41,PopCap,,0,0,0,,WHEN {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EVIL{\r} CROSSES EVERY
+Dialogue: 1,0:00:01.41,0:00:02.01,PopCap,,0,0,0,,WHEN EVIL {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}CROSSES{\r} EVERY
+Dialogue: 1,0:00:02.01,0:00:02.77,PopCap,,0,0,0,,WHEN EVIL CROSSES {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EVERY{\r}
+Dialogue: 1,0:00:02.62,0:00:03.37,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}LIMIT...{\r}
+Dialogue: 1,0:00:04.22,0:00:05.17,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SILENCE{\r} SHATTERS... AND SHIVA'S
+Dialogue: 1,0:00:05.17,0:00:06.11,PopCap,,0,0,0,,SILENCE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SHATTERS...{\r} AND SHIVA'S
+Dialogue: 1,0:00:06.11,0:00:07.05,PopCap,,0,0,0,,SILENCE SHATTERS... {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AND{\r} SHIVA'S
+Dialogue: 1,0:00:07.05,0:00:08.14,PopCap,,0,0,0,,SILENCE SHATTERS... AND {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}SHIVA'S{\r}
+Dialogue: 1,0:00:08.00,0:00:08.94,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}THIRD{\r} EYE AWAKENS!
+Dialogue: 1,0:00:08.94,0:00:09.88,PopCap,,0,0,0,,THIRD {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}EYE{\r} AWAKENS!
+Dialogue: 1,0:00:09.88,0:00:10.97,PopCap,,0,0,0,,THIRD EYE {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}AWAKENS!{\r}
+Dialogue: 1,0:00:11.62,0:00:12.36,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}NOT{\r} DESTRUCTION— DHARMA IS
+Dialogue: 1,0:00:12.36,0:00:13.10,PopCap,,0,0,0,,NOT {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DESTRUCTION—{\r} DHARMA IS
+Dialogue: 1,0:00:13.10,0:00:13.84,PopCap,,0,0,0,,NOT DESTRUCTION— {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}DHARMA{\r} IS
+Dialogue: 1,0:00:13.84,0:00:14.73,PopCap,,0,0,0,,NOT DESTRUCTION— DHARMA {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}IS{\r}
+Dialogue: 1,0:00:14.58,0:00:15.31,PopCap,,0,0,0,,{\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}REBORN!{\r} HAR HAR MAHADEV!
+Dialogue: 1,0:00:15.31,0:00:16.05,PopCap,,0,0,0,,REBORN! {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r} HAR MAHADEV!
+Dialogue: 1,0:00:16.05,0:00:16.79,PopCap,,0,0,0,,REBORN! HAR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}HAR{\r} MAHADEV!
+Dialogue: 1,0:00:16.79,0:00:17.68,PopCap,,0,0,0,,REBORN! HAR HAR {\c&H0038D4FF&\fscx114\fscy114\t(0,90,\fscx104\fscy104)}MAHADEV!{\r}
+Dialogue: 3,0:00:16.83,0:00:18.63,FinaleHi,,0,0,0,,{\pos(540,340)\fad(250,200)}॥ हर हर महादेव ॥

@@ -24,6 +24,7 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | `manim-skill` | `adithya-s-k/manim_skill` | Python Manim mathematical & technical explainer animations |
 | `viewer-psychology-soundtrack` | Custom skill | Retention hooks, pattern interrupts, silence drops, Foley & RMS ducking |
 | `articulated-2d-animator` | Custom skill | 30fps two-bone limb kinematics, RMS lip-sync, blinking, tail/cloth & parallax |
+| `reference-image-scraper` | Custom skill | Wikimedia Commons reference image scraper for poses, costumes & architecture |
 
 ## Projects Index (`projects/`)
 
@@ -42,3 +43,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 11 | `projects/11-krishna-ghibli-stickman-a8` | A8 Studio Ghibli Stickman | Hindi + EN | `renders/final/krishna-ghibli-stickman-9x16.mp4` |
 | 12 | `projects/12-boy-who-cried-mammoth-a3` | A3 Prehistoric Dark Comedy (Aesop's Fable) | English | `renders/final/mammoth-boy-a3-9x16.mp4` |
 | 13 | `projects/13-hanuman-sun-2d-animated` | Articulated 2D Animation + Psychology Score | Hindi + EN Subs | `renders/final/hanuman-sun-2d-animated-9x16.mp4` |
+| 14 | `projects/14-shiva-anime-cutout-proof` | Reference-Guided Parallax + Word-Pop Captions Proof | Hindi + Gold/White Pop | `renders/final/shiva-anime-proof-9x16.mp4` |
