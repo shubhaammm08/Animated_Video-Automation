@@ -1,225 +1,211 @@
 {
   "total_duration": 20.0,
   "fps": 30,
+  "hit4_t": 13.942,
   "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\master_mix.wav",
   "scenes": [
     {
       "id": 1,
-      "text": "Transformers in twenty seconds. Step one: text splits into numbered tokens.",
+      "text": "ChatGPT predicts your next word in milliseconds—here is how in 20 seconds!",
       "words": [
         {
-          "word": "TRANSFORMERS",
-          "start": 0.15,
-          "end": 0.625
+          "word": "CHATGPT",
+          "start": 0.12,
+          "end": 0.693
+        },
+        {
+          "word": "PREDICTS",
+          "start": 0.693,
+          "end": 1.266
+        },
+        {
+          "word": "YOUR",
+          "start": 1.266,
+          "end": 1.839
+        },
+        {
+          "word": "NEXT",
+          "start": 1.839,
+          "end": 2.412
+        },
+        {
+          "word": "WORD",
+          "start": 2.412,
+          "end": 2.985
         },
         {
           "word": "IN",
-          "start": 0.625,
-          "end": 1.1
+          "start": 2.985,
+          "end": 3.558
         },
         {
-          "word": "20",
-          "start": 1.1,
-          "end": 1.576
+          "word": "MILLISECONDS—",
+          "start": 3.558,
+          "end": 4.131
         },
         {
-          "word": "SECONDS.",
-          "start": 1.576,
-          "end": 2.051
-        },
-        {
-          "word": "STEP",
-          "start": 2.051,
-          "end": 2.526
-        },
-        {
-          "word": "1:",
-          "start": 2.526,
-          "end": 3.001
-        },
-        {
-          "word": "TEXT",
-          "start": 3.001,
-          "end": 3.476
-        },
-        {
-          "word": "SPLITS",
-          "start": 3.476,
-          "end": 3.952
-        },
-        {
-          "word": "INTO",
-          "start": 3.952,
-          "end": 4.427
-        },
-        {
-          "word": "TOKENS.",
-          "start": 4.427,
-          "end": 4.902
+          "word": "WATCH!",
+          "start": 4.131,
+          "end": 4.704
         }
       ],
       "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\vo\\l01.wav",
-      "vo_start": 0.15,
-      "vo_dur": 4.752,
+      "vo_start": 0.12,
+      "vo_dur": 4.584,
       "scene_start": 0.0,
-      "scene_end": 5.182,
-      "scene_dur": 5.182
+      "scene_end": 4.954,
+      "scene_dur": 4.954
     },
     {
       "id": 2,
-      "text": "Step two: embeddings turn each token into meaning vectors plus position.",
+      "text": "First, text shatters into numbered tokens, then morphs into meaning vectors.",
       "words": [
         {
-          "word": "STEP",
-          "start": 5.332,
-          "end": 5.922
+          "word": "1.",
+          "start": 5.134,
+          "end": 5.644
         },
         {
-          "word": "2:",
-          "start": 5.922,
-          "end": 6.511
+          "word": "TEXT",
+          "start": 5.644,
+          "end": 6.154
         },
         {
-          "word": "EMBEDDINGS",
-          "start": 6.511,
-          "end": 7.101
-        },
-        {
-          "word": "TURN",
-          "start": 7.101,
-          "end": 7.691
-        },
-        {
-          "word": "TOKENS",
-          "start": 7.691,
-          "end": 8.281
+          "word": "SHATTERS",
+          "start": 6.154,
+          "end": 6.664
         },
         {
           "word": "INTO",
-          "start": 8.281,
-          "end": 8.87
+          "start": 6.664,
+          "end": 7.174
+        },
+        {
+          "word": "TOKENS",
+          "start": 7.174,
+          "end": 7.684
+        },
+        {
+          "word": "->",
+          "start": 7.684,
+          "end": 8.194
+        },
+        {
+          "word": "MEANING",
+          "start": 8.194,
+          "end": 8.704
         },
         {
           "word": "VECTORS.",
-          "start": 8.87,
-          "end": 9.46
+          "start": 8.704,
+          "end": 9.214
         }
       ],
       "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\vo\\l02.wav",
-      "vo_start": 5.332,
-      "vo_dur": 4.128,
-      "scene_start": 5.182,
-      "scene_end": 9.74,
-      "scene_dur": 4.558
+      "vo_start": 5.134,
+      "vo_dur": 4.08,
+      "scene_start": 4.954,
+      "scene_end": 9.464,
+      "scene_dur": 4.51
     },
     {
       "id": 3,
-      "text": "Step three: Query times Key computes attention weights to blend Values.",
+      "text": "Next, Query times Key fires attention beams across every word at once!",
       "words": [
         {
-          "word": "STEP",
-          "start": 9.89,
-          "end": 10.379
+          "word": "2.",
+          "start": 9.644,
+          "end": 10.145
         },
         {
-          "word": "3:",
-          "start": 10.379,
-          "end": 10.868
+          "word": "Q·K^T",
+          "start": 10.145,
+          "end": 10.646
         },
         {
-          "word": "Q·Kᵀ",
-          "start": 10.868,
-          "end": 11.357
-        },
-        {
-          "word": "COMPUTES",
-          "start": 11.357,
-          "end": 11.846
+          "word": "FIRES",
+          "start": 10.646,
+          "end": 11.147
         },
         {
           "word": "ATTENTION",
-          "start": 11.846,
-          "end": 12.335
+          "start": 11.147,
+          "end": 11.648
         },
         {
-          "word": "WEIGHTS",
-          "start": 12.335,
-          "end": 12.824
+          "word": "BEAMS",
+          "start": 11.648,
+          "end": 12.149
         },
         {
-          "word": "ON",
-          "start": 12.824,
-          "end": 13.313
-        },
-        {
-          "word": "VALUES.",
-          "start": 13.313,
-          "end": 13.802
-        }
-      ],
-      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\vo\\l03.wav",
-      "vo_start": 9.89,
-      "vo_dur": 3.912,
-      "scene_start": 9.74,
-      "scene_end": 14.082,
-      "scene_dur": 4.342
-    },
-    {
-      "id": 4,
-      "text": "Step four: Softmax scores every word—\"blue\" wins at eighty-four percent!",
-      "words": [
-        {
-          "word": "STEP",
-          "start": 14.232,
-          "end": 14.755
-        },
-        {
-          "word": "4:",
-          "start": 14.755,
-          "end": 15.277
-        },
-        {
-          "word": "SOFTMAX",
-          "start": 15.277,
-          "end": 15.8
-        },
-        {
-          "word": "SCORES",
-          "start": 15.8,
-          "end": 16.323
+          "word": "ACROSS",
+          "start": 12.149,
+          "end": 12.65
         },
         {
           "word": "EVERY",
-          "start": 16.323,
-          "end": 16.845
+          "start": 12.65,
+          "end": 13.151
         },
         {
-          "word": "WORD—",
-          "start": 16.845,
-          "end": 17.368
+          "word": "WORD!",
+          "start": 13.151,
+          "end": 13.652
+        }
+      ],
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 9.644,
+      "vo_dur": 4.008,
+      "scene_start": 9.464,
+      "scene_end": 13.902,
+      "scene_dur": 4.438
+    },
+    {
+      "id": 4,
+      "text": "Finally, Softmax scores the universe—and \"BLUE\" wins at 84 percent!",
+      "words": [
+        {
+          "word": "3.",
+          "start": 14.282,
+          "end": 14.964
+        },
+        {
+          "word": "SOFTMAX",
+          "start": 14.964,
+          "end": 15.647
+        },
+        {
+          "word": "SCORES",
+          "start": 15.647,
+          "end": 16.329
+        },
+        {
+          "word": "ALL—",
+          "start": 16.329,
+          "end": 17.011
         },
         {
           "word": "\"BLUE\"",
-          "start": 17.368,
-          "end": 17.891
+          "start": 17.011,
+          "end": 17.693
         },
         {
           "word": "WINS",
-          "start": 17.891,
-          "end": 18.413
+          "start": 17.693,
+          "end": 18.376
         },
         {
           "word": "84%!",
-          "start": 18.413,
-          "end": 18.936
+          "start": 18.376,
+          "end": 19.058
         }
       ],
       "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\18-transformer-20s-challenge\\assets\\audio\\vo\\l04.wav",
-      "vo_start": 14.232,
-      "vo_dur": 4.704,
-      "scene_start": 14.082,
+      "vo_start": 14.282,
+      "vo_dur": 4.776,
+      "scene_start": 13.902,
       "scene_end": 20.0,
-      "scene_dur": 5.918
+      "scene_dur": 6.098
     }
   ]
 }

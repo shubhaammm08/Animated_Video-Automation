@@ -11,64 +11,64 @@ ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg de
 Input #0, rawvideo, from 'fd:':
   Duration: N/A, start: 0.000000, bitrate: 1492992 kb/s
   Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 1080x1920, 1492992 kb/s, 30 tbr, 30 tbn
-[aist#1:0/pcm_s16le @ 00000208c05a5e40] Guessed Channel Layout: mono
+[aist#1:0/pcm_s16le @ 00000274c68d7e00] Guessed Channel Layout: mono
 Input #1, wav, from 'c:\Users\admin\Desktop\Video\projects\18-transformer-20s-challenge\assets\audio\master_mix.wav':
   Duration: 00:00:20.00, bitrate: 705 kb/s
   Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
-[Parsed_subtitles_0 @ 00000208c21dfd40] libass API version: 0x1705000
-[Parsed_subtitles_0 @ 00000208c21dfd40] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
-[Parsed_subtitles_0 @ 00000208c21dfd40] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cinzel-Black.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cormorant.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\FONTS.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Nastaliq.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cinzel.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cormorant.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-NotoNastaliqUrdu.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Poppins.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-TiroDevanagariHindi.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-YatraOne.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\PoppinsDeva-Bold.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\TiroDevanagariHindi-Regular.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\YatraOne-Regular.ttf'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'FONTS.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-Cinzel.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-Cormorant.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-NotoNastaliqUrdu.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-Poppins.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-TiroDevanagariHindi.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Error opening memory font 'OFL-YatraOne.txt'
-[Parsed_subtitles_0 @ 00000208c21dfd40] Using font provider directwrite (with GDI)
+[Parsed_subtitles_0 @ 00000274c4dedcc0] libass API version: 0x1705000
+[Parsed_subtitles_0 @ 00000274c4dedcc0] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cinzel-Black.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cormorant.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\FONTS.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Nastaliq.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cinzel.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cormorant.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-NotoNastaliqUrdu.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Poppins.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-TiroDevanagariHindi.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-YatraOne.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\PoppinsDeva-Bold.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\TiroDevanagariHindi-Regular.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\YatraOne-Regular.ttf'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'FONTS.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-Cinzel.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-Cormorant.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-NotoNastaliqUrdu.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-Poppins.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-TiroDevanagariHindi.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Error opening memory font 'OFL-YatraOne.txt'
+[Parsed_subtitles_0 @ 00000274c4dedcc0] Using font provider directwrite (with GDI)
 Stream mapping:
   Stream #0:0 -> #0:0 (rawvideo (native) -> h264 (libx264))
   Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
-[Parsed_subtitles_0 @ 00000208c222aa80] libass API version: 0x1705000
-[Parsed_subtitles_0 @ 00000208c222aa80] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
-[Parsed_subtitles_0 @ 00000208c222aa80] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cinzel-Black.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cormorant.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\FONTS.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Nastaliq.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cinzel.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cormorant.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-NotoNastaliqUrdu.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Poppins.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-TiroDevanagariHindi.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-YatraOne.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\PoppinsDeva-Bold.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\TiroDevanagariHindi-Regular.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\YatraOne-Regular.ttf'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'FONTS.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-Cinzel.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-Cormorant.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-NotoNastaliqUrdu.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-Poppins.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-TiroDevanagariHindi.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Error opening memory font 'OFL-YatraOne.txt'
-[Parsed_subtitles_0 @ 00000208c222aa80] Using font provider directwrite (with GDI)
-[libx264 @ 00000208c21df300] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
-[libx264 @ 00000208c21df300] profile High, level 4.0, 4:2:0, 8-bit
-[libx264 @ 00000208c21df300] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[Parsed_subtitles_0 @ 00000274c4dee0c0] libass API version: 0x1705000
+[Parsed_subtitles_0 @ 00000274c4dee0c0] libass source: commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 15.1.0 (COMPLEX)
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cinzel-Black.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Cormorant.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\FONTS.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\Nastaliq.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cinzel.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Cormorant.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-NotoNastaliqUrdu.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-Poppins.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-TiroDevanagariHindi.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\OFL-YatraOne.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\PoppinsDeva-Bold.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\TiroDevanagariHindi-Regular.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Loading font file 'c:/Users/admin/Desktop/Video/skills/puppet-skill/engine/fonts\YatraOne-Regular.ttf'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'FONTS.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-Cinzel.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-Cormorant.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-NotoNastaliqUrdu.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-Poppins.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-TiroDevanagariHindi.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Error opening memory font 'OFL-YatraOne.txt'
+[Parsed_subtitles_0 @ 00000274c4dee0c0] Using font provider directwrite (with GDI)
+[libx264 @ 00000274c4ec5900] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 00000274c4ec5900] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 00000274c4ec5900] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
 Output #0, mp4, to 'c:\Users\admin\Desktop\Video\projects\18-transformer-20s-challenge\renders\final\transformer-20s-9x16.mp4':
   Metadata:
     encoder         : Lavf63.16.100
@@ -80,27 +80,25 @@ Output #0, mp4, to 'c:\Users\admin\Desktop\Video\projects\18-transformer-20s-cha
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 192 kb/s
     Metadata:
       encoder         : Lavc63.24.100 aac
-[Parsed_subtitles_0 @ 00000208c222aa80] fontselect: (Poppins, 700, 0) -> Poppins-Bold, 0, Poppins-Bold
-frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.814x elapsed=0:00:00.51    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.409x elapsed=0:00:01.02    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.273x elapsed=0:00:01.52    frame=    6 fps=2.9 q=24.0 size=     512KiB time=00:00:00.41 bitrate=10036.1kbits/s speed=0.204x elapsed=0:00:02.04    frame=   20 fps=7.8 q=24.0 size=     512KiB time=00:00:00.78 bitrate=5313.2kbits/s speed=0.309x elapsed=0:00:02.55    frame=   32 fps= 10 q=24.0 size=     512KiB time=00:00:01.16 bitrate=3613.0kbits/s speed=0.378x elapsed=0:00:03.06    frame=   45 fps= 13 q=24.0 size=     512KiB time=00:00:01.90 bitrate=2203.1kbits/s speed=0.533x elapsed=0:00:03.57    frame=   57 fps= 14 q=24.0 size=     768KiB time=00:00:02.36 bitrate=2656.5kbits/s speed=0.58x elapsed=0:00:04.08    frame=   70 fps= 15 q=24.0 size=     768KiB time=00:00:02.36 bitrate=2656.5kbits/s speed=0.516x elapsed=0:00:04.58    frame=   83 fps= 16 q=24.0 size=     768KiB time=00:00:02.83 bitrate=2221.0kbits/s speed=0.557x elapsed=0:00:05.08    frame=   95 fps= 17 q=24.0 size=     768KiB time=00:00:03.20 bitrate=1963.5kbits/s speed=0.573x elapsed=0:00:05.59    frame=  106 fps= 17 q=24.0 size=     768KiB time=00:00:03.66 bitrate=1715.0kbits/s speed= 0.6x elapsed=0:00:06.11    frame=  117 fps= 18 q=24.0 size=     768KiB time=00:00:04.13 bitrate=1522.3kbits/s speed=0.624x elapsed=0:00:06.62    frame=  130 fps= 18 q=24.0 size=     768KiB time=00:00:04.50 bitrate=1396.7kbits/s speed=0.632x elapsed=0:00:07.13    frame=  139 fps= 18 q=24.0 size=     768KiB time=00:00:04.96 bitrate=1266.2kbits/s speed=0.644x elapsed=0:00:07.71    frame=  148 fps= 18 q=24.0 size=    1024KiB time=00:00:04.96 bitrate=1688.2kbits/s speed=0.604x elapsed=0:00:08.22    frame=  156 fps= 18 q=24.0 size=    1024KiB time=00:00:05.43 bitrate=1543.9kbits/s speed=0.622x elapsed=0:00:08.73    frame=  166 fps= 18 q=24.0 size=    1024KiB time=00:00:05.89 bitrate=1422.4kbits/s speed=0.637x elapsed=0:00:09.26    frame=  177 fps= 18 q=24.0 size=    1024KiB time=00:00:06.26 bitrate=1338.1kbits/s speed=0.641x elapsed=0:00:09.77    frame=  188 fps= 18 q=24.0 size=    1024KiB time=00:00:06.73 bitrate=1245.8kbits/s speed=0.655x elapsed=0:00:10.28    frame=  199 fps= 18 q=24.0 size=    1024KiB time=00:00:06.73 bitrate=1245.8kbits/s speed=0.624x elapsed=0:00:10.79    frame=  211 fps= 19 q=24.0 size=    1280KiB time=00:00:07.19 bitrate=1456.8kbits/s speed=0.636x elapsed=0:00:11.31    frame=  222 fps= 19 q=24.0 size=    1280KiB time=00:00:07.56 bitrate=1385.3kbits/s speed=0.64x elapsed=0:00:11.82    frame=  234 fps= 19 q=24.0 size=    1280KiB time=00:00:08.03 bitrate=1305.2kbits/s speed=0.651x elapsed=0:00:12.34    frame=  243 fps= 19 q=24.0 size=    1280KiB time=00:00:08.49 bitrate=1233.9kbits/s speed=0.661x elapsed=0:00:12.85    [Parsed_subtitles_0 @ 00000208c222aa80] Glyph 0x1D40 not found, selecting one more font for (Poppins, 700, 0)
-[Parsed_subtitles_0 @ 00000208c222aa80] fontselect: (Poppins, 700, 0) -> Arial-BoldMT, 0, Arial-BoldMT
-frame=  252 fps= 19 q=24.0 size=    2048KiB time=00:00:08.49 bitrate=1974.2kbits/s speed=0.636x elapsed=0:00:13.36    frame=  264 fps= 19 q=24.0 size=    2048KiB time=00:00:08.87 bitrate=1891.5kbits/s speed=0.639x elapsed=0:00:13.87    frame=  276 fps= 19 q=24.0 size=    2048KiB time=00:00:09.33 bitrate=1797.4kbits/s speed=0.649x elapsed=0:00:14.37    frame=  288 fps= 19 q=24.0 size=    2048KiB time=00:00:09.79 bitrate=1712.2kbits/s speed=0.658x elapsed=0:00:14.88    frame=  299 fps= 19 q=24.0 size=    2304KiB time=00:00:10.17 bitrate=1855.9kbits/s speed=0.661x elapsed=0:00:15.39    frame=  310 fps= 19 q=24.0 size=    2304KiB time=00:00:10.63 bitrate=1774.8kbits/s speed=0.668x elapsed=0:00:15.91    frame=  322 fps= 20 q=24.0 size=    2304KiB time=00:00:11.09 bitrate=1700.6kbits/s speed=0.676x elapsed=0:00:16.42    frame=  334 fps= 20 q=24.0 size=    2304KiB time=00:00:11.47 bitrate=1645.5kbits/s speed=0.677x elapsed=0:00:16.93    frame=  346 fps= 20 q=24.0 size=    2304KiB time=00:00:11.93 bitrate=1581.5kbits/s speed=0.684x elapsed=0:00:17.43    frame=  358 fps= 20 q=24.0 size=    2304KiB time=00:00:12.39 bitrate=1522.2kbits/s speed=0.691x elapsed=0:00:17.94    frame=  371 fps= 20 q=24.0 size=    2304KiB time=00:00:12.77 bitrate=1477.9kbits/s speed=0.692x elapsed=0:00:18.46    frame=  379 fps= 20 q=24.0 size=    2560KiB time=00:00:12.77 bitrate=1642.2kbits/s speed=0.673x elapsed=0:00:18.97    frame=  387 fps= 20 q=24.0 size=    2560KiB time=00:00:13.14 bitrate=1595.7kbits/s speed=0.672x elapsed=0:00:19.56    frame=  394 fps= 20 q=24.0 size=    2560KiB time=00:00:13.60 bitrate=1541.3kbits/s speed=0.677x elapsed=0:00:20.09    frame=  403 fps= 20 q=24.0 size=    2560KiB time=00:00:13.60 bitrate=1541.3kbits/s speed=0.659x elapsed=0:00:20.66    frame=  412 fps= 19 q=24.0 size=    2560KiB time=00:00:14.07 bitrate=1490.4kbits/s speed=0.665x elapsed=0:00:21.17    frame=  423 fps= 20 q=24.0 size=    2560KiB time=00:00:14.44 bitrate=1452.1kbits/s speed=0.666x elapsed=0:00:21.68    frame=  436 fps= 20 q=24.0 size=    2560KiB time=00:00:14.90 bitrate=1406.8kbits/s speed=0.672x elapsed=0:00:22.19    frame=  449 fps= 20 q=24.0 size=    2816KiB time=00:00:15.37 bitrate=1500.8kbits/s speed=0.677x elapsed=0:00:22.70    frame=  461 fps= 20 q=24.0 size=    2816KiB time=00:00:15.55 bitrate=1482.8kbits/s speed=0.67x elapsed=0:00:23.21    frame=  472 fps= 20 q=24.0 size=    2816KiB time=00:00:15.83 bitrate=1456.7kbits/s speed=0.667x elapsed=0:00:23.73    frame=  485 fps= 20 q=24.0 size=    2816KiB time=00:00:16.30 bitrate=1415.2kbits/s speed=0.672x elapsed=0:00:24.26    frame=  496 fps= 20 q=21.0 size=    2816KiB time=00:00:16.76 bitrate=1376.0kbits/s speed=0.677x elapsed=0:00:24.76    frame=  506 fps= 20 q=24.0 size=    3584KiB time=00:00:17.13 bitrate=1713.3kbits/s speed=0.678x elapsed=0:00:25.27    frame=  519 fps= 20 q=24.0 size=    3584KiB time=00:00:17.60 bitrate=1668.1kbits/s speed=0.683x elapsed=0:00:25.78    frame=  531 fps= 20 q=24.0 size=    3584KiB time=00:00:18.06 bitrate=1625.3kbits/s speed=0.687x elapsed=0:00:26.28    frame=  542 fps= 20 q=24.0 size=    3584KiB time=00:00:18.43 bitrate=1592.5kbits/s speed=0.688x elapsed=0:00:26.79    frame=  561 fps= 21 q=24.0 size=    3584KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:27.30    frame=  582 fps= 21 q=24.0 size=    3584KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:27.80    [out#0/mp4 @ 00000208c0511280] video:3352KiB audio:465KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.580415%
-frame=  600 fps= 21 q=-1.0 Lsize=    3839KiB time=00:00:20.00 bitrate=1572.5kbits/s speed=0.71x elapsed=0:00:28.15    
-[libx264 @ 00000208c21df300] frame I:3     Avg QP:10.86  size:716932
-[libx264 @ 00000208c21df300] frame P:220   Avg QP:14.95  size:  4482
-[libx264 @ 00000208c21df300] frame B:377   Avg QP:24.93  size:   781
-[libx264 @ 00000208c21df300] consecutive B-frames:  9.3% 16.0% 14.0% 60.7%
-[libx264 @ 00000208c21df300] mb I  I16..4: 25.6% 36.3% 38.2%
-[libx264 @ 00000208c21df300] mb P  I16..4:  0.6%  0.2%  0.2%  P16..4:  1.7%  0.4%  0.5%  0.0%  0.0%    skip:96.5%
-[libx264 @ 00000208c21df300] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  1.3%  0.2%  0.3%  direct: 0.3%  skip:97.9%  L0:43.0% L1:54.3% BI: 2.7%
-[libx264 @ 00000208c21df300] 8x8 transform intra:29.4% inter:34.0%
-[libx264 @ 00000208c21df300] coded y,uvDC,uvAC intra: 64.6% 14.5% 12.5% inter: 0.3% 0.5% 0.2%
-[libx264 @ 00000208c21df300] i16 v,h,dc,p: 49% 24% 25%  2%
-[libx264 @ 00000208c21df300] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16%  9% 53%  5%  3%  3%  3%  3%  5%
-[libx264 @ 00000208c21df300] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 18% 17% 24%  8%  7%  7%  7%  6%  7%
-[libx264 @ 00000208c21df300] i8c dc,h,v,p: 67% 17% 15%  1%
-[libx264 @ 00000208c21df300] Weighted P-Frames: Y:0.0% UV:0.0%
-[libx264 @ 00000208c21df300] ref P L0: 54.6%  6.6% 20.0% 18.8%
-[libx264 @ 00000208c21df300] ref B L0: 68.9% 25.3%  5.7%
-[libx264 @ 00000208c21df300] ref B L1: 93.6%  6.4%
-[libx264 @ 00000208c21df300] kb/s:1372.51
-[aac @ 00000208c21f9240] Qavg: 0.011  Tr: 6.7%  TNS(L): 17.1%  TNS(S): 6.9%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%
+[Parsed_subtitles_0 @ 00000274c4dee0c0] fontselect: (Poppins, 700, 0) -> Poppins-Bold, 0, Poppins-Bold
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.811x elapsed=0:00:00.51    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.405x elapsed=0:00:01.03    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.268x elapsed=0:00:01.55    frame=    0 fps=0.0 q=0.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.202x elapsed=0:00:02.06    frame=    3 fps=1.2 q=24.0 size=       0KiB time=00:00:00.41 bitrate=   0.9kbits/s speed=0.161x elapsed=0:00:02.60    frame=   17 fps=5.5 q=24.0 size=       0KiB time=00:00:00.78 bitrate=   0.5kbits/s speed=0.253x elapsed=0:00:03.11    frame=   30 fps=8.3 q=24.0 size=       0KiB time=00:00:01.16 bitrate=   0.3kbits/s speed=0.321x elapsed=0:00:03.62    frame=   44 fps= 11 q=24.0 size=       0KiB time=00:00:01.53 bitrate=   0.3kbits/s speed=0.371x elapsed=0:00:04.13    frame=   55 fps= 12 q=24.0 size=     256KiB time=00:00:01.90 bitrate=1101.6kbits/s speed=0.41x elapsed=0:00:04.63    frame=   69 fps= 13 q=24.0 size=     256KiB time=00:00:02.36 bitrate= 885.6kbits/s speed=0.461x elapsed=0:00:05.14    frame=   82 fps= 15 q=24.0 size=     256KiB time=00:00:02.83 bitrate= 740.4kbits/s speed=0.501x elapsed=0:00:05.65    frame=   95 fps= 15 q=24.0 size=     256KiB time=00:00:03.20 bitrate= 654.6kbits/s speed=0.521x elapsed=0:00:06.15    frame=  107 fps= 16 q=24.0 size=     256KiB time=00:00:03.66 bitrate= 571.7kbits/s speed=0.551x elapsed=0:00:06.66    frame=  120 fps= 17 q=24.0 size=     256KiB time=00:00:04.13 bitrate= 507.5kbits/s speed=0.576x elapsed=0:00:07.17    frame=  126 fps= 16 q=24.0 size=     256KiB time=00:00:04.50 bitrate= 465.6kbits/s speed=0.585x elapsed=0:00:07.69    frame=  133 fps= 16 q=24.0 size=     512KiB time=00:00:04.50 bitrate= 931.2kbits/s speed=0.549x elapsed=0:00:08.20    frame=  143 fps= 16 q=24.0 size=     512KiB time=00:00:04.96 bitrate= 844.2kbits/s speed=0.569x elapsed=0:00:08.73    frame=  150 fps= 16 q=24.0 size=     512KiB time=00:00:05.43 bitrate= 772.0kbits/s speed=0.585x elapsed=0:00:09.28    frame=  158 fps= 16 q=24.0 size=     512KiB time=00:00:05.43 bitrate= 772.0kbits/s speed=0.555x elapsed=0:00:09.79    frame=  170 fps= 16 q=24.0 size=     768KiB time=00:00:05.89 bitrate=1066.8kbits/s speed=0.572x elapsed=0:00:10.30    frame=  181 fps= 17 q=24.0 size=     768KiB time=00:00:06.26 bitrate=1003.6kbits/s speed=0.58x elapsed=0:00:10.80    frame=  194 fps= 17 q=24.0 size=     768KiB time=00:00:06.64 bitrate= 947.4kbits/s speed=0.587x elapsed=0:00:11.32    frame=  206 fps= 17 q=24.0 size=     768KiB time=00:00:07.10 bitrate= 885.5kbits/s speed= 0.6x elapsed=0:00:11.83    frame=  219 fps= 18 q=24.0 size=     768KiB time=00:00:07.56 bitrate= 831.2kbits/s speed=0.614x elapsed=0:00:12.33    frame=  231 fps= 18 q=24.0 size=     768KiB time=00:00:08.03 bitrate= 783.1kbits/s speed=0.626x elapsed=0:00:12.84    frame=  242 fps= 18 q=24.0 size=    1024KiB time=00:00:08.49 bitrate= 987.1kbits/s speed=0.637x elapsed=0:00:13.35    frame=  254 fps= 18 q=24.0 size=    1024KiB time=00:00:08.61 bitrate= 973.8kbits/s speed=0.621x elapsed=0:00:13.87    frame=  266 fps= 19 q=24.0 size=    1024KiB time=00:00:09.07 bitrate= 924.0kbits/s speed=0.632x elapsed=0:00:14.37    frame=  277 fps= 19 q=24.0 size=    1024KiB time=00:00:09.33 bitrate= 898.7kbits/s speed=0.627x elapsed=0:00:14.88    frame=  286 fps= 19 q=24.0 size=    1280KiB time=00:00:09.79 bitrate=1070.1kbits/s speed=0.636x elapsed=0:00:15.39    frame=  297 fps= 19 q=24.0 size=    1280KiB time=00:00:10.17 bitrate=1031.1kbits/s speed=0.639x elapsed=0:00:15.91    frame=  309 fps= 19 q=24.0 size=    1280KiB time=00:00:10.54 bitrate= 994.7kbits/s speed=0.642x elapsed=0:00:16.42    frame=  321 fps= 19 q=24.0 size=    1280KiB time=00:00:11.00 bitrate= 952.7kbits/s speed=0.65x elapsed=0:00:16.92    frame=  333 fps= 19 q=24.0 size=    1280KiB time=00:00:11.47 bitrate= 914.2kbits/s speed=0.658x elapsed=0:00:17.42    frame=  344 fps= 19 q=24.0 size=    1536KiB time=00:00:11.93 bitrate=1054.3kbits/s speed=0.665x elapsed=0:00:17.93    frame=  356 fps= 19 q=24.0 size=    1536KiB time=00:00:11.93 bitrate=1054.3kbits/s speed=0.647x elapsed=0:00:18.44    frame=  368 fps= 19 q=24.0 size=    1536KiB time=00:00:12.39 bitrate=1014.8kbits/s speed=0.654x elapsed=0:00:18.95    frame=  381 fps= 20 q=24.0 size=    1536KiB time=00:00:12.77 bitrate= 985.3kbits/s speed=0.656x elapsed=0:00:19.45    frame=  396 fps= 20 q=24.0 size=    1536KiB time=00:00:13.23 bitrate= 950.7kbits/s speed=0.663x elapsed=0:00:19.96    frame=  411 fps= 20 q=24.0 size=    1536KiB time=00:00:14.07 bitrate= 894.3kbits/s speed=0.687x elapsed=0:00:20.47    frame=  422 fps= 20 q=24.0 size=    1536KiB time=00:00:14.44 bitrate= 871.2kbits/s speed=0.689x elapsed=0:00:20.97    frame=  435 fps= 20 q=24.0 size=    1792KiB time=00:00:14.81 bitrate= 991.0kbits/s speed=0.689x elapsed=0:00:21.48    frame=  448 fps= 20 q=24.0 size=    1792KiB time=00:00:15.18 bitrate= 966.7kbits/s speed=0.69x elapsed=0:00:22.00    frame=  461 fps= 20 q=24.0 size=    1792KiB time=00:00:15.55 bitrate= 943.6kbits/s speed=0.691x elapsed=0:00:22.50    frame=  475 fps= 21 q=24.0 size=    1792KiB time=00:00:15.92 bitrate= 921.6kbits/s speed=0.692x elapsed=0:00:23.01    frame=  488 fps= 21 q=24.0 size=    1792KiB time=00:00:16.30 bitrate= 900.6kbits/s speed=0.693x elapsed=0:00:23.51    frame=  501 fps= 21 q=24.0 size=    1792KiB time=00:00:16.76 bitrate= 875.7kbits/s speed=0.698x elapsed=0:00:24.02    frame=  512 fps= 21 q=24.0 size=    1792KiB time=00:00:17.13 bitrate= 856.7kbits/s speed=0.699x elapsed=0:00:24.52    frame=  525 fps= 21 q=24.0 size=    1792KiB time=00:00:17.60 bitrate= 834.1kbits/s speed=0.703x elapsed=0:00:25.03    frame=  539 fps= 21 q=24.0 size=    1792KiB time=00:00:18.06 bitrate= 812.6kbits/s speed=0.707x elapsed=0:00:25.54    frame=  558 fps= 21 q=24.0 size=    2048KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:26.04    [out#0/mp4 @ 00000274c4e08480] video:1670KiB audio:457KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.020688%
+frame=  600 fps= 23 q=-1.0 Lsize=    2149KiB time=00:00:20.00 bitrate= 880.4kbits/s speed=0.757x elapsed=0:00:26.42    
+[libx264 @ 00000274c4ec5900] frame I:3     Avg QP: 7.78  size: 58298
+[libx264 @ 00000274c4ec5900] frame P:295   Avg QP:15.30  size:  4021
+[libx264 @ 00000274c4ec5900] frame B:302   Avg QP:23.27  size:  1154
+[libx264 @ 00000274c4ec5900] consecutive B-frames: 22.8% 25.3% 14.5% 37.3%
+[libx264 @ 00000274c4ec5900] mb I  I16..4: 86.2%  2.3% 11.6%
+[libx264 @ 00000274c4ec5900] mb P  I16..4:  3.4%  0.5%  0.3%  P16..4:  3.0%  0.6%  0.4%  0.0%  0.0%    skip:91.8%
+[libx264 @ 00000274c4ec5900] mb B  I16..4:  0.5%  0.2%  0.0%  B16..8:  2.1%  0.4%  0.1%  direct: 0.6%  skip:96.0%  L0:45.0% L1:52.3% BI: 2.7%
+[libx264 @ 00000274c4ec5900] 8x8 transform intra:11.7% inter:42.1%
+[libx264 @ 00000274c4ec5900] coded y,uvDC,uvAC intra: 4.9% 12.6% 9.5% inter: 0.5% 1.3% 0.7%
+[libx264 @ 00000274c4ec5900] i16 v,h,dc,p: 70% 30%  0%  0%
+[libx264 @ 00000274c4ec5900] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  9%  3% 88%  0%  0%  0%  0%  0%  0%
+[libx264 @ 00000274c4ec5900] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 36% 27% 21%  3%  3%  3%  3%  3%  2%
+[libx264 @ 00000274c4ec5900] i8c dc,h,v,p: 50% 32% 18%  0%
+[libx264 @ 00000274c4ec5900] Weighted P-Frames: Y:4.4% UV:4.4%
+[libx264 @ 00000274c4ec5900] ref P L0: 75.6%  1.6% 14.0%  8.8%  0.0%
+[libx264 @ 00000274c4ec5900] ref B L0: 78.8% 17.0%  4.2%
+[libx264 @ 00000274c4ec5900] ref B L1: 96.1%  3.9%
+[libx264 @ 00000274c4ec5900] kb/s:683.90
+[aac @ 00000274c757e580] Qavg: 0.019  Tr: 6.8%  TNS(L): 25.4%  TNS(S): 11.9%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%

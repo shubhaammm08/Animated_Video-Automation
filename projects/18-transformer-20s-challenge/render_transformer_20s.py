@@ -1,12 +1,9 @@
 """
-Render 20.00s Technical AI Explainer: Full Transformer Pipeline in 20 Seconds
-- Live 20.0s -> 0.0s circular ring + digital countdown timer at top-right
-- Proper step-by-step animated technical diagrams:
-  1. Tokenization ("The sky is" -> IDs 464, 6766, 318)
-  2. Embeddings + Positional Encoding sine wave
-  3. Q, K, V Self-Attention diagram + 3x3 Attention Matrix + weighted sum
-  4. MLP + Softmax probability bars ("blue" 84% wins!)
-- Word-by-word Gold/White pop highlight ASS captions (NO dark rectangle bar)
+Upgraded 20.00s High-Retention Transformer Pipeline Explainer:
+- Dark Cyber-Gold high-contrast visual aesthetic (#0C101C + #38D4FF + #FFC838)
+- Animated glowing data packets shooting along wires between stages
+- Camera spring recoil/shake on every stage transition + instant 0s flash hook
+- Live pulsing 20.0s -> 00.0s countdown timer + Word-by-Word Gold/White Pop captions
 """
 import json
 import math
@@ -26,7 +23,11 @@ LOG_PATH = os.path.join(OUT_DIR, "ffmpeg_render.log")
 
 W, H = 1080, 1920
 FPS = 30
-INK = (24, 20, 16)
+CYAN = (56, 212, 255)
+GOLD = (255, 200, 56)
+GREEN = (64, 224, 136)
+RED = (255, 72, 64)
+WHITE = (248, 250, 255)
 
 
 def ass_time(sec: float) -> str:
@@ -39,7 +40,7 @@ def ass_time(sec: float) -> str:
 
 def write_word_pop_ass(timing: dict) -> None:
     header = """[Script Info]
-Title: Transformer Pipeline in 20s - Word-Pop Captions
+Title: Transformer Pipeline 20s Hook - Word-Pop Captions
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -48,7 +49,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: PopCap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H00080610,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,70,70,190,1
+Style: PopCap,Poppins,54,&H00FFFFFF,&H00FFFFFF,&H0004060E,&H00000000,-1,0,0,0,100,100,1,0,1,6,3,2,65,65,185,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -56,9 +57,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     events = []
     for sc in timing["scenes"]:
         words = sc["words"]
-        chunks = [words[i : i + 4] for i in range(0, len(words), 4)]
+        chunks = [words[i : i + 3] for i in range(0, len(words), 3)]
         for ch in chunks:
-            c_end = ch[-1]["end"] + 0.12
+            c_end = ch[-1]["end"] + 0.10
             for idx, active in enumerate(ch):
                 w_start = active["start"]
                 w_end = active["end"] if idx < len(ch) - 1 else c_end
@@ -66,7 +67,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 for j, item in enumerate(ch):
                     if j == idx:
                         parts.append(
-                            f"{{\\c&H0038D4FF&\\fscx114\\fscy114\\t(0,80,\\fscx104\\fscy104)}}{item['word']}{{\\r}}"
+                            f"{{\\c&H0038C8FF&\\fscx118\\fscy118\\t(0,75,\\fscx105\\fscy105)}}{item['word']}{{\\r}}"
                         )
                     else:
                         parts.append(item["word"])
@@ -78,37 +79,49 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         f.write(header + "\n".join(events) + "\n")
 
 
-def make_blueprint_bg():
-    rng = np.random.default_rng(108)
-    base = np.full((H, W, 3), (240, 232, 212), dtype=np.float32)
-    grain = rng.normal(0.0, 3.8, (H, W, 1)).astype(np.float32)
-    arr = np.clip(base + grain, 0, 255).astype(np.uint8)
-    img = Image.fromarray(arr, mode="RGB")
+def make_cyber_bg():
+    base = np.zeros((H, W, 3), dtype=np.float32)
+    ys = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
+    base[:, :, 0] = 10 + 8 * ys
+    base[:, :, 1] = 14 + 10 * ys
+    base[:, :, 2] = 28 + 18 * ys
+    img = Image.fromarray(base.astype(np.uint8), mode="RGB")
     draw = ImageDraw.Draw(img, "RGBA")
     for gx in range(0, W, 90):
-        draw.line([(gx, 0), (gx, H)], fill=(188, 176, 152, 95), width=2)
+        draw.line([(gx, 0), (gx, H)], fill=(38, 56, 95, 70), width=2)
     for gy in range(0, H, 90):
-        draw.line([(0, gy), (W, gy)], fill=(188, 176, 152, 95), width=2)
+        draw.line([(0, gy), (W, gy)], fill=(38, 56, 95, 70), width=2)
     return img
 
 
 def draw_timer(draw: ImageDraw.ImageDraw, t: float, total_dur: float, font_num, font_lbl):
     rem = max(0.0, total_dur - t)
     frac = rem / total_dur
-    cx, cy, r = 930, 165, 82
-    col = (218, 52, 38) if rem <= 4.0 else (235, 145, 25)
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(252, 246, 232), outline=INK, width=5)
-    draw.arc([cx - r + 10, cy - r + 10, cx + r - 10, cy + r - 10], -90, -90 + 360 * frac, fill=col, width=12)
-    txt = f"{rem:04.1f}s"
-    draw.text((cx - 56, cy - 22), txt, fill=INK, font=font_num)
-    draw.text((cx - 46, cy + 92), "TIMER", fill=INK, font=font_lbl)
+    cx, cy, r = 925, 165, 84
+    col = RED if rem <= 3.5 else GOLD
+    pulse = 1.0 + (0.06 * abs(math.sin(t * math.pi * 2)) if rem <= 3.5 else 0.0)
+    rr = r * pulse
+    draw.ellipse([cx - rr - 10, cy - rr - 10, cx + rr + 10, cy + rr + 10], fill=(col[0], col[1], col[2], 45))
+    draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(16, 22, 38), outline=col, width=4)
+    draw.arc([cx - rr + 10, cy - rr + 10, cx + rr - 10, cy + rr - 10], -90, -90 + 360 * frac, fill=col, width=12)
+    draw.text((cx - 54, cy - 20), f"{rem:04.1f}s", fill=WHITE, font=font_num)
+    draw.text((cx - 42, cy + 94), "CLOCK", fill=col, font=font_lbl)
 
 
-def draw_box(draw: ImageDraw.ImageDraw, cx: float, cy: float, w: float, h: float, title: str, font, fill=(252, 248, 238)):
-    draw.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=16, fill=fill, outline=INK, width=4)
+def draw_neon_box(draw: ImageDraw.ImageDraw, cx: float, cy: float, w: float, h: float, title: str, font, border_col=CYAN, fill=(18, 26, 46)):
+    draw.rounded_rectangle([cx - w / 2 - 5, cy - h / 2 - 5, cx + w / 2 + 5, cy + h / 2 + 5], radius=20, fill=(border_col[0], border_col[1], border_col[2], 50))
+    draw.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=16, fill=fill, outline=border_col, width=4)
     bb = draw.textbbox((0, 0), title, font=font)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    draw.text((cx - tw / 2, cy - th / 2 - 4), title, fill=INK, font=font)
+    draw.text((cx - tw / 2, cy - th / 2 - 4), title, fill=WHITE, font=font)
+
+
+def draw_packet_wire(draw: ImageDraw.ImageDraw, p0, p1, t: float, col=GOLD):
+    draw.line([p0, p1], fill=(col[0], col[1], col[2], 120), width=5)
+    frac = (t * 2.2) % 1.0
+    px = p0[0] + (p1[0] - p0[0]) * frac
+    py = p0[1] + (p1[1] - p0[1]) * frac
+    draw.ellipse([px - 10, py - 10, px + 10, py + 10], fill=WHITE, outline=col, width=4)
 
 
 def main() -> None:
@@ -117,14 +130,15 @@ def main() -> None:
         timing = json.load(f)
 
     write_word_pop_ass(timing)
-    bg_plate = make_blueprint_bg()
+    bg_plate = make_cyber_bg()
     font_h1 = ImageFont.truetype(os.path.join(FONTS_DIR, "Cinzel-Black.ttf"), 44)
     font_b = ImageFont.truetype(os.path.join(FONTS_DIR, "PoppinsDeva-Bold.ttf"), 30)
-    font_s = ImageFont.truetype(os.path.join(FONTS_DIR, "PoppinsDeva-Bold.ttf"), 24)
+    font_s = ImageFont.truetype(os.path.join(FONTS_DIR, "PoppinsDeva-Bold.ttf"), 23)
 
     scenes = timing["scenes"]
     total_dur = timing["total_duration"]
     total_frames = int(round(total_dur * FPS))
+    stage_hits = [sc["scene_start"] for sc in scenes]
 
     ass_esc = ASS_PATH.replace("\\", "/").replace(":", "\\:")
     fonts_esc = FONTS_DIR.replace("\\", "/").replace(":", "\\:")
@@ -157,107 +171,107 @@ def main() -> None:
                 sid = sc["id"]
                 p = (t - sc["scene_start"]) / max(0.01, sc["scene_dur"])
 
+                # Camera spring shake on every stage transition!
+                sx, sy = 0.0, 0.0
+                flash_a = 0
+                for ht in stage_hits:
+                    dt = t - ht
+                    if 0.0 <= dt <= 0.35:
+                        amp = 18.0 * math.exp(-dt * 9.0)
+                        sx += amp * math.sin(t * 75.0)
+                        sy += amp * math.cos(t * 68.0)
+                    if 0.0 <= dt <= 0.12:
+                        flash_a = max(flash_a, int(110 * (1.0 - dt / 0.12)))
+
                 frame = bg_plate.copy()
                 draw = ImageDraw.Draw(frame, "RGBA")
 
-                # Header & Live 20s Timer
-                draw.text((64, 110), "TRANSFORMER PIPELINE", fill=INK, font=font_h1)
-                draw.text((64, 168), f"STAGE {sid} / 4", fill=(185, 78, 22), font=font_b)
+                draw.text((64 + sx, 110 + sy), "HOW CHATGPT THINKS", fill=GOLD, font=font_h1)
+                draw.text((64 + sx, 168 + sy), f"STAGE {sid} / 4  ·  LIVE DEMO", fill=CYAN, font=font_b)
                 draw_timer(draw, t, total_dur, font_b, font_s)
 
-                # Persistent Pipeline Mini-Bar at top (y=280)
-                stages = ["1. TOKENS", "2. EMBED", "3. Q·K·V", "4. SOFTMAX"]
+                stages = ["1. HOOK", "2. EMBED", "3. Q·K·V", "4. WINNER"]
                 for si, st_txt in enumerate(stages):
-                    sx = 155 + si * 255
-                    col = (255, 212, 85) if (si + 1) == sid else ((188, 226, 172) if (si + 1) < sid else (235, 228, 212))
-                    draw_box(draw, sx, 290, 225, 68, st_txt, font_s, col)
+                    bx = 155 + si * 255 + sx * 0.4
+                    bc = GOLD if (si + 1) == sid else (GREEN if (si + 1) < sid else (75, 95, 135))
+                    draw_neon_box(draw, bx, 290 + sy * 0.4, 225, 66, st_txt, font_s, bc)
 
-                # Main Technical Diagram Area (y=400..1500)
-                tokens = [("The", "464"), ("sky", "6766"), ("is", "318")]
                 xs = [230, 540, 850]
+                tokens = [("The", "464"), ("sky", "6766"), ("is", "318")]
 
                 if sid == 1:
-                    # Stage 1: Raw Sentence -> Split into Numbered Tokens
-                    draw_box(draw, 540, 520, 620, 100, 'INPUT:  "The sky is"', font_b, (255, 240, 195))
-                    spread = min(1.0, p * 1.6)
+                    # Pulsing AI Neural Core + Token Split
+                    core_r = 120 + 18 * math.sin(t * 9.0)
+                    draw.ellipse([540 - core_r + sx, 560 - core_r + sy, 540 + core_r + sx, 560 + core_r + sy], fill=(56, 212, 255, 45), outline=CYAN, width=5)
+                    draw_neon_box(draw, 540 + sx, 560 + sy, 560, 100, 'INPUT:  "The sky is"', font_b, GOLD)
+                    spread = min(1.0, p * 1.5)
                     for i, (tok, tid) in enumerate(tokens):
-                        tx = 540 + (xs[i] - 540) * spread
-                        ty = 520 + (820 - 520) * spread
-                        draw.line([(540, 570), (tx, ty - 60)], fill=INK, width=5)
-                        draw_box(draw, tx, ty, 240, 110, f'"{tok}"  ->  #{tid}', font_b, (255, 225, 115))
+                        tx = 540 + (xs[i] - 540) * spread + sx
+                        ty = 560 + (920 - 560) * spread + sy
+                        draw_packet_wire(draw, (540 + sx, 610 + sy), (tx, ty - 55), t + i * 0.2, CYAN)
+                        draw_neon_box(draw, tx, ty, 240, 105, f'"{tok}" -> #{tid}', font_b, CYAN)
 
                 elif sid == 2:
-                    # Stage 2: Token IDs -> Embedding Vector Columns + Positional Sine Wave
+                    # Animated Vector Bars + Glowing Positional Sine Wave
                     vals_list = [[0.8, 0.3, 0.9, 0.5], [0.4, 0.9, 0.2, 0.8], [0.6, 0.4, 0.7, 0.3]]
                     for i, (tok, tid) in enumerate(tokens):
-                        draw_box(draw, xs[i], 490, 210, 82, f"#{tid} ({tok})", font_b, (255, 225, 115))
-                        draw.line([(xs[i], 535), (xs[i], 640)], fill=INK, width=5)
-                        # Vector bars
-                        draw.rounded_rectangle([xs[i] - 95, 645, xs[i] + 95, 975], radius=16, fill=(252, 248, 238), outline=INK, width=4)
+                        draw_neon_box(draw, xs[i] + sx, 485 + sy, 215, 80, f"#{tid} ({tok})", font_b, GOLD)
+                        draw_packet_wire(draw, (xs[i] + sx, 525 + sy), (xs[i] + sx, 640 + sy), t + i * 0.3, GOLD)
+                        draw.rounded_rectangle([xs[i] - 95 + sx, 640 + sy, xs[i] + 95 + sx, 975 + sy], radius=16, fill=(18, 26, 46), outline=CYAN, width=4)
                         for bi, v in enumerate(vals_list[i]):
-                            bx = xs[i] - 66 + bi * 44
-                            bh = int(210 * v * min(1.0, p * 2.0))
-                            draw.rectangle([bx - 12, 920 - bh, bx + 12, 920], fill=(75, 155, 215), outline=INK, width=3)
-                        draw.text((xs[i] - 68, 932), "VEC [d=512]", fill=INK, font=font_s)
+                            bx = xs[i] - 66 + bi * 44 + sx
+                            bh = int(210 * v * min(1.0, p * 2.2) * (0.92 + 0.08 * math.sin(t * 8 + bi)))
+                            draw.rectangle([bx - 12, 920 - bh + sy, bx + 12, 920 + sy], fill=CYAN, outline=WHITE, width=2)
+                        draw.text((xs[i] - 62 + sx, 934 + sy), "VEC [512]", fill=WHITE, font=font_s)
 
-                    # Positional Encoding Sine Wave
-                    draw.text((120, 1060), "+ POSITIONAL ENCODING (SIN/COS)", fill=(185, 78, 22), font=font_b)
-                    pts = [(x, 1210 + 75 * math.sin(x * 0.015 + t * 5.0)) for x in range(120, 965, 20)]
-                    draw.line(pts, fill=(45, 135, 195), width=7, joint="curve")
+                    draw.text((130 + sx, 1055 + sy), "+ POSITIONAL ENCODING WAVE", fill=GOLD, font=font_b)
+                    pts = [(x + sx, 1210 + sy + 78 * math.sin(x * 0.016 + t * 7.0)) for x in range(120, 965, 18)]
+                    draw.line(pts, fill=CYAN, width=7, joint="curve")
 
                 elif sid == 3:
-                    # Stage 3: Q, K, V Self-Attention Working & 3x3 Attention Matrix
-                    qkv_labels = [("Q (Query)", (255, 195, 95)), ("K (Key)", (145, 215, 245)), ("V (Value)", (165, 228, 155))]
-                    for i, (lbl, col) in enumerate(qkv_labels):
-                        draw_box(draw, xs[i], 495, 240, 85, lbl, font_b, col)
-                        draw.line([(xs[i], 540), (540, 680)], fill=INK, width=5)
+                    # Q, K, V Firing Packets into Score Box -> 3x3 Attention Matrix
+                    qkv = [("Q (Query)", GOLD), ("K (Key)", CYAN), ("V (Value)", GREEN)]
+                    for i, (lbl, col) in enumerate(qkv):
+                        draw_neon_box(draw, xs[i] + sx, 485 + sy, 240, 82, lbl, font_b, col)
+                        draw_packet_wire(draw, (xs[i] + sx, 528 + sy), (540 + sx, 675 + sy), t + i * 0.25, col)
 
-                    draw_box(draw, 540, 725, 580, 95, "Score = Softmax( Q · K^T / sqrt(d) )", font_b, (255, 232, 160))
+                    draw_neon_box(draw, 540 + sx, 725 + sy, 600, 92, "Score = Softmax( Q · K^T / sqrt(d) )", font_b, GOLD)
 
-                    # 3x3 Attention Weight Matrix Heatmap
-                    weights = [
-                        [0.65, 0.25, 0.10],
-                        [0.15, 0.72, 0.13],
-                        [0.12, 0.78, 0.10],
-                    ]
-                    gx0, gy0, cell = 330, 860, 140
-                    draw.text((gx0, 815), "ATTENTION WEIGHTS MATRIX", fill=INK, font=font_s)
-                    reveal = min(1.0, p * 1.8)
+                    weights = [[0.65, 0.25, 0.10], [0.15, 0.72, 0.13], [0.12, 0.78, 0.10]]
+                    gx0, gy0, cell = 330 + sx, 860 + sy, 140
+                    draw.text((gx0, 815 + sy), "ATTENTION MATRIX", fill=CYAN, font=font_s)
                     for r in range(3):
                         for c in range(3):
-                            wval = weights[r][c]
-                            cx_c = gx0 + c * cell
-                            cy_c = gy0 + r * cell
-                            fill_c = (255, int(240 - 110 * wval * reveal), int(220 - 165 * wval * reveal))
-                            draw.rectangle([cx_c, cy_c, cx_c + cell - 8, cy_c + cell - 8], fill=fill_c, outline=INK, width=4)
-                            draw.text((cx_c + 34, cy_c + 48), f"{wval:.2f}", fill=INK, font=font_s)
+                            wv = weights[r][c]
+                            cx_c, cy_c = gx0 + c * cell, gy0 + r * cell
+                            glow = min(1.0, p * 2.0) * wv
+                            fc = (int(20 + 235 * glow), int(28 + 145 * glow), int(55 - 20 * glow))
+                            draw.rectangle([cx_c, cy_c, cx_c + cell - 8, cy_c + cell - 8], fill=fc, outline=GOLD if wv > 0.6 else CYAN, width=4)
+                            draw.text((cx_c + 34, cy_c + 48), f"{wv:.2f}", fill=WHITE, font=font_s)
 
-                    draw.line([(540, 1290), (540, 1365)], fill=INK, width=5)
-                    draw_box(draw, 540, 1415, 540, 86, "Context Output = SUM (Weight · V)", font_b, (175, 232, 165))
+                    draw_packet_wire(draw, (540 + sx, 1285 + sy), (540 + sx, 1370 + sy), t, GREEN)
+                    draw_neon_box(draw, 540 + sx, 1415 + sy, 560, 86, "Output = SUM ( Weight · V )", font_b, GREEN)
 
                 else:
-                    # Stage 4: MLP -> Softmax Probability Bars -> Winner "blue" (84%)!
-                    draw_box(draw, 540, 480, 560, 86, "FEED-FORWARD MLP + LINEAR", font_b, (220, 232, 248))
-                    draw.line([(540, 525), (540, 600)], fill=INK, width=5)
-                    draw.text((130, 615), "SOFTMAX NEXT-TOKEN PROBABILITIES:", fill=INK, font=font_b)
+                    # Stage 4: Softmax Probability Race -> "BLUE" Wins!
+                    draw_neon_box(draw, 540 + sx, 480 + sy, 580, 84, "MLP + SOFTMAX CLASSIFIER", font_b, CYAN)
+                    draw_packet_wire(draw, (540 + sx, 522 + sy), (540 + sx, 605 + sy), t, GOLD)
+                    draw.text((130 + sx, 620 + sy), "NEXT-TOKEN PROBABILITY:", fill=GOLD, font=font_b)
 
-                    preds = [
-                        ("blue", 0.84, (255, 195, 55)),
-                        ("clear", 0.11, (145, 200, 235)),
-                        ("dark", 0.04, (195, 195, 195)),
-                        ("pizza", 0.01, (215, 185, 185)),
-                    ]
-                    bar_grow = min(1.0, p * 1.9)
-                    for bi, (wtxt, prob, col) in enumerate(preds):
-                        by = 720 + bi * 125
-                        draw.text((130, by + 18), f'"{wtxt}"', fill=INK, font=font_b)
-                        bw = int(560 * prob * bar_grow)
-                        draw.rounded_rectangle([310, by, 310 + max(24, bw), by + 74], radius=12, fill=col, outline=INK, width=4)
-                        draw.text((330 + max(24, bw), by + 18), f"{int(prob * 100 * bar_grow)}%", fill=INK, font=font_b)
+                    preds = [("blue", 0.84, GOLD), ("clear", 0.11, CYAN), ("dark", 0.04, (140, 155, 185)), ("pizza", 0.01, (195, 95, 105))]
+                    grow = min(1.0, p * 2.1)
+                    for bi, (wt, pr, col) in enumerate(preds):
+                        by = 720 + bi * 125 + sy
+                        draw.text((130 + sx, by + 18), f'"{wt}"', fill=WHITE, font=font_b)
+                        bw = int(550 * pr * grow)
+                        draw.rounded_rectangle([310 + sx, by, 310 + max(24, bw) + sx, by + 74], radius=12, fill=col, outline=WHITE, width=3)
+                        draw.text((330 + max(24, bw) + sx, by + 18), f"{int(pr * 100 * grow)}%", fill=col, font=font_b)
 
-                    # Final Prediction Result Box
-                    if p > 0.45:
-                        draw_box(draw, 540, 1330, 740, 120, 'OUTPUT:  "The sky is BLUE"', font_h1, (255, 220, 95))
+                    if p > 0.40:
+                        draw_neon_box(draw, 540 + sx, 1330 + sy, 760, 120, 'PREDICTION:  "The sky is BLUE"', font_h1, GOLD, (38, 28, 14))
+
+                if flash_a > 0:
+                    draw.rectangle([0, 0, W, H], fill=(255, 240, 195, flash_a))
 
                 proc.stdin.write(frame.tobytes())
                 if fidx % 150 == 0:
