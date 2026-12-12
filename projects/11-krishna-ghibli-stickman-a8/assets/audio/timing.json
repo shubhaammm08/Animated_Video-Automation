@@ -1,0 +1,61 @@
+{
+  "total_duration": 36.268,
+  "master_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\master_mix.wav",
+  "scenes": [
+    {
+      "id": 1,
+      "text": "चाँदनी रात में यमुना के किनारे, जब शांत हवा चलने लगी...",
+      "en": "On a moonlit night by the Yamuna, as a gentle breeze began to blow...",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\vo\\l01.wav",
+      "vo_start": 0.65,
+      "vo_dur": 5.784,
+      "scene_start": 0.0,
+      "scene_end": 7.284,
+      "scene_dur": 7.284
+    },
+    {
+      "id": 2,
+      "text": "तब कान्हा की मधुर बाँसुरी से पूरा वृंदावन गूँज उठा।",
+      "en": "All of Vrindavan echoed with Krishna's sweet bamboo flute.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\vo\\l02.wav",
+      "vo_start": 7.734,
+      "vo_dur": 5.4,
+      "scene_start": 7.284,
+      "scene_end": 13.984,
+      "scene_dur": 6.7
+    },
+    {
+      "id": 3,
+      "text": "उनकी तान सुनकर वन के हिरण और बछड़े भी पास आ बैठे।",
+      "en": "Hearing the melody, the forest deer and calves gathered close.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\vo\\l03.wav",
+      "vo_start": 14.434,
+      "vo_dur": 5.28,
+      "scene_start": 13.984,
+      "scene_end": 20.564,
+      "scene_dur": 6.58
+    },
+    {
+      "id": 4,
+      "text": "यमुना की लहरों पर झिलमिलाते दीये प्रेम का संदेश बन गए।",
+      "en": "Glowing diyas on the Yamuna waves became a message of love.",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\vo\\l04.wav",
+      "vo_start": 21.014,
+      "vo_dur": 5.472,
+      "scene_start": 20.564,
+      "scene_end": 27.336,
+      "scene_dur": 6.772
+    },
+    {
+      "id": 5,
+      "text": "जहाँ भक्ति और शांति है, वहीं कान्हा का वास है। राधे राधे!",
+      "en": "Where there is devotion and peace, there dwells Krishna. Radhe Radhe!",
+      "vo_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\11-krishna-ghibli-stickman-a8\\assets\\audio\\vo\\l05.wav",
+      "vo_start": 27.786,
+      "vo_dur": 7.032,
+      "scene_start": 27.336,
+      "scene_end": 36.268,
+      "scene_dur": 8.932
+    }
+  ]
+}
