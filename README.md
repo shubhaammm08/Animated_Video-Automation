@@ -47,3 +47,4 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 | 15 | `projects/15-neelkanth-meaningful-story` | Samudra Manthan Neelkanth (Scene-Matched BGs + Word-Pop) | Hindi + Gold/White Pop | `renders/final/neelkanth-story-9x16.mp4` |
 | 16 | `projects/16-samudra-manthan-unified-2d` | Unified Parchment-Ink 2D Samudra Manthan (Full Cast) | Hindi + Gold/White Pop | `renders/final/samudra-manthan-unified-9x16.mp4` |
 | 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | `renders/final/self-attention-explained-9x16.mp4` |
+| 18 | `projects/18-transformer-20s-challenge` | Full Transformer Pipeline (20s Live Timer + Diagrams) | English + Gold/White Pop | `renders/final/transformer-20s-9x16.mp4` |
