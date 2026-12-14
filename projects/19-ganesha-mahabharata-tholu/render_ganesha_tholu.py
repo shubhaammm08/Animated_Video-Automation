@@ -149,8 +149,8 @@ def draw_perforated_canopy(draw: ImageDraw.ImageDraw, t: float):
     draw_hanging_lamp(draw, 1840, 220, 290, t)
 
 
-def draw_vyasa_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, gesture: float, bow: float):
-    """Ornate Sage Ved Vyasa puppet in 2x stage space."""
+def draw_vyasa_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, gesture: float, bow: float, mouth_open: float, blink: bool, expr: str):
+    """Ornate Sage Ved Vyasa puppet with articulated hands, lip-sync mouth, blinking & brow expressions."""
     lean = 40 * bow
     # Dhoti + perforated hem
     draw.polygon([(cx - 170, cy + 80), (cx + 170, cy + 80), (cx + 220, cy + 330), (cx - 220, cy + 330)], fill=CRIMSON, outline=OUTLINE, width=9)
@@ -159,27 +159,52 @@ def draw_vyasa_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float,
     draw.polygon([(cx - 116 + lean * 0.4, cy - 170), (cx + 116 + lean * 0.4, cy - 170), (cx + 150, cy + 90), (cx - 150, cy + 90)], fill=OCHRE, outline=OUTLINE, width=9)
     draw.polygon([(cx - 120 + lean * 0.4, cy - 170), (cx + 40 + lean * 0.4, cy - 170), (cx + 136, cy + 90), (cx - 84, cy + 90)], fill=TURMERIC, outline=OUTLINE, width=7)
 
-    # Articulated arm (gesturing or bowing namaste)
+    # Articulated Left Arm (holding scroll / raising in awe)
+    l_sh = (cx - 104 + lean * 0.4, cy - 136)
+    l_ang = 2.25 - 0.30 * math.cos(t * 3.5) * gesture - 0.65 * bow
+    l_elb = (l_sh[0] + math.cos(l_ang) * 140, l_sh[1] + math.sin(l_ang) * 140)
+    l_hand = (l_elb[0] + math.cos(l_ang - 0.7) * 130, l_elb[1] + math.sin(l_ang - 0.7) * 130)
+    draw.line([l_sh, l_elb, l_hand], fill=OCHRE, width=44, joint="curve")
+    draw.line([l_sh, l_elb, l_hand], fill=OUTLINE, width=8, joint="curve")
+    draw_rivet(draw, *l_sh); draw_rivet(draw, *l_elb); draw_rivet(draw, *l_hand)
+
+    # Articulated Right Arm (dictating / namaste bow)
     sh = (cx + 104 + lean * 0.4, cy - 136)
-    ang = -0.35 + 0.28 * math.sin(t * 4.0) * gesture + 0.55 * bow
+    ang = -0.35 + 0.32 * math.sin(t * 4.5) * gesture + 0.55 * bow
     elb = (sh[0] + math.cos(ang) * 150, sh[1] + math.sin(ang) * 150)
     hand = (elb[0] + math.cos(ang - 0.6) * 144, elb[1] + math.sin(ang - 0.6) * 144)
     draw.line([sh, elb, hand], fill=OCHRE, width=46, joint="curve")
     draw.line([sh, elb, hand], fill=OUTLINE, width=8, joint="curve")
-    draw_rivet(draw, *sh)
-    draw_rivet(draw, *elb)
-    draw_rivet(draw, *hand)
+    draw_rivet(draw, *sh); draw_rivet(draw, *elb); draw_rivet(draw, *hand)
 
     # Head, topknot, beard
     hx, hy = cx + lean, cy - 290 + 35 * bow
     draw.ellipse([hx - 96, hy - 96, hx + 96, hy + 96], fill=OCHRE, outline=OUTLINE, width=9)
     draw.ellipse([hx - 48, hy - 156, hx + 36, hy - 84], fill=OUTLINE)
     draw.polygon([(hx - 68, hy + 30), (hx + 84, hy + 30), (hx + 36, hy + 190), (hx - 36, hy + 190)], fill=(248, 244, 234), outline=OUTLINE, width=7)
-    draw.ellipse([hx + 24, hy - 28, hx + 52, hy], fill=OUTLINE)
+
+    # Eye (blinking + shock/joy expressions) & Eyebrow
+    ex, ey = hx + 36, hy - 18
+    if blink:
+        draw.line([(ex - 16, ey), (ex + 16, ey)], fill=OUTLINE, width=6)
+    else:
+        er = 20 if expr == "shock" else 14
+        draw.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(255, 250, 238), outline=OUTLINE, width=4)
+        draw.ellipse([ex - 6, ey - 6, ex + 8, ey + 8], fill=OUTLINE)
+    brow_y = ey - (32 if expr == "shock" else 22)
+    draw.line([(ex - 20, brow_y + (6 if expr == "shock" else 0)), (ex + 20, brow_y - 6)], fill=OUTLINE, width=7)
+
+    # RMS Lip-Sync Mouth inside beard!
+    my = hy + 52
+    if mouth_open > 0.12:
+        mh = 8 + 22 * mouth_open
+        draw.ellipse([hx + 4, my - mh * 0.5, hx + 46, my + mh], fill=(125, 28, 22), outline=OUTLINE, width=4)
+    else:
+        draw.line([(hx + 8, my), (hx + 40, my)], fill=OUTLINE, width=5)
 
 
-def draw_ganesha_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, sid: int, p: float, tusk_broken: bool):
-    """Ornate Lord Ganesha puppet in 2x stage space with lotus halo, garlands & writing arm."""
+def draw_ganesha_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: float, sid: int, p: float, tusk_broken: bool, blink: bool, expr: str):
+    """Ornate Lord Ganesha puppet with blinking eyes, brow/ear/trunk expressions, & articulated hands."""
     # Back perforated mandala halo
     hr = 430
     draw.ellipse([cx - hr, cy - 140 - hr, cx + hr, cy - 140 + hr], outline=TURMERIC, width=14)
@@ -195,49 +220,63 @@ def draw_ganesha_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: floa
     draw.line([(cx - 144, cy - 150), (cx + 172, cy + 84)], fill=OUTLINE, width=7)
     draw.arc([cx - 110, cy - 190, cx + 110, cy - 20], 15, 165, fill=TURMERIC, width=18)
 
-    # Left Arm
+    # Left Arm (dynamic blessing / surprise raise)
     l_sh = (cx - 156, cy - 136)
-    l_elb = (l_sh[0] - 130, l_sh[1] + 110)
-    l_hand = (l_elb[0] - 70, l_elb[1] - 84 + 22 * math.sin(t * 2.5))
+    l_raise = -95 if expr == "shock" else 28 * math.sin(t * 2.8)
+    l_elb = (l_sh[0] - 130, l_sh[1] + 110 + l_raise * 0.4)
+    l_hand = (l_elb[0] - 70, l_elb[1] - 84 + l_raise)
     draw.line([l_sh, l_elb, l_hand], fill=OCHRE, width=54, joint="curve")
     draw.line([l_sh, l_elb, l_hand], fill=OUTLINE, width=8, joint="curve")
-    draw_rivet(draw, *l_sh)
-    draw_rivet(draw, *l_elb)
-    draw_rivet(draw, *l_hand)
+    draw_rivet(draw, *l_sh); draw_rivet(draw, *l_elb); draw_rivet(draw, *l_hand)
 
     # Right Writing Arm
     r_sh = (cx + 156, cy - 136)
-    write_x = 90 * math.sin(t * 7.0)
+    write_x = 90 * math.sin(t * 7.5)
     if sid == 3 and p < 0.35:
         r_elb = (r_sh[0] + 130, r_sh[1] - 20)
         r_hand = (cx + 70, cy - 220)
     else:
         r_elb = (r_sh[0] + 110, r_sh[1] + 110)
-        r_hand = (cx - 80 + write_x, cy + 190 + 14 * math.cos(t * 9.0))
+        r_hand = (cx - 80 + write_x, cy + 190 + 16 * math.cos(t * 9.5))
     draw.line([r_sh, r_elb, r_hand], fill=OCHRE, width=54, joint="curve")
     draw.line([r_sh, r_elb, r_hand], fill=OUTLINE, width=8, joint="curve")
-    draw_rivet(draw, *r_sh)
-    draw_rivet(draw, *r_elb)
-    draw_rivet(draw, *r_hand)
+    draw_rivet(draw, *r_sh); draw_rivet(draw, *r_elb); draw_rivet(draw, *r_hand)
 
     # Stylus or Broken Tusk Pen
     pen_col = (255, 248, 228) if tusk_broken else (180, 120, 50)
     draw.line([r_hand, (r_hand[0] - 56, r_hand[1] + 76)], fill=pen_col, width=14)
     draw.line([r_hand, (r_hand[0] - 56, r_hand[1] + 76)], fill=OUTLINE, width=4)
 
-    # Elephant Head, Ears, Ornate Crown
+    # Elephant Head, Flapping Ears, Ornate Crown
     hy = cy - 310
+    ear_flap = 12 * math.sin(t * 3.2)
     for side in (-1, 1):
-        draw.ellipse([cx + side * 136 - 88, hy - 96, cx + side * 136 + 88, hy + 104], fill=OCHRE, outline=OUTLINE, width=9)
-        punch_dots(draw, [(cx + side * 155, hy - 20), (cx + side * 155, hy + 24)], r=5)
+        draw.ellipse([cx + side * (136 + ear_flap) - 88, hy - 96, cx + side * (136 + ear_flap) + 88, hy + 104], fill=OCHRE, outline=OUTLINE, width=9)
+        punch_dots(draw, [(cx + side * (155 + ear_flap), hy - 20), (cx + side * (155 + ear_flap), hy + 24)], r=5)
     draw.ellipse([cx - 128, hy - 124, cx + 128, hy + 116], fill=OCHRE, outline=OUTLINE, width=10)
 
     crown = [(cx - 104, hy - 104), (cx - 64, hy - 290), (cx, hy - 350), (cx + 64, hy - 290), (cx + 104, hy - 104)]
     draw.polygon(crown, fill=TURMERIC, outline=OUTLINE, width=9)
     punch_dots(draw, [(cx - 48, hy - 160), (cx, hy - 210), (cx + 48, hy - 160), (cx, hy - 130)], r=7)
 
+    # Expressive Blinking Eyes & Eyebrows (focus / shock / determined / joyful!)
     for side in (-1, 1):
-        draw.ellipse([cx + side * 52 - 16, hy - 36, cx + side * 52 + 16, hy - 4], fill=OUTLINE)
+        ex, ey = cx + side * 52, hy - 20
+        if blink:
+            draw.line([(ex - 18, ey), (ex + 18, ey)], fill=OUTLINE, width=7)
+        elif expr == "joy":
+            draw.arc([ex - 18, ey - 10, ex + 18, ey + 18], 190, 350, fill=OUTLINE, width=8)
+        else:
+            er = 22 if expr == "shock" else 16
+            draw.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(255, 250, 238), outline=OUTLINE, width=4)
+            draw.ellipse([ex - 8, ey - 8, ex + 8, ey + 8], fill=OUTLINE)
+        # Dynamic eyebrows
+        if expr == "determined":
+            draw.line([(ex - 20, ey - 28 - side * 8), (ex + 20, ey - 28 + side * 8)], fill=OUTLINE, width=8)
+        elif expr == "shock":
+            draw.arc([ex - 20, ey - 46, ex + 20, ey - 22], 190, 350, fill=OUTLINE, width=7)
+        else:
+            draw.arc([ex - 18, ey - 36, ex + 18, ey - 18], 190, 350, fill=OUTLINE, width=6)
     draw.line([(cx, hy - 88), (cx, hy - 48)], fill=CRIMSON, width=10)
 
     # Tusks
@@ -247,8 +286,8 @@ def draw_ganesha_puppet(draw: ImageDraw.ImageDraw, cx: float, cy: float, t: floa
     else:
         draw.line([(cx + 48, hy + 52), (cx + 68, hy + 80)], fill=(255, 248, 232), width=14)
 
-    # Swaying Trunk
-    sway_tr = 36 * math.sin(t * 2.8)
+    # Expressive Swaying Trunk
+    sway_tr = (48 if expr == "joy" else 34) * math.sin(t * 3.0)
     trunk_pts = [(cx, hy + 24), (cx - 24 + sway_tr * 0.4, hy + 110), (cx - 56 + sway_tr, hy + 190), (cx - 20 + sway_tr, hy + 230)]
     draw.line(trunk_pts, fill=OCHRE, width=54, joint="curve")
     draw.line(trunk_pts, fill=OUTLINE, width=8, joint="curve")
@@ -288,6 +327,7 @@ def main() -> None:
     total_dur = timing["total_duration"]
     total_frames = int(round(total_dur * FPS))
     snap_t = timing["snap_t"]
+    rms_arr = timing["lip_sync_rms"]
 
     rng = random.Random(108)
     sparks = [{"x": rng.uniform(0, SW), "y": rng.uniform(400, 3100), "vy": rng.uniform(50, 140), "r": rng.uniform(4, 8)} for _ in range(34)]
@@ -339,8 +379,13 @@ def main() -> None:
 
                 tusk_broken = (t >= snap_t + 0.15)
                 bow = 1.0 if sid == 4 else 0.0
-                draw_vyasa_puppet(draw, 450, 2470, t, 1.0 if sid in (1, 2) else 0.3, bow)
-                draw_ganesha_puppet(draw, 1410, 2450, t, sid, p, tusk_broken)
+                mouth_open = rms_arr[fidx] if fidx < len(rms_arr) else 0.0
+                blink_v = (t % 3.2) < 0.14
+                blink_g = (t % 2.9) < 0.14
+                v_expr = "shock" if (sid == 2 and p > 0.55) else "calm"
+                g_expr = "shock" if (sid == 2 and p > 0.55) else ("determined" if sid == 3 else ("joy" if sid == 4 else "calm"))
+                draw_vyasa_puppet(draw, 450, 2470, t, 1.0 if sid in (1, 2) else 0.3, bow, mouth_open, blink_v, v_expr)
+                draw_ganesha_puppet(draw, 1410, 2450, t, sid, p, tusk_broken, blink_g, g_expr)
 
                 dt_snap = t - snap_t
                 if 0.0 <= dt_snap <= 0.18:

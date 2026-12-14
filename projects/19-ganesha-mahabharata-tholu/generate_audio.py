@@ -183,14 +183,15 @@ def main() -> None:
 
     win = int(SR / FPS)
     n_frames = int(round(total_dur * FPS))
+    lip_sync_rms = []
     duck = np.ones(n_total, dtype=np.float32)
     for fidx in range(n_frames):
         s0 = int(fidx * win)
         s1 = min(n_total, s0 + win)
-        if s1 > s0:
-            rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2)))
-            if rms > 0.02:
-                duck[s0:s1] = 0.38
+        rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2))) if s1 > s0 else 0.0
+        lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
+        if rms > 0.02:
+            duck[s0:s1] = 0.38
     duck = np.convolve(duck, np.ones(1000, dtype=np.float32) / 1000.0, mode="same")
 
     master = np.clip(vo_track + score * duck, -0.95, 0.95)
@@ -208,6 +209,7 @@ def main() -> None:
             "snap_t": round(snap_t, 3),
             "master_wav": MASTER_WAV,
             "scenes": scenes,
+            "lip_sync_rms": lip_sync_rms,
         }, f, ensure_ascii=False, indent=2)
 
     print(f"Generated {MASTER_WAV} ({total_dur:.2f}s, snap_t={snap_t:.2f}s)")
