@@ -1,5 +1,5 @@
 [Script Info]
-Title: Narasimha @MythologyRetold-x8r - Big Center English Captions
+Title: Narasimha SVG - Lower-Third English Captions
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -8,47 +8,47 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: CenterBig,Poppins,76,&H00FFFFFF,&H00FFFFFF,&H0006040C,&H00000000,-1,0,0,0,100,100,1,0,1,8,4,5,60,60,0,1
+Style: LowerBig,Poppins,68,&H00FFFFFF,&H00FFFFFF,&H0006040C,&H00000000,-1,0,0,0,100,100,1,0,1,8,4,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.30,0:00:01.28,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NOT{\r} DAY, {\c&H0078E5FF&}NOT{\r}
-Dialogue: 1,0:00:01.28,0:00:02.26,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NOT{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DAY,{\r} {\c&H0078E5FF&}NOT{\r}
-Dialogue: 1,0:00:02.26,0:00:03.39,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NOT{\r} DAY, {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NOT{\r}
-Dialogue: 1,0:00:03.25,0:00:04.23,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NIGHT...{\r} {\c&H0078E5FF&}HOW{\r} DID
-Dialogue: 1,0:00:04.23,0:00:05.21,CenterBig,,0,0,0,,{\pos(540,980)}NIGHT... {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HOW{\r} DID
-Dialogue: 1,0:00:05.21,0:00:06.33,CenterBig,,0,0,0,,{\pos(540,980)}NIGHT... {\c&H0078E5FF&}HOW{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DID{\r}
-Dialogue: 1,0:00:06.19,0:00:07.17,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} DEMON KING
-Dialogue: 1,0:00:07.17,0:00:08.15,CenterBig,,0,0,0,,{\pos(540,980)}THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DEMON{\r} KING
-Dialogue: 1,0:00:08.15,0:00:09.27,CenterBig,,0,0,0,,{\pos(540,980)}THE DEMON {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}KING{\r}
-Dialogue: 1,0:00:09.13,0:00:10.26,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DIE?{\r}
-Dialogue: 1,0:00:10.87,0:00:11.57,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BLINDED{\r} BY {\c&H0078E5FF&}PRIDE,{\r}
-Dialogue: 1,0:00:11.57,0:00:12.29,CenterBig,,0,0,0,,{\pos(540,980)}BLINDED {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BY{\r} {\c&H0078E5FF&}PRIDE,{\r}
-Dialogue: 1,0:00:12.29,0:00:13.13,CenterBig,,0,0,0,,{\pos(540,980)}BLINDED BY {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}PRIDE,{\r}
-Dialogue: 1,0:00:12.99,0:00:13.70,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HE{\r} ROARED: {\c&H0078E5FF&}WHERE{\r}
-Dialogue: 1,0:00:13.70,0:00:14.41,CenterBig,,0,0,0,,{\pos(540,980)}HE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}ROARED:{\r} {\c&H0078E5FF&}WHERE{\r}
-Dialogue: 1,0:00:14.41,0:00:15.26,CenterBig,,0,0,0,,{\pos(540,980)}HE ROARED: {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}WHERE{\r}
-Dialogue: 1,0:00:15.12,0:00:15.83,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}IS{\r} YOUR {\c&H0078E5FF&}GOD?{\r}
-Dialogue: 1,0:00:15.83,0:00:16.54,CenterBig,,0,0,0,,{\pos(540,980)}IS {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}YOUR{\r} {\c&H0078E5FF&}GOD?{\r}
-Dialogue: 1,0:00:16.54,0:00:17.39,CenterBig,,0,0,0,,{\pos(540,980)}IS YOUR {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}GOD?{\r}
-Dialogue: 1,0:00:18.00,0:00:19.24,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}EVERYWHERE!{\r} FURIOUS, HE
-Dialogue: 1,0:00:19.24,0:00:20.47,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}EVERYWHERE!{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}FURIOUS,{\r} HE
-Dialogue: 1,0:00:20.47,0:00:21.85,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}EVERYWHERE!{\r} FURIOUS, {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HE{\r}
-Dialogue: 1,0:00:21.71,0:00:22.94,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SMASHED{\r} THE {\c&H0078E5FF&}PILLAR!{\r}
-Dialogue: 1,0:00:22.94,0:00:24.18,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}SMASHED{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} {\c&H0078E5FF&}PILLAR!{\r}
-Dialogue: 1,0:00:24.18,0:00:25.56,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}SMASHED{\r} THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}PILLAR!{\r}
-Dialogue: 1,0:00:26.37,0:00:27.19,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}AT{\r} TWILIGHT... LORD
-Dialogue: 1,0:00:27.19,0:00:28.02,CenterBig,,0,0,0,,{\pos(540,980)}AT {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}TWILIGHT...{\r} LORD
-Dialogue: 1,0:00:28.02,0:00:28.98,CenterBig,,0,0,0,,{\pos(540,980)}AT TWILIGHT... {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}LORD{\r}
-Dialogue: 1,0:00:28.84,0:00:29.67,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} FROM
-Dialogue: 1,0:00:29.67,0:00:30.49,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BURST{\r} FROM
-Dialogue: 1,0:00:30.49,0:00:31.46,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}FROM{\r}
-Dialogue: 1,0:00:31.32,0:00:32.14,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} STONE!
-Dialogue: 1,0:00:32.14,0:00:33.11,CenterBig,,0,0,0,,{\pos(540,980)}THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}STONE!{\r}
-Dialogue: 1,0:00:33.72,0:00:34.70,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NO{\r} EGO SURVIVES
-Dialogue: 1,0:00:34.70,0:00:35.69,CenterBig,,0,0,0,,{\pos(540,980)}NO {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}EGO{\r} SURVIVES
-Dialogue: 1,0:00:35.69,0:00:36.82,CenterBig,,0,0,0,,{\pos(540,980)}NO EGO {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SURVIVES{\r}
-Dialogue: 1,0:00:36.68,0:00:37.67,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DHARMA.{\r} JAI SHRI
-Dialogue: 1,0:00:37.67,0:00:38.65,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}DHARMA.{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}JAI{\r} SHRI
-Dialogue: 1,0:00:38.65,0:00:39.78,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}DHARMA.{\r} JAI {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SHRI{\r}
-Dialogue: 1,0:00:39.64,0:00:40.77,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NARASIMHA!{\r}
+Dialogue: 1,0:00:00.30,0:00:01.26,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NOT{\r} DAY, {\c&H0078E5FF&}NOT{\r}
+Dialogue: 1,0:00:01.26,0:00:02.22,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}NOT{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}DAY,{\r} {\c&H0078E5FF&}NOT{\r}
+Dialogue: 1,0:00:02.22,0:00:03.32,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}NOT{\r} DAY, {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NOT{\r}
+Dialogue: 1,0:00:03.18,0:00:04.13,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NIGHT...{\r} {\c&H0078E5FF&}HOW{\r} DID
+Dialogue: 1,0:00:04.13,0:00:05.09,LowerBig,,0,0,0,,{\pos(540,1600)}NIGHT... {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}HOW{\r} DID
+Dialogue: 1,0:00:05.09,0:00:06.19,LowerBig,,0,0,0,,{\pos(540,1600)}NIGHT... {\c&H0078E5FF&}HOW{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}DID{\r}
+Dialogue: 1,0:00:06.05,0:00:07.01,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}THE{\r} DEMON KING
+Dialogue: 1,0:00:07.01,0:00:07.97,LowerBig,,0,0,0,,{\pos(540,1600)}THE {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}DEMON{\r} KING
+Dialogue: 1,0:00:07.97,0:00:09.07,LowerBig,,0,0,0,,{\pos(540,1600)}THE DEMON {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}KING{\r}
+Dialogue: 1,0:00:08.93,0:00:10.03,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}DIE?{\r}
+Dialogue: 1,0:00:10.64,0:00:11.30,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}BLINDED{\r} BY {\c&H0078E5FF&}PRIDE,{\r}
+Dialogue: 1,0:00:11.30,0:00:11.97,LowerBig,,0,0,0,,{\pos(540,1600)}BLINDED {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}BY{\r} {\c&H0078E5FF&}PRIDE,{\r}
+Dialogue: 1,0:00:11.97,0:00:12.77,LowerBig,,0,0,0,,{\pos(540,1600)}BLINDED BY {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}PRIDE,{\r}
+Dialogue: 1,0:00:12.63,0:00:13.30,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}HE{\r} ROARED: {\c&H0078E5FF&}WHERE{\r}
+Dialogue: 1,0:00:13.30,0:00:13.96,LowerBig,,0,0,0,,{\pos(540,1600)}HE {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}ROARED:{\r} {\c&H0078E5FF&}WHERE{\r}
+Dialogue: 1,0:00:13.96,0:00:14.77,LowerBig,,0,0,0,,{\pos(540,1600)}HE ROARED: {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}WHERE{\r}
+Dialogue: 1,0:00:14.63,0:00:15.29,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}IS{\r} YOUR {\c&H0078E5FF&}GOD?{\r}
+Dialogue: 1,0:00:15.29,0:00:15.96,LowerBig,,0,0,0,,{\pos(540,1600)}IS {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}YOUR{\r} {\c&H0078E5FF&}GOD?{\r}
+Dialogue: 1,0:00:15.96,0:00:16.76,LowerBig,,0,0,0,,{\pos(540,1600)}IS YOUR {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}GOD?{\r}
+Dialogue: 1,0:00:17.37,0:00:18.62,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}EVERYWHERE!{\r} FURIOUS, HE
+Dialogue: 1,0:00:18.62,0:00:19.87,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}EVERYWHERE!{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}FURIOUS,{\r} HE
+Dialogue: 1,0:00:19.87,0:00:21.26,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}EVERYWHERE!{\r} FURIOUS, {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}HE{\r}
+Dialogue: 1,0:00:21.12,0:00:22.37,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}SMASHED{\r} THE {\c&H0078E5FF&}PILLAR!{\r}
+Dialogue: 1,0:00:22.37,0:00:23.62,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}SMASHED{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}THE{\r} {\c&H0078E5FF&}PILLAR!{\r}
+Dialogue: 1,0:00:23.62,0:00:25.01,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}SMASHED{\r} THE {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}PILLAR!{\r}
+Dialogue: 1,0:00:25.82,0:00:26.62,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}AT{\r} TWILIGHT... LORD
+Dialogue: 1,0:00:26.62,0:00:27.42,LowerBig,,0,0,0,,{\pos(540,1600)}AT {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}TWILIGHT...{\r} LORD
+Dialogue: 1,0:00:27.42,0:00:28.35,LowerBig,,0,0,0,,{\pos(540,1600)}AT TWILIGHT... {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}LORD{\r}
+Dialogue: 1,0:00:28.21,0:00:29.01,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} FROM
+Dialogue: 1,0:00:29.01,0:00:29.80,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}BURST{\r} FROM
+Dialogue: 1,0:00:29.80,0:00:30.74,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}FROM{\r}
+Dialogue: 1,0:00:30.60,0:00:31.40,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}THE{\r} STONE!
+Dialogue: 1,0:00:31.40,0:00:32.33,LowerBig,,0,0,0,,{\pos(540,1600)}THE {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}STONE!{\r}
+Dialogue: 1,0:00:32.94,0:00:33.97,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NO{\r} EGO SURVIVES
+Dialogue: 1,0:00:33.97,0:00:34.99,LowerBig,,0,0,0,,{\pos(540,1600)}NO {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}EGO{\r} SURVIVES
+Dialogue: 1,0:00:34.99,0:00:36.15,LowerBig,,0,0,0,,{\pos(540,1600)}NO EGO {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}SURVIVES{\r}
+Dialogue: 1,0:00:36.01,0:00:37.04,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}DHARMA.{\r} JAI SHRI
+Dialogue: 1,0:00:37.04,0:00:38.06,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}DHARMA.{\r} {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}JAI{\r} SHRI
+Dialogue: 1,0:00:38.06,0:00:39.22,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0078E5FF&}DHARMA.{\r} JAI {\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}SHRI{\r}
+Dialogue: 1,0:00:39.08,0:00:40.25,LowerBig,,0,0,0,,{\pos(540,1600)}{\c&H0038D4FF&\fscx116\fscy116\t(0,80,\fscx105\fscy105)}NARASIMHA!{\r}

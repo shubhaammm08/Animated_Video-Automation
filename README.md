@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 20 end-to-end `9:16` animated video projects, 13 open-source production skills, and reference assets.
+A collection of 20 end-to-end `9:16` animated video projects, 16 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -26,6 +26,9 @@ A collection of 20 end-to-end `9:16` animated video projects, 13 open-source pro
 | `articulated-2d-animator` | Custom skill | 30fps two-bone limb kinematics, RMS lip-sync, blinking, tail/cloth & parallax |
 | `reference-image-scraper` | Custom skill | Wikimedia Commons reference image scraper for poses, costumes & architecture |
 | `video-reverse-engineer` | `Pranav-Conova/video-reverse-engineer` | YouTube Shorts/Reels cut pacing, color palette & keyframe analyzer |
+| `character-rig-optimizer` | Custom skill | SVG Bezier & gradient split-tone character rigging with blinking & lip-sync |
+| `cinematic-audio-mastering` | Custom skill | FFmpeg EQ/compression/reverb voice mastering & Taiko/Shankh/orchestral score |
+| `layered-bg-architect` | Custom skill | Radial backlight halos, faceted sky bands, glowing archways & safe zones |
 
 ## Projects Index (`projects/`)
 
