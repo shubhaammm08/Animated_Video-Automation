@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 8 end-to-end `9:16` animated video projects, open-source production skills, and reference assets.
+A collection of 19 end-to-end `9:16` animated video projects, 12 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -28,24 +28,24 @@ A collection of 8 end-to-end `9:16` animated video projects, open-source product
 
 ## Projects Index (`projects/`)
 
-| # | Folder | Style | Language | Final MP4 |
-| --- | --- | --- | --- | --- |
-| 01 | `projects/01-ai-explainer-2d` | 2D Rigged Motion Graphics | English | `renders/final/how-ai-learns-9x16.mp4` |
-| 02 | `projects/02-baal-hanuman-cutout` | 2D Felt/Paper Cut-out | Hindi / Hinglish | `renders/final/baal-hanuman-mythology-9x16.mp4` |
-| 03 | `projects/03-baal-hanuman-3d-cinematic` | Epic 3D Cinematic + 2.5D Dissolves | Hindi / Hinglish | `renders/final/baal-hanuman-3d-cinematic-9x16.mp4` |
-| 04 | `projects/04-baal-hanuman-b8` | `stickman-video-director` (B8 Cel, 60fps) | Hindi / Hinglish | `renders/final/baal-hanuman-b8-9x16.mp4` |
-| 05 | `projects/05-procrastination-b9-whiteboard` | `stickman-video-director` (B9 Whiteboard v2) | English | `renders/final/procrastination-b9-whiteboard-v2-9x16.mp4` |
-| 06 | `projects/06-hanuman-sanjeevani-puppet` | `puppet` Skill (Flat Jointed Puppet) | Hindi | `out/hanuman_sanjeevani_9x16.mp4` |
-| 07 | `projects/07-bhikshatana-tholu-telugu` | Tholu Bommalata (Code Puppets) | Telugu + EN subs | `renders/final/bhikshatana-tholu-bommalata-9x16.mp4` |
-| 08 | `projects/08-bhikshatana-tholu-hindi` | Tholu Bommalata (Custom Cutouts v2) | Hindi | `renders/final/bhikshatana-hindi-v2-9x16.mp4` |
-| 09 | `projects/09-durga-mahishasura-tholu` | Tholu Bommalata (Interactive Dual-Voice) | Hindi | `renders/final/durga-mahishasura-tholu-9x16.mp4` |
-| 10 | `projects/10-durga-mahishasura-3d-blender` | 3D CGI + Blender (Interactive Dual-Voice) | Hindi + EN | `renders/final/durga-mahishasura-3d-9x16.mp4` |
-| 11 | `projects/11-krishna-ghibli-stickman-a8` | A8 Studio Ghibli Stickman | Hindi + EN | `renders/final/krishna-ghibli-stickman-9x16.mp4` |
-| 12 | `projects/12-boy-who-cried-mammoth-a3` | A3 Prehistoric Dark Comedy (Aesop's Fable) | English | `renders/final/mammoth-boy-a3-9x16.mp4` |
-| 13 | `projects/13-hanuman-sun-2d-animated` | Articulated 2D Animation + Psychology Score | Hindi + EN Subs | `renders/final/hanuman-sun-2d-animated-9x16.mp4` |
-| 14 | `projects/14-shiva-anime-cutout-proof` | Reference-Guided Parallax + Word-Pop Captions Proof | Hindi + Gold/White Pop | `renders/final/shiva-anime-proof-9x16.mp4` |
-| 15 | `projects/15-neelkanth-meaningful-story` | Samudra Manthan Neelkanth (Scene-Matched BGs + Word-Pop) | Hindi + Gold/White Pop | `renders/final/neelkanth-story-9x16.mp4` |
-| 16 | `projects/16-samudra-manthan-unified-2d` | Unified Parchment-Ink 2D Samudra Manthan (Full Cast) | Hindi + Gold/White Pop | `renders/final/samudra-manthan-unified-9x16.mp4` |
-| 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | `renders/final/self-attention-explained-9x16.mp4` |
-| 18 | `projects/18-transformer-20s-challenge` | Full Transformer Pipeline (Interactive Teacher + 3s Viewer Quiz) | English + Gold/White Pop | `renders/final/transformer-20s-9x16.mp4` |
-| 19 | `projects/19-ganesha-mahabharata-tholu` | Tholu Bommalata Ganesha & Mahabharata (Perforated Leather Rig) | Hindi + Gold/White Pop | `renders/final/ganesha-mahabharata-tholu-9x16.mp4` |
+| # | Folder | Style | Language | Duration | Resolution | Final MP4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | `projects/01-ai-explainer-2d` | 2D Rigged Motion Graphics | English | 46.1s | 1080×1920 @ 30fps | `renders/final/how-ai-learns-9x16.mp4` |
+| 02 | `projects/02-baal-hanuman-cutout` | 2D Felt/Paper Cut-out | Hindi / Hinglish | 35.2s | 1080×1920 @ 30fps | `renders/final/baal-hanuman-mythology-9x16.mp4` |
+| 03 | `projects/03-baal-hanuman-3d-cinematic` | Epic 3D Cinematic + 2.5D Dissolves | Hindi / Hinglish | 56.7s | 1080×1920 @ 30fps | `renders/final/baal-hanuman-3d-cinematic-9x16.mp4` |
+| 04 | `projects/04-baal-hanuman-b8` | `stickman-video-director` (B8 Cel) | Hindi / Hinglish | 56.7s | 720×1280 @ 60fps | `renders/final/baal-hanuman-b8-9x16.mp4` |
+| 05 | `projects/05-procrastination-b9-whiteboard` | `stickman-video-director` (B9 Whiteboard v2) | English | 24.1s | 1080×1920 @ 30fps | `renders/final/procrastination-b9-whiteboard-v2-9x16.mp4` |
+| 06 | `projects/06-hanuman-sanjeevani-puppet` | `puppet` Skill (Flat Jointed Puppet) | Hindi | 46.2s | 1080×1920 @ 30fps | `renders/final/hanuman-sanjeevani-puppet-9x16.mp4` |
+| 07 | `projects/07-bhikshatana-tholu-telugu` | Tholu Bommalata (Code Puppets) | Telugu + EN subs | 74.0s | 1080×1920 @ 30fps | `renders/final/bhikshatana-tholu-bommalata-9x16.mp4` |
+| 08 | `projects/08-bhikshatana-tholu-hindi` | Tholu Bommalata (Custom Cutouts v2) | Hindi | 75.2s | 1080×1920 @ 30fps | `renders/final/bhikshatana-hindi-v2-9x16.mp4` |
+| 09 | `projects/09-durga-mahishasura-tholu` | Tholu Bommalata (Interactive Dual-Voice) | Hindi | 25.9s | 1080×1920 @ 30fps | `renders/final/durga-mahishasura-tholu-9x16.mp4` |
+| 10 | `projects/10-durga-mahishasura-3d-blender` | 3D CGI + Blender (Interactive Dual-Voice) | Hindi + EN | 38.3s | 1080×1920 @ 30fps | `renders/final/durga-mahishasura-3d-9x16.mp4` |
+| 11 | `projects/11-krishna-ghibli-stickman-a8` | A8 Studio Ghibli Stickman | Hindi + EN | 36.3s | 1080×1920 @ 30fps | `renders/final/krishna-ghibli-stickman-9x16.mp4` |
+| 12 | `projects/12-boy-who-cried-mammoth-a3` | A3 Prehistoric Dark Comedy (Aesop's Fable) | English | 43.1s | 1080×1920 @ 30fps | `renders/final/mammoth-boy-a3-9x16.mp4` |
+| 13 | `projects/13-hanuman-sun-2d-animated` | Articulated 2D Animation + Psychology Score | Hindi + EN Subs | 37.3s | 1080×1920 @ 30fps | `renders/final/hanuman-sun-2d-animated-9x16.mp4` |
+| 14 | `projects/14-shiva-anime-cutout-proof` | Reference-Guided Parallax + Word-Pop Captions Proof | Hindi + Gold/White Pop | 18.6s | 1080×1920 @ 30fps | `renders/final/shiva-anime-proof-9x16.mp4` |
+| 15 | `projects/15-neelkanth-meaningful-story` | Samudra Manthan Neelkanth (Scene-Matched BGs + Word-Pop) | Hindi + Gold/White Pop | 34.1s | 1080×1920 @ 30fps | `renders/final/neelkanth-story-9x16.mp4` |
+| 16 | `projects/16-samudra-manthan-unified-2d` | Unified Parchment-Ink 2D Samudra Manthan (Full Cast) | Hindi + Gold/White Pop | 29.9s | 1080×1920 @ 30fps | `renders/final/samudra-manthan-unified-9x16.mp4` |
+| 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | 37.3s | 1080×1920 @ 30fps | `renders/final/self-attention-explained-9x16.mp4` |
+| 18 | `projects/18-transformer-20s-challenge` | Full Transformer Pipeline (Interactive Teacher + 3s Viewer Quiz) | English + Gold/White Pop | 29.3s | 1080×1920 @ 30fps | `renders/final/transformer-20s-9x16.mp4` |
+| 19 | `projects/19-ganesha-mahabharata-tholu` | Tholu Bommalata Ganesha & Mahabharata (Perforated Leather Rig) | Hindi + Gold/White Pop | 30.9s | 1080×1920 @ 30fps | `renders/final/ganesha-mahabharata-tholu-9x16.mp4` |
