@@ -16,12 +16,20 @@ description: "Integrate trending Instagram Reels / YouTube Shorts background mus
 
 ---
 
-## 2. Using a Custom Trending Song (`bgm_viral.mp3`)
-To use a specific trending Instagram audio or royalty-free track without clashing with voiceover:
-1. Place the track at `assets/audio/bgm_viral.mp3` (or `.wav`).
-2. **Sidechain Ducking**: Duck BGM to `-20 dB` (`gain ~0.22–0.28`) whenever `vo_rms > 0.02`, and swell back up to `0.65` during hook/reveal pauses.
-3. **Climax Alignment**: Trim/offset the BGM so its beat drop lands on `twist_t` / `impact_t`.
-4. **Copyright Note**: For public GitHub repos and monetized Shorts, either add trending music natively inside Instagram Reels (with your exported dialogue+SFX stem) or use royalty-free/CC0 stems and built-in genre beats.
+## 2. Dual Export Workflow (Full Mix + Instagram-Ready Voice+SFX Stem)
+To support **native Instagram Reels trending Indian songs** without audio clashing:
+1. **Full Mix (`*-9x16.mp4`)**: Voice + SFX + built-in genre beat (ready for YouTube Shorts or standalone playback).
+2. **Insta-Ready Stem (`*-insta-ready-9x16.mp4` + `voice_sfx_stem.wav`)**: Mastered **Voice + Foley/SFX only** (zero BGM), normalized to `-16 LUFS`. Upload this to Instagram Reels, attach the trending Indian song in-app, and set *Original Audio = 100%* / *Music = 15–22%*.
+
+### Emotion-Adaptive Indian Song Picks (Include in `publish_kit.md`)
+Match the Instagram song pick to the video's emotional arc:
+- **Curiosity / Tech Twist**: *Vikram / KGF Mass Instrumental*, *Desi Lo-Fi Trap*, or *Bansuri Lo-Fi Beats*
+- **Mythology / Divine Rage**: *Shiv Tandav Stotram*, *Aarambh Hai Prachand*, *Raghunandana*
+- **Devotion / Sorrow**: *Namo Namo*, *Kun Faya Kun (Instrumental)*, *Flute Krishna Theme*
+- **Motivation / Triumph**: *Lakshya Title Track*, *Zinda*, *Kar Har Maidaan Fateh*
+
+### Optional Local BGM Override (`bgm_viral.mp3`)
+If you prefer baking a local track directly into the MP4, place it at `assets/audio/bgm_viral.mp3` (or `.wav`) and `generate_audio.py` will auto-loop, duck under speech, and align the silence drop to `twist_t`.
 
 ---
 

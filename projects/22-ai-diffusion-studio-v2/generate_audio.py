@@ -18,6 +18,7 @@ AUDIO_DIR = os.path.join(BASE_DIR, "assets", "audio")
 VO_DIR = os.path.join(AUDIO_DIR, "vo")
 TIMING_PATH = os.path.join(AUDIO_DIR, "timing.json")
 MASTER_WAV = os.path.join(AUDIO_DIR, "master_mix.wav")
+STEM_WAV = os.path.join(AUDIO_DIR, "voice_sfx_stem.wav")
 
 SR = 44100
 FPS = 30
@@ -370,6 +371,28 @@ def main() -> None:
         if rms > 0.02:
             duck[s0:s1] = 0.34
     duck = np.convolve(duck, np.ones(900, dtype=np.float32) / 900.0, mode="same")
+
+    # Export clean Voice + Foley/SFX stem (zero BGM) for native Instagram Reels trending songs
+    sfx_only = np.zeros(n_total, dtype=np.float32)
+    for idx, sc in enumerate(scenes):
+        if idx > 0:
+            add_whoosh(sfx_only, sc["scene_start"], 0.28, amp=0.19, seed=idx + 10)
+    add_static_burst(sfx_only, scenes[3]["scene_start"] + 0.25, dur=0.65, amp=0.11)
+    add_impact_boom(sfx_only, twist_t, freq=98.0, amp=0.22)
+    add_chime(sfx_only, twist_t, freq=587.33, amp=0.20)
+    add_impact_boom(sfx_only, reveal_t, freq=108.0, amp=0.24)
+    add_chime(sfx_only, reveal_t, freq=783.99, amp=0.22)
+
+    stem_L = np.clip(vo_left + sfx_only, -0.95, 0.95)
+    stem_R = np.clip(vo_right + sfx_only, -0.95, 0.95)
+    stem_st = np.empty((n_total, 2), dtype=np.int16)
+    stem_st[:, 0] = (stem_L * 32767.0).astype(np.int16)
+    stem_st[:, 1] = (stem_R * 32767.0).astype(np.int16)
+    with wave.open(STEM_WAV, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(stem_st.tobytes())
 
     master_L = np.clip(vo_left + score * duck, -0.95, 0.95)
     master_R = np.clip(vo_right + score * duck, -0.95, 0.95)
