@@ -16,6 +16,10 @@
 - **Full Story Cast**: Always research the story's key characters first so the full cast appears on screen with distinct silhouettes and active motion (e.g., Devas, Asuras, Vasuki, Kurma, and Shiva in *Samudra Manthan*).
 - **Reference-Guided Generation**: Always run `skills/reference-image-scraper/scrape_refs.py` to fetch real visual references (anatomy, poses, costumes, temple/environment lighting) and inspect them before generating characters or backgrounds.
 - **Modern Viral Captions (No Ugly Dark Bar)**: Never put a flat dark rectangle bar behind subtitles. Use **Word-by-Word Gold/White Pop Highlight** captions (bold font, crisp dark outline + subtle glow, active spoken word highlighted in gold/saffron with subtle scale pop).
+- **`@MythologyRetold-x8r` Editing & Visual Style Rule**: When producing mythology Shorts/Reels, follow the visual & narrative style of `https://www.youtube.com/@MythologyRetold-x8r/shorts`:
+  - **Art Style**: Stylized 2D geometric / faceted vector illustration with **signature vertical split-tone light/shadow** down the center of faces & bodies, layered moody backgrounds (starry indigo, sunset orange, teal, temple archways), expanding halo rings, and glowing particles.
+  - **Character Motion**: Smooth 2D rigged puppetry (blinking, lip-sync mouth movement, folded *namaste* hands, animated tears/gestures) with steady **2–4s narrative cuts** and subtle camera push-ins/fades.
+  - **Storytelling & Hook**: Open with a paradoxical/curiosity-gap statement in solemn, reverent Hindi narration grounded in authentic scripture/Granth sources.
 - **Editable Deliverables**: Always save reproducible Python scripts, `.ass` subtitles, `timing.json`, audio stems, and `.blend` files alongside the final MP4, and push cleanly to `origin/main`.
 
 ---
