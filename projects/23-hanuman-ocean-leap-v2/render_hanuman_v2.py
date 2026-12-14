@@ -298,6 +298,9 @@ window.renderFrame = function(state) {
 
   let camScale = 1.0, camX = 0, camY = 0, camRot = 0;
   let haloCol = "#FFB830", haloSec = "#FF5E1A";
+  const hanMouth = (state.activeSpeaker === "hanuman") ? state.rms : 0.0;
+  const jamMouth = (state.activeSpeaker === "jambavan") ? state.rms : 0.0;
+  const breath = Math.sin(t * 2.4) * 2.5;
 
   if (state.isCover) {
     skyTop.setAttribute("stop-color", "#0A061C");
@@ -313,26 +316,26 @@ window.renderFrame = function(state) {
     camScale = 1.26 + 0.14 * p;
     camRot = 2.0 - 1.0 * p;
     haloCol = "#FF7B1A"; haloSec = "#4A1836";
-    charLayer.appendChild(buildHanuman({x: 540, y: 960, scale: 1.32, mouthOpen: state.rms, blink, armAngle: -10, browTilt: -6, t}));
+    charLayer.appendChild(buildHanuman({x: 540, y: 960 + breath, scale: 1.32, mouthOpen: hanMouth, blink, armAngle: -10, browTilt: -6, t}));
   } else if (state.sceneRole === "ocean_despair") {
     camScale = 1.0 + 0.05 * Math.sin(t * 0.6);
     haloCol = "#38BDF8"; haloSec = "#0B2447";
     drawOceanAndCliff(envLayer, t, true);
-    charLayer.appendChild(buildHanuman({x: 260, y: 1010, scale: 0.92, mouthOpen: 0.05, blink, armAngle: 10, browTilt: -5, t}));
-    charLayer.appendChild(buildJambavan({x: 780, y: 990, scale: 0.96, mouthOpen: state.rms, blink, armAngle: 20}));
+    charLayer.appendChild(buildHanuman({x: 260, y: 1010 + breath, scale: 0.92, mouthOpen: hanMouth, blink, armAngle: 10, browTilt: -5, t}));
+    charLayer.appendChild(buildJambavan({x: 780, y: 990 - breath * 0.6, scale: 0.96, mouthOpen: jamMouth, blink, armAngle: 20}));
   } else if (state.sceneRole === "hanuman_doubt") {
     camScale = 1.22 + 0.06 * Math.sin(t * 0.7);
     haloCol = "#4CE0D2"; haloSec = "#134E6F";
     const tearY = ((t * 28) % 36);
-    charLayer.appendChild(buildHanuman({x: 540, y: 950, scale: 1.24, mouthOpen: state.rms, blink, armAngle: 12, browTilt: -8, tearY, t}));
+    charLayer.appendChild(buildHanuman({x: 540, y: 950 + breath, scale: 1.24, mouthOpen: hanMouth, blink, armAngle: 12, browTilt: -8, tearY, t}));
   } else if (state.sceneRole === "jambavan_awaken") {
     camScale = 1.05 + 0.08 * Math.sin(t * 0.8);
     camRot = -1.5;
     haloCol = "#FFD23F"; haloSec = "#FF6A00";
     // Glowing Sun behind Jambavan's reminder
     el("circle", {cx: 540, cy: 460, r: 140, fill: "#FFD23F", opacity: 0.35}, envLayer);
-    charLayer.appendChild(buildJambavan({x: 700, y: 960, scale: 1.12, mouthOpen: state.rms, blink, armAngle: 125}));
-    charLayer.appendChild(buildHanuman({x: 330, y: 1010, scale: 0.95, mouthOpen: 0.08, blink, armAngle: -15, browTilt: 5, t}));
+    charLayer.appendChild(buildJambavan({x: 700, y: 960 + breath * 0.6, scale: 1.12, mouthOpen: jamMouth, blink, armAngle: 125}));
+    charLayer.appendChild(buildHanuman({x: 330, y: 1010 - breath, scale: 0.95, mouthOpen: hanMouth, blink, armAngle: -15, browTilt: 5, t}));
   } else if (state.sceneRole === "virat_leap") {
     const p = Math.min(1, Math.max(0, dtLeap / 3.8));
     camScale = 1.15 - 0.15 * p;
@@ -341,7 +344,7 @@ window.renderFrame = function(state) {
     // Hanuman grows Virat and rockets upward!
     const hScale = 1.05 + 0.45 * Math.min(1, p * 1.4);
     const hY = 1040 - Math.max(0, dtLeap - 0.4) * 95;
-    charLayer.appendChild(buildHanuman({x: 540, y: Math.max(660, hY), scale: hScale, mouthOpen: state.rms, blink, armAngle: -135, browTilt: 10, t}));
+    charLayer.appendChild(buildHanuman({x: 540, y: Math.max(660, hY), scale: hScale, mouthOpen: hanMouth, blink, armAngle: -135, browTilt: 10, t}));
     // Anime Speed Lines
     for (let s = 0; s < 22; s++) {
       const ang = (s / 22) * Math.PI * 2 + Math.floor(t * 15) * 0.05;
@@ -355,7 +358,7 @@ window.renderFrame = function(state) {
     camScale = 0.98 + 0.04 * Math.sin(t * 0.6);
     haloCol = "#FFD86B"; haloSec = "#9B4DFF";
     drawOceanAndCliff(envLayer, t, false);
-    charLayer.appendChild(buildHanuman({x: 540, y: 840, scale: 1.28, mouthOpen: state.rms, blink, armAngle: -115, browTilt: 6, t}));
+    charLayer.appendChild(buildHanuman({x: 540, y: 840 + breath, scale: 1.28, mouthOpen: hanMouth, blink, armAngle: -115, browTilt: 6, t}));
   }
 
   haloIn.setAttribute("stop-color", haloCol);
@@ -489,8 +492,8 @@ def main():
                     "(s) => window.renderFrame(s)",
                     {
                         "t": qt, "leap_t": leap_t, "rms": rms_arr[fidx],
-                        "sceneRole": sc["role"], "captionWords": chunk,
-                        "chunkStart": c_start, "isCover": False,
+                        "sceneRole": sc["role"], "activeSpeaker": sc["speaker"],
+                        "captionWords": chunk, "chunkStart": c_start, "isCover": False,
                     },
                 )
                 fp = os.path.join(RENDERS_DIR, f"_qa_{idx:02d}.png")
@@ -531,8 +534,8 @@ def main():
                     "(s) => window.renderFrame(s)",
                     {
                         "t": t, "leap_t": leap_t, "rms": rms,
-                        "sceneRole": sc["role"], "captionWords": chunk,
-                        "chunkStart": c_start, "isCover": False,
+                        "sceneRole": sc["role"], "activeSpeaker": sc["speaker"],
+                        "captionWords": chunk, "chunkStart": c_start, "isCover": False,
                     },
                 )
                 proc.stdin.write(page.screenshot(type="png"))
