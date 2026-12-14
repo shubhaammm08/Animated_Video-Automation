@@ -235,7 +235,7 @@ def main() -> None:
         vo = read_wav_mono(sc["vo_wav"])
         i0 = int(round(sc["vo_start"] * SR))
         i1 = min(n_total, i0 + len(vo))
-        seg = vo[: i1 - i0] * 0.96
+        seg = vo[: i1 - i0] * 1.18  # +1.5 to +2 dB dialogue boost
         pan = -0.14 if sc["speaker"] == "hanuman" else (0.14 if sc["speaker"] == "jambavan" else 0.0)
         gL = np.sqrt(0.5 * (1.0 - pan)) * 1.38
         gR = np.sqrt(0.5 * (1.0 + pan)) * 1.38
@@ -253,7 +253,7 @@ def main() -> None:
             ["ffmpeg", "-y", "-stream_loop", "-1", "-i", bgm_mp3, "-t", str(total_dur), "-ar", str(SR), "-ac", "1", bgm_wav],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
-        score = read_wav_mono(bgm_wav)[:n_total] * 0.50
+        score = read_wav_mono(bgm_wav)[:n_total] * 0.18  # Very subtle music bed under crystal-clear dialogue
     else:
         t = np.arange(n_total, dtype=np.float32) / SR
         score = 0.05 * np.sin(2 * np.pi * 73.42 * t)
@@ -280,8 +280,8 @@ def main() -> None:
         s1 = min(n_total, s0 + win)
         rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2))) if s1 > s0 else 0.0
         lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
-        if rms > 0.02:
-            duck[s0:s1] = 0.32
+        if rms > 0.015:
+            duck[s0:s1] = 0.14  # ~10-12% under speech
     duck = np.convolve(duck, np.ones(900, dtype=np.float32) / 900.0, mode="same")
 
     master_L = np.clip(vo_left + score * duck, -0.95, 0.95)
