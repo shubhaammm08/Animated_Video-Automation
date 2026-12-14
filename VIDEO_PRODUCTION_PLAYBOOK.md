@@ -9,6 +9,10 @@
 - **Format**: Default to **9:16 vertical** (`1080×1920`, `30 fps`, H.264 + AAC) for Reels/Shorts unless 16:9 is requested.
 - **Language & Subtitles**: Energetic **Hindi narration** (`edge-tts` `hi-IN-MadhurNeural` / `hi-IN-SwaraNeural`) with **English** (or dual Hindi + English) subtitles, unless the story specifically calls for English narration.
 - **True Animation Over Static Slideshows**: Avoid static-image Ken Burns pans AND avoid mixing real photographic backgrounds with hand-drawn/stickman characters. Every background (ocean, mountains, clouds, temples) and every cast member must share **one unified art style**.
+- **Mandatory Character Life (Hands, Mouth & Expressions)**: Every character on screen MUST have:
+  1. **Hand & Arm Movements** (active gesturing, pointing, or prop interaction — never frozen arms).
+  2. **Mouth Movement (Lip-Sync)** (driven by audio RMS envelope during speech or dynamic reactions).
+  3. **Facial Expression Movements** (natural eye blinking + animated eyebrows/eyes for shock, joy, focus, anger, or determination).
 - **Full Story Cast**: Always research the story's key characters first so the full cast appears on screen with distinct silhouettes and active motion (e.g., Devas, Asuras, Vasuki, Kurma, and Shiva in *Samudra Manthan*).
 - **Reference-Guided Generation**: Always run `skills/reference-image-scraper/scrape_refs.py` to fetch real visual references (anatomy, poses, costumes, temple/environment lighting) and inspect them before generating characters or backgrounds.
 - **Modern Viral Captions (No Ugly Dark Bar)**: Never put a flat dark rectangle bar behind subtitles. Use **Word-by-Word Gold/White Pop Highlight** captions (bold font, crisp dark outline + subtle glow, active spoken word highlighted in gold/saffron with subtle scale pop).
