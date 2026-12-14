@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 20 end-to-end `9:16` animated video projects, 17 open-source production skills, and reference assets.
+A collection of 20 end-to-end `9:16` animated video projects, 18 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -30,6 +30,7 @@ A collection of 20 end-to-end `9:16` animated video projects, 17 open-source pro
 | `cinematic-audio-mastering` | Custom skill | FFmpeg EQ/compression/reverb voice mastering & Taiko/Shankh/orchestral score |
 | `layered-bg-architect` | Custom skill | Radial backlight halos, faceted sky bands, glowing archways & safe zones |
 | `viral-script-writer` | Custom skill | 3s scroll-stopper hooks, 5-beat retention scripts, TTS pause cues & visual beat tables |
+| `character-detailing-pro` | Custom skill | Anatomy proportions, facial micro-detailing, layered drapery & 3-pass material shading |
 
 ## Projects Index (`projects/`)
 
