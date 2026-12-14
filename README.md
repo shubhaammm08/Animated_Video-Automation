@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 20 end-to-end `9:16` animated video projects, 18 open-source production skills, and reference assets.
+A collection of 20 end-to-end `9:16` animated video projects, 26 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -31,6 +31,14 @@ A collection of 20 end-to-end `9:16` animated video projects, 18 open-source pro
 | `layered-bg-architect` | Custom skill | Radial backlight halos, faceted sky bands, glowing archways & safe zones |
 | `viral-script-writer` | Custom skill | 3s scroll-stopper hooks, 5-beat retention scripts, TTS pause cues & visual beat tables |
 | `character-detailing-pro` | Custom skill | Anatomy proportions, facial micro-detailing, layered drapery & 3-pass material shading |
+| `cinematic-camera-choreographer` | Custom skill | Dolly push-ins, whip pans, Dutch angles, parallax tracking & impact screen-shake |
+| `action-vfx-particles` | Custom skill | 2-frame hit flashes, flying stone debris, lightning arcs, embers & speed-lines |
+| `color-grading-lut` | Custom skill | Warm-vs-cool contrast palettes, radial bloom, vignette & FFmpeg curves/eq polish |
+| `dynamic-caption-designer` | Custom skill | Spring-bounce word pops, 2-color emphasis, timer bars & Lower-Third safe zones |
+| `voice-acting-emotion-director` | Custom skill | Per-emotion TTS pitch/rate curves (rage, sorrow, divine) & tight dual-speaker timing |
+| `visual-storyboard-qa` | Custom skill | Fast 12-keyframe pre-render continuity, gaze & safe-zone QA before full renders |
+| `thumbnail-hook-designer` | Custom skill | High-CTR 9:16 cover frames with rim-lit close-ups, 1:1 grid crop & 3-word hooks |
+| `shorts-seo-packager` | Custom skill | Viral title variants, hook descriptions, pinned comment prompts & targeted hashtags |
 
 ## Projects Index (`projects/`)
 
