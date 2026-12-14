@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 21 end-to-end `9:16` animated video projects, 26 open-source production skills, and reference assets.
+A collection of 22 end-to-end `9:16` animated video projects, 26 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -65,3 +65,4 @@ A collection of 21 end-to-end `9:16` animated video projects, 26 open-source pro
 | 19 | `projects/19-ganesha-mahabharata-tholu` | Tholu Bommalata Ganesha & Mahabharata (Perforated Leather Rig) | Hindi + Gold/White Pop | 30.9s | 1080×1920 @ 30fps | `renders/final/ganesha-mahabharata-tholu-9x16.mp4` |
 | 20 | `projects/20-narasimha-mythology-retold` | `@MythologyRetold-x8r` Faceted Vector + Split-Tone Lighting | Hindi (Top-Pill Gold Pop) | 38.0s | 1080×1920 @ 30fps | `renders/final/narasimha-mythology-retold-9x16.mp4` |
 | 21 | `projects/21-narasimha-v2-studio` | Studio v2 (All 26 Skills: Multi-Voice, VFX, Camera Shake, Cover & SEO) | Hindi + EN Word-Pop | 36.6s | 1080×1920 @ 30fps | `renders/final/narasimha-v2-studio-9x16.mp4` |
+| 22 | `projects/22-ai-diffusion-studio-v2` | Studio v2 Glitch-Free PNG-Pipe (Teacher–Student AI Diffusion) | Hindi + EN Word-Pop | 56.8s | 1080×1920 @ 30fps | `renders/final/ai-diffusion-studio-v2-9x16.mp4` |
