@@ -1,12 +1,10 @@
 """
-Render 40.77s @MythologyRetold-x8r Style Short:
-"Not Day, Not Night — How Lord Narasimha Defeated Hiranyakashipu"
-- Stylized 2D geometric / faceted vector illustration with signature VERTICAL
-  SPLIT-TONE light/shadow down the center of faces & bodies
-- Layered moody palettes (starry indigo, sunset orange, teal, twilight purple)
-- Expanding concentric halo rings, glowing particles, blinking, RMS lip-sync,
-  folded namaste hands & 2-4s narrative cuts
-- Clean full-frame video (NO burned-in captions; captions_hi.srt exported sidecar)
+Upgraded @MythologyRetold-x8r Style Short (Project 20: Narasimha Avatar):
+- Radial backlight glows behind every portrait (matching reverse-engineered keyframes_sheet.png)
+- Ornate faceted anatomy: pectoral/clavicle shading, golden bajuband armbands with gems,
+  kundal earrings, sacred janeu thread, 3 vibhuti lines, dhoti pleats & animated tears
+- Ornate glowing-archway palace shot + shattered pillar reveal
+- Top-Center Pill + Large Gold Power-Word Hindi Captions (Spacing=0 for crisp Devanagari!)
 """
 import json
 import math
@@ -17,7 +15,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(BASE_DIR, "..", ".."))
 TIMING_PATH = os.path.join(BASE_DIR, "assets", "audio", "timing.json")
+FONTS_DIR = os.path.join(REPO_ROOT, "skills", "puppet-skill", "engine", "fonts")
+ASS_PATH = os.path.join(BASE_DIR, "assets", "audio", "subtitles.ass")
 OUT_DIR = os.path.join(BASE_DIR, "renders", "final")
 OUT_MP4 = os.path.join(OUT_DIR, "narasimha-mythology-retold-9x16.mp4")
 LOG_PATH = os.path.join(OUT_DIR, "ffmpeg_render.log")
@@ -26,23 +27,76 @@ W, H = 1080, 1920
 FPS = 30
 
 
-def make_faceted_bg(top_rgb, bot_rgb, t: float, stars: list) -> Image.Image:
-    col = np.zeros((H, 1, 3), dtype=np.uint8)
-    ys = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
+def ass_time(sec: float) -> str:
+    sec = max(0.0, sec)
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60.0
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def write_top_pill_ass(timing: dict) -> None:
+    """Top-Center Pill + Large Gold Power-Word Hindi Captions (Spacing=0 for HarfBuzz!)."""
+    header = """[Script Info]
+Title: Narasimha @MythologyRetold-x8r - Top Pill Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TopPill,Tiro Devanagari Hindi,56,&H00FFFFFF,&H00FFFFFF,&H00080610,&HB8080614,0,0,0,0,100,100,0,0,3,14,0,8,55,55,145,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    events = []
+    for sc in timing["scenes"]:
+        words = sc["words"]
+        chunks = [words[i : i + 4] for i in range(0, len(words), 4)]
+        for ch in chunks:
+            c_end = ch[-1]["end"] + 0.14
+            for idx, active in enumerate(ch):
+                w_start = active["start"]
+                w_end = active["end"] if idx < len(ch) - 1 else c_end
+                parts = []
+                for j, item in enumerate(ch):
+                    if j == idx or item["is_power"]:
+                        col = "&H0038D4FF&" if j == idx else "&H0078E5FF&"
+                        parts.append(f"{{\\c{col}}}{item['word']}{{\\r}}")
+                    else:
+                        parts.append(item["word"])
+                events.append(
+                    f"Dialogue: 1,{ass_time(w_start)},{ass_time(w_end)},TopPill,,0,0,0,,{' '.join(parts)}"
+                )
+
+    with open(ASS_PATH, "w", encoding="utf-8") as f:
+        f.write(header + "\n".join(events) + "\n")
+
+
+def make_radial_glow_bg(edge_rgb, glow_rgb, t: float, stars: list) -> Image.Image:
+    """Deep dark-edge background with warm radial center glow matching @MythologyRetold-x8r."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx = (xx - W * 0.5) / (W * 0.52)
+    dy = (yy - H * 0.45) / (H * 0.36)
+    d = np.sqrt(dx * dx + dy * dy)
+    g = np.clip(1.0 - d * 0.78, 0.0, 1.0) ** 1.5
+
+    arr = np.zeros((H, W, 3), dtype=np.float32)
     for c in range(3):
-        col[:, 0, c] = np.clip(top_rgb[c] + (bot_rgb[c] - top_rgb[c]) * ys[:, 0], 0, 255).astype(np.uint8)
-    img = Image.fromarray(np.broadcast_to(col, (H, W, 3)).copy(), mode="RGB")
+        arr[:, :, c] = edge_rgb[c] + (glow_rgb[c] - edge_rgb[c]) * g
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
     draw = ImageDraw.Draw(img, "RGBA")
 
-    # Subtle geometric faceted bands across sky
-    for i, y_band in enumerate([360, 640, 920]):
+    for i, y_band in enumerate([320, 560, 820]):
         pts = [(0, y_band), (360, y_band - 55), (720, y_band + 35), (W, y_band - 40), (W, H), (0, H)]
-        draw.polygon(pts, fill=(255, 255, 255, 10 + i * 4))
+        draw.polygon(pts, fill=(255, 255, 255, 8 + i * 3))
 
-    # Twinkling stars / glowing particles
     for sx, sy, sr, ph in stars:
         py = (sy - 18.0 * t) % H
-        alpha = int(120 + 110 * math.sin(t * 2.5 + ph))
+        alpha = int(110 + 110 * math.sin(t * 2.5 + ph))
         draw.ellipse([sx - sr, py - sr, sx + sr, py + sr], fill=(255, 238, 195, max(20, alpha)))
     return img
 
@@ -50,23 +104,27 @@ def make_faceted_bg(top_rgb, bot_rgb, t: float, stars: list) -> Image.Image:
 def draw_concentric_halo(draw: ImageDraw.ImageDraw, cx: float, cy: float, base_r: float, t: float, col=(255, 195, 75)):
     for k in range(4):
         rr = base_r + ((t * 55.0 + k * 90.0) % 360.0)
-        alpha = max(0, int(115 * (1.0 - (rr - base_r) / 360.0)))
+        alpha = max(0, int(135 * (1.0 - (rr - base_r) / 360.0)))
         draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(col[0], col[1], col[2], alpha), width=4)
 
 
-def draw_palace_arch(draw: ImageDraw.ImageDraw, cx: float, t: float, cracked: bool = False):
-    """Faceted stone palace archway & central pillar."""
-    # Left & right faceted pillars
-    for px in (120, 820):
-        draw.rectangle([px, 260, px + 70, 1780], fill=(38, 28, 52, 220))
-        draw.rectangle([px + 70, 260, px + 140, 1780], fill=(20, 14, 34, 230))
-    # Central pillar (cracks & splits in Scene 4)
-    if not cracked:
-        draw.rectangle([cx - 55, 220, cx, 1750], fill=(92, 62, 54, 235))
-        draw.rectangle([cx, 220, cx + 55, 1750], fill=(48, 30, 32, 240))
+def draw_ornate_archway(draw: ImageDraw.ImageDraw, cx: float, glow_col=(255, 195, 85)):
+    """Ornate glowing palace archway matching keyframes_sheet.png frames 3, 5, 7."""
+    # Outer dark blue palace silhouette
+    draw.rectangle([0, 240, 160, 1800], fill=(16, 20, 42, 235))
+    draw.rectangle([W - 160, 240, W, 1800], fill=(16, 20, 42, 235))
+    # Glowing inner arch
+    draw.chord([210, 280, 870, 940], 180, 360, fill=(glow_col[0], glow_col[1], glow_col[2], 70), outline=(235, 185, 75), width=10)
+    draw.rectangle([210, 610, 245, 1780], fill=(215, 165, 65, 220))
+    draw.rectangle([835, 610, 870, 1780], fill=(215, 165, 65, 220))
+    # Archway jewels
+    for a in np.linspace(math.pi + 0.25, math.tau - 0.25, 7):
+        jx = 540 + math.cos(a) * 330
+        jy = 610 + math.sin(a) * 330
+        draw.ellipse([jx - 10, jy - 10, jx + 10, jy + 10], fill=(220, 55, 45), outline=(255, 225, 115), width=3)
 
 
-def draw_split_character(
+def draw_detailed_split_char(
     draw: ImageDraw.ImageDraw,
     cx: float,
     cy: float,
@@ -82,53 +140,66 @@ def draw_split_character(
     namaste: bool = False,
     lion_mane: bool = False,
     raise_mace: float = 0.0,
+    tear: bool = False,
 ):
-    """
-    @MythologyRetold-x8r signature faceted 2D geometric portrait with vertical split-tone
-    light/shadow down x=cx, sharp angular eyes, Rudraksha mala, blinking & lip-sync.
-    """
-    # Shoulders & Torso (Left lit, Right shadow)
+    """Ornate @MythologyRetold-x8r portrait with pectoral facets, bajuband gems, kundal earrings, janeu & tears."""
+    # Torso & Pectoral shading facets
     draw.polygon([(cx - 195 * s, cy + 380 * s), (cx - 155 * s, cy + 40 * s), (cx, cy + 20 * s), (cx, cy + 380 * s)], fill=skin_l)
     draw.polygon([(cx, cy + 20 * s), (cx + 155 * s, cy + 40 * s), (cx + 195 * s, cy + 380 * s), (cx, cy + 380 * s)], fill=skin_r)
+    # Pectoral shading triangles
+    draw.polygon([(cx - 130 * s, cy + 65 * s), (cx - 12 * s, cy + 65 * s), (cx - 25 * s, cy + 145 * s)], fill=(int(skin_l[0]*0.85), int(skin_l[1]*0.85), int(skin_l[2]*0.85)))
+    draw.polygon([(cx + 12 * s, cy + 65 * s), (cx + 130 * s, cy + 65 * s), (cx + 25 * s, cy + 145 * s)], fill=(int(skin_r[0]*0.80), int(skin_r[1]*0.80), int(skin_r[2]*0.80)))
 
-    # Diagonal sacred sash / cloth
+    # Golden Bajuband armbands with crimson diamond gems
+    for side, col in ((-1, skin_l), (1, skin_r)):
+        bx = cx + side * 165 * s
+        by = cy + 155 * s
+        draw.line([(bx - 24 * s, by), (bx + 24 * s, by)], fill=crown_col, width=max(4, int(12 * s)))
+        draw.polygon([(bx, by - 14 * s), (bx + 12 * s, by), (bx, by + 14 * s), (bx - 12 * s, by)], fill=(215, 42, 42))
+
+    # Sacred Janeu thread & Diagonal sash
+    draw.line([(cx - 95 * s, cy + 28 * s), (cx + 135 * s, cy + 370 * s)], fill=(255, 242, 200), width=max(3, int(6 * s)))
     draw.polygon([(cx - 150 * s, cy + 45 * s), (cx - 65 * s, cy + 45 * s), (cx + 165 * s, cy + 380 * s), (cx + 75 * s, cy + 380 * s)], fill=cloth_l)
     draw.polygon([(cx, cy + 165 * s), (cx + 165 * s, cy + 380 * s), (cx + 75 * s, cy + 380 * s)], fill=cloth_r)
 
-    # Neck (split-tone)
+    # 3 Vibhuti ash lines on chest
+    for vy in (110, 126, 142):
+        draw.line([(cx - 32 * s, cy + vy * s), (cx + 32 * s, cy + vy * s)], fill=(245, 248, 255), width=max(2, int(4 * s)))
+
+    # Neck & Rudraksha Necklace
     draw.rectangle([cx - 38 * s, cy - 45 * s, cx, cy + 30 * s], fill=skin_l)
     draw.rectangle([cx, cy - 45 * s, cx + 38 * s, cy + 30 * s], fill=skin_r)
-
-    # Rudraksha / Jewel Necklace
-    for ang in np.linspace(0.35, math.pi - 0.35, 9):
-        nx = cx + math.cos(ang) * 92 * s
-        ny = cy + 32 * s + math.sin(ang) * 68 * s
+    for ang in np.linspace(0.35, math.pi - 0.35, 11):
+        nx = cx + math.cos(ang) * 96 * s
+        ny = cy + 32 * s + math.sin(ang) * 74 * s
         draw.ellipse([nx - 8 * s, ny - 8 * s, nx + 8 * s, ny + 8 * s], fill=(165, 62, 32) if nx < cx else (95, 32, 18))
 
-    # Lion Mane Facets for Lord Narasimha
     if lion_mane:
-        for i in range(14):
-            a = -math.pi + (i / 13.0) * math.pi * 1.4 - 0.2 * math.pi
-            mx = cx + math.cos(a) * 195 * s
-            my = cy - 160 * s + math.sin(a) * 215 * s
+        for i in range(16):
+            a = -math.pi + (i / 15.0) * math.pi * 1.4 - 0.2 * math.pi
+            mx = cx + math.cos(a) * 205 * s
+            my = cy - 160 * s + math.sin(a) * 225 * s
             mcol = (255, 185, 45) if mx < cx else (175, 95, 18)
-            draw.polygon([(cx, cy - 150 * s), (mx, my), (cx + math.cos(a + 0.25) * 155 * s, cy - 150 * s + math.sin(a + 0.25) * 165 * s)], fill=mcol)
+            draw.polygon([(cx, cy - 150 * s), (mx, my), (cx + math.cos(a + 0.22) * 160 * s, cy - 150 * s + math.sin(a + 0.22) * 170 * s)], fill=mcol)
 
-    # Faceted Angular Head (Left lit, Right shadow!)
+    # Faceted Head & Kundal Earrings
     hy = cy - 160 * s
+    for side in (-1, 1):
+        ex_ear = cx + side * 105 * s
+        draw.ellipse([ex_ear - 16 * s, hy + 10 * s, ex_ear + 16 * s, hy + 42 * s], outline=crown_col, width=max(3, int(6 * s)))
+        draw.polygon([(ex_ear, hy + 38 * s), (ex_ear + 10 * s, hy + 52 * s), (ex_ear, hy + 66 * s), (ex_ear - 10 * s, hy + 52 * s)], fill=(45, 195, 125))
+
     left_face = [(cx, hy - 115 * s), (cx - 95 * s, hy - 70 * s), (cx - 102 * s, hy + 28 * s), (cx - 58 * s, hy + 102 * s), (cx, hy + 128 * s)]
     right_face = [(cx, hy - 115 * s), (cx + 95 * s, hy - 70 * s), (cx + 102 * s, hy + 28 * s), (cx + 58 * s, hy + 102 * s), (cx, hy + 128 * s)]
     draw.polygon(left_face, fill=skin_l)
     draw.polygon(right_face, fill=skin_r)
 
-    # Faceted Crown / Mukuta
-    draw.polygon([(cx, hy - 255 * s), (cx - 74 * s, hy - 105 * s), (cx, hy - 95 * s)], fill=crown_col)
-    draw.polygon([(cx, hy - 255 * s), (cx + 74 * s, hy - 105 * s), (cx, hy - 95 * s)], fill=(int(crown_col[0] * 0.65), int(crown_col[1] * 0.65), int(crown_col[2] * 0.65)))
-
-    # Tilak on forehead
+    # Faceted Crown
+    draw.polygon([(cx, hy - 265 * s), (cx - 78 * s, hy - 105 * s), (cx, hy - 95 * s)], fill=crown_col)
+    draw.polygon([(cx, hy - 265 * s), (cx + 78 * s, hy - 105 * s), (cx, hy - 95 * s)], fill=(int(crown_col[0] * 0.65), int(crown_col[1] * 0.65), int(crown_col[2] * 0.65)))
     draw.polygon([(cx - 8 * s, hy - 86 * s), (cx + 8 * s, hy - 86 * s), (cx, hy - 42 * s)], fill=(255, 225, 180))
 
-    # Sharp Angular Eyes (blinking!)
+    # Sharp Eyes (blinking) + Expressive Tear streak
     ey = hy - 14 * s
     for side in (-1, 1):
         ex = cx + side * 46 * s
@@ -137,8 +208,11 @@ def draw_split_character(
         else:
             draw.polygon([(ex - 24 * s, ey + 2 * s), (ex, ey - 11 * s), (ex + 24 * s, ey + 2 * s), (ex, ey + 11 * s)], fill=(255, 248, 220))
             draw.ellipse([ex - 7 * s, ey - 7 * s, ex + 7 * s, ey + 7 * s], fill=(255, 185, 35) if lion_mane else (24, 16, 22))
-        # Sharp eyebrows
         draw.line([(ex - 24 * s, ey - 22 * s - side * 5 * s), (ex + 24 * s, ey - 22 * s + side * 5 * s)], fill=(20, 12, 24), width=max(3, int(6 * s)))
+
+    if tear:
+        ty_drop = (t * 65.0) % (55 * s)
+        draw.line([(cx - 46 * s, ey + 12 * s), (cx - 46 * s, ey + 12 * s + ty_drop)], fill=(215, 245, 255), width=max(2, int(4 * s)))
 
     # Nose ridge & Lip-Sync Mouth
     draw.line([(cx, hy - 12 * s), (cx, hy + 34 * s)], fill=(20, 14, 24, 140), width=max(2, int(4 * s)))
@@ -149,7 +223,6 @@ def draw_split_character(
     else:
         draw.line([(cx - 20 * s, my), (cx + 20 * s, my)], fill=(24, 12, 18), width=max(2, int(4 * s)))
 
-    # Folded Namaste Hands or Raised Mace
     if namaste:
         ny = cy + 165 * s + 8 * math.sin(t * 2.5)
         draw.polygon([(cx - 26 * s, ny + 55 * s), (cx, ny - 35 * s), (cx, ny + 55 * s)], fill=skin_l)
@@ -167,6 +240,7 @@ def main() -> None:
     with open(TIMING_PATH, "r", encoding="utf-8") as f:
         timing = json.load(f)
 
+    write_top_pill_ass(timing)
     scenes = timing["scenes"]
     total_dur = timing["total_duration"]
     total_frames = int(round(total_dur * FPS))
@@ -174,7 +248,11 @@ def main() -> None:
     rms_arr = timing["lip_sync_rms"]
 
     rng = random.Random(108)
-    stars = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(1.5, 4.0), rng.uniform(0, 6.28)) for _ in range(55)]
+    stars = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(1.5, 4.0), rng.uniform(0, 6.28)) for _ in range(60)]
+
+    ass_esc = ASS_PATH.replace("\\", "/").replace(":", "\\:")
+    fonts_esc = FONTS_DIR.replace("\\", "/").replace(":", "\\:")
+    vf = f"subtitles='{ass_esc}':fontsdir='{fonts_esc}'"
 
     cmd = [
         "ffmpeg", "-y",
@@ -182,13 +260,14 @@ def main() -> None:
         "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
         "-i", "-",
         "-i", timing["master_wav"],
+        "-vf", vf,
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total_dur:.3f}",
         OUT_MP4,
     ]
 
-    print(f"Rendering {total_frames} frames ({total_dur:.2f}s @ {FPS}fps, clean full-frame) -> {OUT_MP4}")
+    print(f"Rendering {total_frames} frames ({total_dur:.2f}s @ {FPS}fps) -> {OUT_MP4}")
     with open(LOG_PATH, "w", encoding="utf-8") as log_f:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log_f)
         try:
@@ -206,13 +285,13 @@ def main() -> None:
                 p = (t - sc["scene_start"]) / max(0.01, sc["scene_dur"])
 
                 bg_pals = {
-                    1: ((12, 22, 68), (38, 62, 128)),    # Starry Indigo
-                    2: ((145, 42, 24), (242, 135, 42)),  # Fiery Orange Palace
-                    3: ((16, 78, 92), (38, 132, 145)),   # Teal Tension
-                    4: ((195, 115, 22), (255, 215, 95)), # Golden Cosmic Explosion
-                    5: ((48, 22, 82), (125, 58, 132)),   # Twilight Purple Finale
+                    1: ((12, 16, 48), (48, 82, 165)),    # Deep Indigo + Blue Glow
+                    2: ((28, 12, 36), (225, 95, 32)),    # Dark Plum + Fiery Orange Glow
+                    3: ((12, 24, 42), (45, 165, 185)),   # Deep Slate + Teal Glow
+                    4: ((32, 16, 12), (255, 195, 65)),   # Dark Bronze + Golden Glow
+                    5: ((24, 12, 48), (195, 75, 175)),   # Deep Indigo + Magenta Glow
                 }
-                frame = make_faceted_bg(*bg_pals[sid], t, stars)
+                frame = make_radial_glow_bg(*bg_pals[sid], t, stars)
                 draw = ImageDraw.Draw(frame, "RGBA")
 
                 sx, sy = 0.0, 0.0
@@ -223,40 +302,34 @@ def main() -> None:
                     sy = amp * math.cos(t * 62.0)
 
                 if sid == 1:
-                    # Scene 1: Close-up split-tone portrait of Hiranyakashipu
-                    draw_concentric_halo(draw, 540, 780, 220, t, (255, 145, 55))
-                    sc_zoom = 1.32 + 0.10 * p
-                    draw_split_character(draw, 540, 1020, sc_zoom, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink)
+                    draw_concentric_halo(draw, 540, 860, 240, t, (255, 155, 55))
+                    draw_detailed_split_char(draw, 540, 1080, 1.30 + 0.08 * p, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink)
 
                 elif sid == 2:
-                    # Scene 2: Palace Archway + Hiranyakashipu confronting Prahlada
-                    draw_palace_arch(draw, 540, t, cracked=False)
-                    draw_split_character(draw, 770, 1080, 0.92, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink, raise_mace=min(1.0, p * 1.6))
-                    draw_split_character(draw, 310, 1220, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, 0.0, blink, namaste=True)
+                    draw_ornate_archway(draw, 540, (255, 135, 45))
+                    draw_detailed_split_char(draw, 740, 1140, 0.90, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink, raise_mace=min(1.0, p * 1.6))
+                    draw_detailed_split_char(draw, 330, 1270, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, 0.0, blink, namaste=True, tear=True)
 
                 elif sid == 3:
-                    # Scene 3: Close-up on Prahlada speaking calmly + namaste hands -> pillar strike
-                    if p < 0.65:
-                        draw_concentric_halo(draw, 540, 820, 200, t, (115, 225, 255))
-                        draw_split_character(draw, 540, 1040, 1.25 + 0.08 * p, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, mouth_open, blink, namaste=True)
+                    if p < 0.60:
+                        draw_concentric_halo(draw, 540, 880, 220, t, (115, 225, 255))
+                        draw_detailed_split_char(draw, 540, 1100, 1.24 + 0.08 * p, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, mouth_open, blink, namaste=True, tear=True)
                     else:
-                        draw_palace_arch(draw, 540, t, cracked=False)
-                        draw_split_character(draw, 740, 1080, 1.05, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, 0.0, blink, raise_mace=1.0)
+                        draw_ornate_archway(draw, 540, (255, 165, 55))
+                        draw_detailed_split_char(draw, 680, 1140, 1.05, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, 0.0, blink, raise_mace=1.0)
 
                 elif sid == 4:
-                    # Scene 4: Narasimha emerges from shattered pillar with concentric halo rings!
-                    draw_palace_arch(draw, 540, t, cracked=True)
-                    draw_concentric_halo(draw, 540 + sx, 840 + sy, 230, t, (255, 225, 95))
-                    draw_split_character(draw, 540 + sx, 1030 + sy, 1.25 + 0.14 * p, (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, mouth_open, blink, lion_mane=True)
+                    draw_ornate_archway(draw, 540, (255, 225, 95))
+                    draw_concentric_halo(draw, 540 + sx, 900 + sy, 250, t, (255, 225, 95))
+                    draw_detailed_split_char(draw, 540 + sx, 1100 + sy, 1.24 + 0.12 * p, (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, mouth_open, blink, lion_mane=True)
                     if 0.0 <= dt_hit <= 0.20:
                         fa = int(200 * (1.0 - dt_hit / 0.20))
                         draw.rectangle([0, 0, W, H], fill=(255, 245, 200, fa))
 
                 else:
-                    # Scene 5: Twilight Doorway Finale — Prahlada bowing under Narasimha's radiant halo
-                    draw_concentric_halo(draw, 540, 720, 260, t, (255, 205, 95))
-                    draw_split_character(draw, 540, 860, 1.05, (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, 0.0, blink, lion_mane=True)
-                    draw_split_character(draw, 540, 1360, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, mouth_open, blink, namaste=True)
+                    draw_concentric_halo(draw, 540, 820, 270, t, (255, 205, 95))
+                    draw_detailed_split_char(draw, 540, 960, 1.05, (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, 0.0, blink, lion_mane=True)
+                    draw_detailed_split_char(draw, 540, 1440, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, mouth_open, blink, namaste=True)
 
                 proc.stdin.write(frame.tobytes())
                 if fidx % 150 == 0:

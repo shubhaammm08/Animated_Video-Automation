@@ -1,8 +1,9 @@
 """
-Generate solemn, reverent Hindi narration (hi-IN-MadhurNeural) + dramatic
-somber soundtrack (cello/tanpura pad, 0.38s silence drop, pillar-shatter impact,
-and RMS sidechain ducking) + .srt sidecar for Project 20:
-Narasimha Avatar (@MythologyRetold-x8r Faceted Vector Style).
+Upgraded Emotional Audio for Project 20 (Narasimha Avatar):
+- Expressive Hindi storytelling voice (hi-IN-SwaraNeural, warm & dramatic)
+- Multi-layered cinematic score: deep orchestral string pad, taiko/dholak tension roll,
+  shankh (conch) swell, 0.38s strategic silence drop, thunderous pillar shatter, & temple bell
+- Word-level timing for Top-Center Pill + Gold Power-Word Hindi captions
 """
 import asyncio
 import json
@@ -19,7 +20,7 @@ TIMING_PATH = os.path.join(AUDIO_DIR, "timing.json")
 SRT_PATH = os.path.join(AUDIO_DIR, "captions_hi.srt")
 MASTER_WAV = os.path.join(AUDIO_DIR, "master_mix.wav")
 
-VOICE = "hi-IN-MadhurNeural"
+VOICE = "hi-IN-SwaraNeural"
 SR = 44100
 FPS = 30
 
@@ -27,22 +28,32 @@ LINES = [
     {
         "id": 1,
         "hi": "न दिन में, न रात में... न घर के अंदर, न बाहर... फिर भी हिरण्यकशिपु का अंत कैसे हुआ?",
+        "words": ["न", "दिन", "में,", "न", "रात", "में...", "हिरण्यकशिपु", "का", "अंत", "कैसे", "हुआ?"],
+        "power": {"अंत", "कैसे"},
     },
     {
         "id": 2,
         "hi": "अहंकार में डूबे असुरराज ने प्रह्लाद से पूछा—कहाँ है तेरा भगवान?",
+        "words": ["अहंकार", "में", "असुरराज", "ने", "पूछा—", "कहाँ", "है", "तेरा", "भगवान?"],
+        "power": {"अहंकार", "भगवान?"},
     },
     {
         "id": 3,
         "hi": "प्रह्लाद ने कहा—हर कण में। तभी क्रोधित होकर उसने खंभे पर प्रहार किया...",
+        "words": ["प्रह्लाद:", "हर", "कण", "में!", "क्रोधित", "असुर", "ने", "खंभे", "पर", "प्रहार", "किया..."],
+        "power": {"खंभे", "प्रहार"},
     },
     {
         "id": 4,
         "hi": "और उसी क्षण गोधूलि बेला में, खंभे से प्रकट हुए स्वयं भगवान नरसिंह!",
+        "words": ["गोधूलि", "बेला", "में...", "प्रकट", "हुए", "स्वयं", "भगवान", "नरसिंह!"],
+        "power": {"प्रकट", "नरसिंह!"},
     },
     {
         "id": 5,
         "hi": "अहंकार कितना भी बड़ा क्यों न हो, धर्म के आगे हर वरदान छोटा पड़ जाता है।",
+        "words": ["धर्म", "के", "आगे", "हर", "वरदान", "छोटा", "पड़", "जाता", "है।"],
+        "power": {"धर्म", "वरदान"},
     },
 ]
 
@@ -52,7 +63,7 @@ async def synth_all():
     for item in LINES:
         mp3_path = os.path.join(VO_DIR, f"l{item['id']:02d}.mp3")
         wav_path = os.path.join(VO_DIR, f"l{item['id']:02d}.wav")
-        comm = edge_tts.Communicate(item["hi"], VOICE, rate="-3%", pitch="-3Hz")
+        comm = edge_tts.Communicate(item["hi"], VOICE, rate="-3%", pitch="-2Hz")
         await comm.save(mp3_path)
         subprocess.run(
             ["ffmpeg", "-y", "-i", mp3_path, "-ar", str(SR), "-ac", "1", wav_path],
@@ -69,37 +80,68 @@ def read_wav_mono(path: str) -> np.ndarray:
     return np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
 
 
-def srt_time(sec: float) -> str:
-    h = int(sec // 3600)
-    m = int((sec % 3600) // 60)
-    s = int(sec % 60)
-    ms = int(round((sec - int(sec)) * 1000))
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
-
-def add_shatter_impact(buf: np.ndarray, t0: float, amp: float = 0.56):
-    rng = np.random.default_rng(808)
+def add_taiko(buf: np.ndarray, t0: float, freq: float = 95.0, amp: float = 0.28):
     i0 = max(0, int(t0 * SR))
-    i1 = min(len(buf), i0 + int(1.35 * SR))
+    i1 = min(len(buf), i0 + int(0.32 * SR))
     if i1 <= i0:
         return
     lt = np.arange(i1 - i0, dtype=np.float32) / SR
-    env = np.exp(-lt * 3.5)
-    sub = np.sin(2 * np.pi * (88.0 * np.exp(-lt * 5.0) + 34.0) * lt)
-    crack = np.convolve(rng.normal(0.0, 1.0, i1 - i0).astype(np.float32), np.ones(6) / 6.0, mode="same")
+    f = freq * np.exp(-lt * 9.0) + 42.0
+    buf[i0:i1] += amp * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 8.0)
+
+
+def add_whoosh(buf: np.ndarray, t0: float, dur: float = 0.45, amp: float = 0.25, seed: int = 1):
+    rng = np.random.default_rng(seed)
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), int((t0 + dur) * SR))
+    if i1 <= i0:
+        return
+    lt = np.linspace(0.0, 1.0, i1 - i0, dtype=np.float32)
+    env = np.maximum(0.0, np.sin(np.pi * lt)) ** 1.5
+    noise = np.convolve(rng.normal(0.0, 1.0, i1 - i0).astype(np.float32), np.ones(14) / 14.0, mode="same")
+    buf[i0:i1] += amp * env * noise
+
+
+def add_shankh(buf: np.ndarray, t0: float, dur: float = 1.8, amp: float = 0.16):
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), int((t0 + dur) * SR))
+    if i1 <= i0:
+        return
+    lt = np.arange(i1 - i0, dtype=np.float32) / SR
+    env = np.maximum(0.0, np.sin(np.pi * lt / dur)) ** 0.8
+    vib = 1.0 + 0.012 * np.sin(2 * np.pi * 5.5 * lt)
+    tone = (
+        0.55 * np.sin(2 * np.pi * 293.66 * vib * lt)
+        + 0.30 * np.sin(2 * np.pi * 587.33 * vib * lt)
+        + 0.15 * np.sin(2 * np.pi * 880.00 * vib * lt)
+    )
+    buf[i0:i1] += amp * env * tone
+
+
+def add_shatter_impact(buf: np.ndarray, t0: float, amp: float = 0.62):
+    rng = np.random.default_rng(909)
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), i0 + int(1.6 * SR))
+    if i1 <= i0:
+        return
+    lt = np.arange(i1 - i0, dtype=np.float32) / SR
+    env = np.exp(-lt * 3.0)
+    sub = np.sin(2 * np.pi * (95.0 * np.exp(-lt * 4.5) + 34.0) * lt)
+    crack = np.convolve(rng.normal(0.0, 1.0, i1 - i0).astype(np.float32), np.ones(5) / 5.0, mode="same")
     buf[i0:i1] += amp * env * (0.65 * sub + 0.45 * crack)
 
 
-def add_bell(buf: np.ndarray, t0: float, freq: float = 528.0, amp: float = 0.18):
+def add_bell(buf: np.ndarray, t0: float, freq: float = 528.0, amp: float = 0.22):
     i0 = max(0, int(t0 * SR))
-    i1 = min(len(buf), i0 + int(2.4 * SR))
+    i1 = min(len(buf), i0 + int(2.5 * SR))
     if i1 <= i0:
         return
     lt = np.arange(i1 - i0, dtype=np.float32) / SR
-    env = np.exp(-lt * 1.7)
+    env = np.exp(-lt * 1.6)
     buf[i0:i1] += amp * env * (
-        0.65 * np.sin(2 * np.pi * freq * lt)
-        + 0.25 * np.sin(2 * np.pi * (freq * 2.0) * lt)
+        0.60 * np.sin(2 * np.pi * freq * lt)
+        + 0.28 * np.sin(2 * np.pi * (freq * 2.0) * lt)
+        + 0.12 * np.sin(2 * np.pi * (freq * 2.76) * lt)
     )
 
 
@@ -111,15 +153,29 @@ def main() -> None:
     for idx, item in enumerate(LINES):
         vo = read_wav_mono(item["vo_wav"])
         vo_dur = len(vo) / SR
-        lead = 0.35 if idx == 0 else (0.50 if idx == 3 else 0.32)
-        tail = 1.25 if idx == len(LINES) - 1 else 0.50
+        lead = 0.30 if idx == 0 else (0.50 if idx == 3 else 0.30)
+        tail = 1.25 if idx == len(LINES) - 1 else 0.45
         sc_start = round(cur, 3)
         vo_start = round(cur + lead, 3)
         sc_dur = round(lead + vo_dur + tail, 3)
         sc_end = round(sc_start + sc_dur, 3)
+
+        words = item["words"]
+        step = vo_dur / max(1, len(words))
+        timed_words = [
+            {
+                "word": wtxt,
+                "is_power": wtxt in item["power"],
+                "start": round(vo_start + wi * step, 3),
+                "end": round(vo_start + (wi + 1) * step, 3),
+            }
+            for wi, wtxt in enumerate(words)
+        ]
+
         scenes.append({
             "id": item["id"],
             "hi": item["hi"],
+            "words": timed_words,
             "vo_wav": item["vo_wav"],
             "vo_start": vo_start,
             "vo_dur": round(vo_dur, 3),
@@ -128,11 +184,6 @@ def main() -> None:
             "scene_dur": sc_dur,
         })
         cur = sc_end
-
-    # Export clean .srt sidecar for YouTube CC
-    with open(SRT_PATH, "w", encoding="utf-8") as sf:
-        for sc in scenes:
-            sf.write(f"{sc['id']}\n{srt_time(sc['vo_start'])} --> {srt_time(sc['vo_start'] + sc['vo_dur'])}\n{sc['hi']}\n\n")
 
     total_dur = round(cur, 3)
     n_total = int(round(total_dur * SR))
@@ -148,17 +199,31 @@ def main() -> None:
     sil_start = scenes[3]["scene_start"] - 0.38
     impact_t = scenes[3]["scene_start"] + 0.05
 
-    # Somber cello/tanpura pad (D2 + A2 + F3)
+    # Rich orchestral string/cello pad (D2, A2, D3, F3)
     score = (
         0.10 * np.sin(2 * np.pi * 73.42 * t)
         + 0.07 * np.sin(2 * np.pi * 110.00 * t)
-        + 0.04 * np.sin(2 * np.pi * 174.61 * t)
-    ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.22 * t))
+        + 0.05 * np.sin(2 * np.pi * 146.83 * t)
+        + 0.03 * np.sin(2 * np.pi * 174.61 * t)
+    ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.28 * t))
     score[int(max(0, sil_start) * SR) : int(impact_t * SR)] = 0.0
 
-    add_bell(score, 0.04, freq=440.0, amp=0.16)
-    add_shatter_impact(score, impact_t, amp=0.56)
-    add_bell(score, scenes[4]["scene_start"] + 0.12, freq=528.0, amp=0.20)
+    # Dramatic Taiko war-drum hits
+    ct = 0.05
+    while ct < total_dur - 0.8:
+        if sil_start - 0.05 <= ct <= impact_t + 0.15:
+            ct += 0.35
+            continue
+        add_taiko(score, ct, freq=95.0 if ct < impact_t else 110.0, amp=0.25)
+        ct += 0.65 if ct < scenes[2]["scene_start"] else 0.48
+
+    add_whoosh(score, 0.02, 0.45, amp=0.26, seed=1)
+    add_bell(score, 0.04, freq=528.0, amp=0.18)
+    add_whoosh(score, scenes[1]["scene_start"], 0.40, amp=0.22, seed=2)
+    add_taiko(score, scenes[2]["scene_end"] - 0.6, freq=120.0, amp=0.35)  # Mace strike
+    add_shatter_impact(score, impact_t, amp=0.62)
+    add_shankh(score, impact_t + 0.12, dur=2.1, amp=0.18)
+    add_bell(score, scenes[4]["scene_start"] + 0.12, freq=528.0, amp=0.24)
 
     fade_out = int(0.8 * SR)
     score[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
@@ -174,7 +239,7 @@ def main() -> None:
         lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
         if rms > 0.02:
             duck[s0:s1] = 0.36
-    duck = np.convolve(duck, np.ones(1100, dtype=np.float32) / 1100.0, mode="same")
+    duck = np.convolve(duck, np.ones(1000, dtype=np.float32) / 1000.0, mode="same")
 
     master = np.clip(vo_track + score * duck, -0.95, 0.95)
     pcm = (master * 32767.0).astype(np.int16)
@@ -190,7 +255,6 @@ def main() -> None:
             "fps": FPS,
             "impact_t": round(impact_t, 3),
             "master_wav": MASTER_WAV,
-            "srt_path": SRT_PATH,
             "scenes": scenes,
             "lip_sync_rms": lip_sync_rms,
         }, f, ensure_ascii=False, indent=2)
