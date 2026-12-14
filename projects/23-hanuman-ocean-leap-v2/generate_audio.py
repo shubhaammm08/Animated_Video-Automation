@@ -24,10 +24,10 @@ FPS = 30
 EQ_PROFILES = {
     "narrator": (
         "highpass=f=80,"
-        "equalizer=f=180:t=q:w=1.2:g=3.2,"
-        "equalizer=f=3200:t=q:w=1.5:g=2.5,"
+        "equalizer=f=220:t=q:w=1.2:g=3.5,"
+        "equalizer=f=3200:t=q:w=1.4:g=2.2,"
         "acompressor=threshold=-18dB:ratio=3:attack=10:release=120,"
-        "aecho=0.8:0.88:35:0.15"
+        "aecho=0.8:0.88:42:0.18"
     ),
     "hanuman": (
         "highpass=f=95,"
@@ -36,12 +36,18 @@ EQ_PROFILES = {
         "aecho=0.8:0.85:18:0.08"
     ),
     "jambavan": (
-        "highpass=f=70,"
-        "equalizer=f=135:t=q:w=1.1:g=4.5,"
-        "equalizer=f=3800:t=q:w=1.4:g=-2.0,"
+        "highpass=f=65,"
+        "equalizer=f=130:t=q:w=1.1:g=4.8,"
+        "equalizer=f=3800:t=q:w=1.4:g=-2.2,"
         "acompressor=threshold=-17dB:ratio=3.5:attack=10:release=120,"
-        "aecho=0.8:0.88:28:0.12"
+        "aecho=0.8:0.88:30:0.14"
     ),
+}
+
+VOICE_CAST = {
+    "narrator": "hi-IN-SwaraNeural",
+    "hanuman": "hi-IN-MadhurNeural",
+    "jambavan": "mr-IN-ManoharNeural",
 }
 
 LINES = [
@@ -184,10 +190,11 @@ async def synth_all():
     os.makedirs(VO_DIR, exist_ok=True)
     for item in LINES:
         af = EQ_PROFILES[item["speaker"]]
+        voice = VOICE_CAST[item["speaker"]]
         for pidx, ph in enumerate(item["phrases"]):
             mp3_p = os.path.join(VO_DIR, f"l{item['id']:02d}_p{pidx}.mp3")
             wav_p = os.path.join(VO_DIR, f"l{item['id']:02d}_p{pidx}.wav")
-            comm = edge_tts.Communicate(ph["text"], "hi-IN-MadhurNeural", rate=ph["rate"], pitch=ph["pitch"])
+            comm = edge_tts.Communicate(ph["text"], voice, rate=ph["rate"], pitch=ph["pitch"])
             await comm.save(mp3_p)
             subprocess.run(
                 ["ffmpeg", "-y", "-i", mp3_p, "-af", af, "-ar", str(SR), "-ac", "1", wav_p],
