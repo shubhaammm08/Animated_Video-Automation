@@ -1,5 +1,5 @@
 [Script Info]
-Title: Narasimha @MythologyRetold-x8r - Top Pill Captions
+Title: Narasimha @MythologyRetold-x8r - Big Center English Captions
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -8,55 +8,47 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: TopPill,Tiro Devanagari Hindi,56,&H00FFFFFF,&H00FFFFFF,&H00080610,&HB8080614,0,0,0,0,100,100,0,0,3,14,0,8,55,55,145,1
+Style: CenterBig,Poppins,76,&H00FFFFFF,&H00FFFFFF,&H0006040C,&H00000000,-1,0,0,0,100,100,1,0,1,8,4,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.30,0:00:01.19,TopPill,,0,0,0,,{\c&H0038D4FF&}न{\r} दिन में, न
-Dialogue: 1,0:00:01.19,0:00:02.08,TopPill,,0,0,0,,न {\c&H0038D4FF&}दिन{\r} में, न
-Dialogue: 1,0:00:02.08,0:00:02.98,TopPill,,0,0,0,,न दिन {\c&H0038D4FF&}में,{\r} न
-Dialogue: 1,0:00:02.98,0:00:04.01,TopPill,,0,0,0,,न दिन में, {\c&H0038D4FF&}न{\r}
-Dialogue: 1,0:00:03.87,0:00:04.76,TopPill,,0,0,0,,{\c&H0038D4FF&}रात{\r} में... हिरण्यकशिपु का
-Dialogue: 1,0:00:04.76,0:00:05.65,TopPill,,0,0,0,,रात {\c&H0038D4FF&}में...{\r} हिरण्यकशिपु का
-Dialogue: 1,0:00:05.65,0:00:06.55,TopPill,,0,0,0,,रात में... {\c&H0038D4FF&}हिरण्यकशिपु{\r} का
-Dialogue: 1,0:00:06.55,0:00:07.58,TopPill,,0,0,0,,रात में... हिरण्यकशिपु {\c&H0038D4FF&}का{\r}
-Dialogue: 1,0:00:07.44,0:00:08.33,TopPill,,0,0,0,,{\c&H0038D4FF&}अंत{\r} {\c&H0078E5FF&}कैसे{\r} हुआ?
-Dialogue: 1,0:00:08.33,0:00:09.22,TopPill,,0,0,0,,{\c&H0078E5FF&}अंत{\r} {\c&H0038D4FF&}कैसे{\r} हुआ?
-Dialogue: 1,0:00:09.22,0:00:10.26,TopPill,,0,0,0,,{\c&H0078E5FF&}अंत{\r} {\c&H0078E5FF&}कैसे{\r} {\c&H0038D4FF&}हुआ?{\r}
-Dialogue: 1,0:00:10.87,0:00:11.57,TopPill,,0,0,0,,{\c&H0038D4FF&}अहंकार{\r} में असुरराज ने
-Dialogue: 1,0:00:11.57,0:00:12.29,TopPill,,0,0,0,,{\c&H0078E5FF&}अहंकार{\r} {\c&H0038D4FF&}में{\r} असुरराज ने
-Dialogue: 1,0:00:12.29,0:00:12.99,TopPill,,0,0,0,,{\c&H0078E5FF&}अहंकार{\r} में {\c&H0038D4FF&}असुरराज{\r} ने
-Dialogue: 1,0:00:12.99,0:00:13.84,TopPill,,0,0,0,,{\c&H0078E5FF&}अहंकार{\r} में असुरराज {\c&H0038D4FF&}ने{\r}
-Dialogue: 1,0:00:13.70,0:00:14.41,TopPill,,0,0,0,,{\c&H0038D4FF&}पूछा—{\r} कहाँ है तेरा
-Dialogue: 1,0:00:14.41,0:00:15.12,TopPill,,0,0,0,,पूछा— {\c&H0038D4FF&}कहाँ{\r} है तेरा
-Dialogue: 1,0:00:15.12,0:00:15.83,TopPill,,0,0,0,,पूछा— कहाँ {\c&H0038D4FF&}है{\r} तेरा
-Dialogue: 1,0:00:15.83,0:00:16.68,TopPill,,0,0,0,,पूछा— कहाँ है {\c&H0038D4FF&}तेरा{\r}
-Dialogue: 1,0:00:16.54,0:00:17.39,TopPill,,0,0,0,,{\c&H0038D4FF&}भगवान?{\r}
-Dialogue: 1,0:00:18.00,0:00:18.67,TopPill,,0,0,0,,{\c&H0038D4FF&}प्रह्लाद:{\r} हर कण में!
-Dialogue: 1,0:00:18.67,0:00:19.35,TopPill,,0,0,0,,प्रह्लाद: {\c&H0038D4FF&}हर{\r} कण में!
-Dialogue: 1,0:00:19.35,0:00:20.02,TopPill,,0,0,0,,प्रह्लाद: हर {\c&H0038D4FF&}कण{\r} में!
-Dialogue: 1,0:00:20.02,0:00:20.84,TopPill,,0,0,0,,प्रह्लाद: हर कण {\c&H0038D4FF&}में!{\r}
-Dialogue: 1,0:00:20.70,0:00:21.37,TopPill,,0,0,0,,{\c&H0038D4FF&}क्रोधित{\r} असुर ने {\c&H0078E5FF&}खंभे{\r}
-Dialogue: 1,0:00:21.37,0:00:22.05,TopPill,,0,0,0,,क्रोधित {\c&H0038D4FF&}असुर{\r} ने {\c&H0078E5FF&}खंभे{\r}
-Dialogue: 1,0:00:22.05,0:00:22.72,TopPill,,0,0,0,,क्रोधित असुर {\c&H0038D4FF&}ने{\r} {\c&H0078E5FF&}खंभे{\r}
-Dialogue: 1,0:00:22.72,0:00:23.53,TopPill,,0,0,0,,क्रोधित असुर ने {\c&H0038D4FF&}खंभे{\r}
-Dialogue: 1,0:00:23.39,0:00:24.07,TopPill,,0,0,0,,{\c&H0038D4FF&}पर{\r} {\c&H0078E5FF&}प्रहार{\r} किया...
-Dialogue: 1,0:00:24.07,0:00:24.74,TopPill,,0,0,0,,पर {\c&H0038D4FF&}प्रहार{\r} किया...
-Dialogue: 1,0:00:24.74,0:00:25.56,TopPill,,0,0,0,,पर {\c&H0078E5FF&}प्रहार{\r} {\c&H0038D4FF&}किया...{\r}
-Dialogue: 1,0:00:26.37,0:00:27.19,TopPill,,0,0,0,,{\c&H0038D4FF&}गोधूलि{\r} बेला में... {\c&H0078E5FF&}प्रकट{\r}
-Dialogue: 1,0:00:27.19,0:00:28.02,TopPill,,0,0,0,,गोधूलि {\c&H0038D4FF&}बेला{\r} में... {\c&H0078E5FF&}प्रकट{\r}
-Dialogue: 1,0:00:28.02,0:00:28.84,TopPill,,0,0,0,,गोधूलि बेला {\c&H0038D4FF&}में...{\r} {\c&H0078E5FF&}प्रकट{\r}
-Dialogue: 1,0:00:28.84,0:00:29.81,TopPill,,0,0,0,,गोधूलि बेला में... {\c&H0038D4FF&}प्रकट{\r}
-Dialogue: 1,0:00:29.67,0:00:30.49,TopPill,,0,0,0,,{\c&H0038D4FF&}हुए{\r} स्वयं भगवान {\c&H0078E5FF&}नरसिंह!{\r}
-Dialogue: 1,0:00:30.49,0:00:31.32,TopPill,,0,0,0,,हुए {\c&H0038D4FF&}स्वयं{\r} भगवान {\c&H0078E5FF&}नरसिंह!{\r}
-Dialogue: 1,0:00:31.32,0:00:32.14,TopPill,,0,0,0,,हुए स्वयं {\c&H0038D4FF&}भगवान{\r} {\c&H0078E5FF&}नरसिंह!{\r}
-Dialogue: 1,0:00:32.14,0:00:33.11,TopPill,,0,0,0,,हुए स्वयं भगवान {\c&H0038D4FF&}नरसिंह!{\r}
-Dialogue: 1,0:00:33.72,0:00:34.48,TopPill,,0,0,0,,{\c&H0038D4FF&}धर्म{\r} के आगे हर
-Dialogue: 1,0:00:34.48,0:00:35.25,TopPill,,0,0,0,,{\c&H0078E5FF&}धर्म{\r} {\c&H0038D4FF&}के{\r} आगे हर
-Dialogue: 1,0:00:35.25,0:00:36.02,TopPill,,0,0,0,,{\c&H0078E5FF&}धर्म{\r} के {\c&H0038D4FF&}आगे{\r} हर
-Dialogue: 1,0:00:36.02,0:00:36.93,TopPill,,0,0,0,,{\c&H0078E5FF&}धर्म{\r} के आगे {\c&H0038D4FF&}हर{\r}
-Dialogue: 1,0:00:36.79,0:00:37.56,TopPill,,0,0,0,,{\c&H0038D4FF&}वरदान{\r} छोटा पड़ जाता
-Dialogue: 1,0:00:37.56,0:00:38.32,TopPill,,0,0,0,,{\c&H0078E5FF&}वरदान{\r} {\c&H0038D4FF&}छोटा{\r} पड़ जाता
-Dialogue: 1,0:00:38.32,0:00:39.09,TopPill,,0,0,0,,{\c&H0078E5FF&}वरदान{\r} छोटा {\c&H0038D4FF&}पड़{\r} जाता
-Dialogue: 1,0:00:39.09,0:00:40.00,TopPill,,0,0,0,,{\c&H0078E5FF&}वरदान{\r} छोटा पड़ {\c&H0038D4FF&}जाता{\r}
-Dialogue: 1,0:00:39.86,0:00:40.77,TopPill,,0,0,0,,{\c&H0038D4FF&}है।{\r}
+Dialogue: 1,0:00:00.30,0:00:01.28,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NOT{\r} DAY, {\c&H0078E5FF&}NOT{\r}
+Dialogue: 1,0:00:01.28,0:00:02.26,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NOT{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DAY,{\r} {\c&H0078E5FF&}NOT{\r}
+Dialogue: 1,0:00:02.26,0:00:03.39,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NOT{\r} DAY, {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NOT{\r}
+Dialogue: 1,0:00:03.25,0:00:04.23,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NIGHT...{\r} {\c&H0078E5FF&}HOW{\r} DID
+Dialogue: 1,0:00:04.23,0:00:05.21,CenterBig,,0,0,0,,{\pos(540,980)}NIGHT... {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HOW{\r} DID
+Dialogue: 1,0:00:05.21,0:00:06.33,CenterBig,,0,0,0,,{\pos(540,980)}NIGHT... {\c&H0078E5FF&}HOW{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DID{\r}
+Dialogue: 1,0:00:06.19,0:00:07.17,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} DEMON KING
+Dialogue: 1,0:00:07.17,0:00:08.15,CenterBig,,0,0,0,,{\pos(540,980)}THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DEMON{\r} KING
+Dialogue: 1,0:00:08.15,0:00:09.27,CenterBig,,0,0,0,,{\pos(540,980)}THE DEMON {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}KING{\r}
+Dialogue: 1,0:00:09.13,0:00:10.26,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DIE?{\r}
+Dialogue: 1,0:00:10.87,0:00:11.57,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BLINDED{\r} BY {\c&H0078E5FF&}PRIDE,{\r}
+Dialogue: 1,0:00:11.57,0:00:12.29,CenterBig,,0,0,0,,{\pos(540,980)}BLINDED {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BY{\r} {\c&H0078E5FF&}PRIDE,{\r}
+Dialogue: 1,0:00:12.29,0:00:13.13,CenterBig,,0,0,0,,{\pos(540,980)}BLINDED BY {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}PRIDE,{\r}
+Dialogue: 1,0:00:12.99,0:00:13.70,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HE{\r} ROARED: {\c&H0078E5FF&}WHERE{\r}
+Dialogue: 1,0:00:13.70,0:00:14.41,CenterBig,,0,0,0,,{\pos(540,980)}HE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}ROARED:{\r} {\c&H0078E5FF&}WHERE{\r}
+Dialogue: 1,0:00:14.41,0:00:15.26,CenterBig,,0,0,0,,{\pos(540,980)}HE ROARED: {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}WHERE{\r}
+Dialogue: 1,0:00:15.12,0:00:15.83,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}IS{\r} YOUR {\c&H0078E5FF&}GOD?{\r}
+Dialogue: 1,0:00:15.83,0:00:16.54,CenterBig,,0,0,0,,{\pos(540,980)}IS {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}YOUR{\r} {\c&H0078E5FF&}GOD?{\r}
+Dialogue: 1,0:00:16.54,0:00:17.39,CenterBig,,0,0,0,,{\pos(540,980)}IS YOUR {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}GOD?{\r}
+Dialogue: 1,0:00:18.00,0:00:19.24,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}EVERYWHERE!{\r} FURIOUS, HE
+Dialogue: 1,0:00:19.24,0:00:20.47,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}EVERYWHERE!{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}FURIOUS,{\r} HE
+Dialogue: 1,0:00:20.47,0:00:21.85,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}EVERYWHERE!{\r} FURIOUS, {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}HE{\r}
+Dialogue: 1,0:00:21.71,0:00:22.94,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SMASHED{\r} THE {\c&H0078E5FF&}PILLAR!{\r}
+Dialogue: 1,0:00:22.94,0:00:24.18,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}SMASHED{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} {\c&H0078E5FF&}PILLAR!{\r}
+Dialogue: 1,0:00:24.18,0:00:25.56,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}SMASHED{\r} THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}PILLAR!{\r}
+Dialogue: 1,0:00:26.37,0:00:27.19,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}AT{\r} TWILIGHT... LORD
+Dialogue: 1,0:00:27.19,0:00:28.02,CenterBig,,0,0,0,,{\pos(540,980)}AT {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}TWILIGHT...{\r} LORD
+Dialogue: 1,0:00:28.02,0:00:28.98,CenterBig,,0,0,0,,{\pos(540,980)}AT TWILIGHT... {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}LORD{\r}
+Dialogue: 1,0:00:28.84,0:00:29.67,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} FROM
+Dialogue: 1,0:00:29.67,0:00:30.49,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}BURST{\r} FROM
+Dialogue: 1,0:00:30.49,0:00:31.46,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}NARASIMHA{\r} {\c&H0078E5FF&}BURST{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}FROM{\r}
+Dialogue: 1,0:00:31.32,0:00:32.14,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}THE{\r} STONE!
+Dialogue: 1,0:00:32.14,0:00:33.11,CenterBig,,0,0,0,,{\pos(540,980)}THE {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}STONE!{\r}
+Dialogue: 1,0:00:33.72,0:00:34.70,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NO{\r} EGO SURVIVES
+Dialogue: 1,0:00:34.70,0:00:35.69,CenterBig,,0,0,0,,{\pos(540,980)}NO {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}EGO{\r} SURVIVES
+Dialogue: 1,0:00:35.69,0:00:36.82,CenterBig,,0,0,0,,{\pos(540,980)}NO EGO {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SURVIVES{\r}
+Dialogue: 1,0:00:36.68,0:00:37.67,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}DHARMA.{\r} JAI SHRI
+Dialogue: 1,0:00:37.67,0:00:38.65,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}DHARMA.{\r} {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}JAI{\r} SHRI
+Dialogue: 1,0:00:38.65,0:00:39.78,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0078E5FF&}DHARMA.{\r} JAI {\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}SHRI{\r}
+Dialogue: 1,0:00:39.64,0:00:40.77,CenterBig,,0,0,0,,{\pos(540,980)}{\c&H0038D4FF&\fscx118\fscy118\t(0,80,\fscx106\fscy106)}NARASIMHA!{\r}

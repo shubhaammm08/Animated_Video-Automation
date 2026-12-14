@@ -36,9 +36,9 @@ def ass_time(sec: float) -> str:
 
 
 def write_top_pill_ass(timing: dict) -> None:
-    """Top-Center Pill + Large Gold Power-Word Hindi Captions (Spacing=0 for HarfBuzz!)."""
+    """BIG, BOLD English Word-Pop Captions in Center (no dark box, crisp thick outline)."""
     header = """[Script Info]
-Title: Narasimha @MythologyRetold-x8r - Top Pill Captions
+Title: Narasimha @MythologyRetold-x8r - Big Center English Captions
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -47,7 +47,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: TopPill,Tiro Devanagari Hindi,56,&H00FFFFFF,&H00FFFFFF,&H00080610,&HB8080614,0,0,0,0,100,100,0,0,3,14,0,8,55,55,145,1
+Style: CenterBig,Poppins,76,&H00FFFFFF,&H00FFFFFF,&H0006040C,&H00000000,-1,0,0,0,100,100,1,0,1,8,4,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -55,7 +55,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     events = []
     for sc in timing["scenes"]:
         words = sc["words"]
-        chunks = [words[i : i + 4] for i in range(0, len(words), 4)]
+        chunks = [words[i : i + 3] for i in range(0, len(words), 3)]
         for ch in chunks:
             c_end = ch[-1]["end"] + 0.14
             for idx, active in enumerate(ch):
@@ -63,13 +63,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 w_end = active["end"] if idx < len(ch) - 1 else c_end
                 parts = []
                 for j, item in enumerate(ch):
-                    if j == idx or item["is_power"]:
-                        col = "&H0038D4FF&" if j == idx else "&H0078E5FF&"
-                        parts.append(f"{{\\c{col}}}{item['word']}{{\\r}}")
+                    if j == idx:
+                        parts.append(
+                            f"{{\\c&H0038D4FF&\\fscx118\\fscy118\\t(0,80,\\fscx106\\fscy106)}}{item['word']}{{\\r}}"
+                        )
+                    elif item["is_power"]:
+                        parts.append(f"{{\\c&H0078E5FF&}}{item['word']}{{\\r}}")
                     else:
                         parts.append(item["word"])
                 events.append(
-                    f"Dialogue: 1,{ass_time(w_start)},{ass_time(w_end)},TopPill,,0,0,0,,{' '.join(parts)}"
+                    f"Dialogue: 1,{ass_time(w_start)},{ass_time(w_end)},CenterBig,,0,0,0,,{{\\pos(540,980)}}{' '.join(parts)}"
                 )
 
     with open(ASS_PATH, "w", encoding="utf-8") as f:
@@ -108,20 +111,35 @@ def draw_concentric_halo(draw: ImageDraw.ImageDraw, cx: float, cy: float, base_r
         draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(col[0], col[1], col[2], alpha), width=4)
 
 
-def draw_ornate_archway(draw: ImageDraw.ImageDraw, cx: float, glow_col=(255, 195, 85)):
-    """Ornate glowing palace archway matching keyframes_sheet.png frames 3, 5, 7."""
-    # Outer dark blue palace silhouette
+def draw_ornate_archway(draw: ImageDraw.ImageDraw, cx: float, glow_col=(255, 195, 85), pillar_split: float = 0.0, crack_p: float = 0.0):
+    """Ornate glowing palace archway + central pillar that cracks & splits open!"""
     draw.rectangle([0, 240, 160, 1800], fill=(16, 20, 42, 235))
     draw.rectangle([W - 160, 240, W, 1800], fill=(16, 20, 42, 235))
-    # Glowing inner arch
     draw.chord([210, 280, 870, 940], 180, 360, fill=(glow_col[0], glow_col[1], glow_col[2], 70), outline=(235, 185, 75), width=10)
     draw.rectangle([210, 610, 245, 1780], fill=(215, 165, 65, 220))
     draw.rectangle([835, 610, 870, 1780], fill=(215, 165, 65, 220))
-    # Archway jewels
     for a in np.linspace(math.pi + 0.25, math.tau - 0.25, 7):
         jx = 540 + math.cos(a) * 330
         jy = 610 + math.sin(a) * 330
         draw.ellipse([jx - 10, jy - 10, jx + 10, jy + 10], fill=(220, 55, 45), outline=(255, 225, 115), width=3)
+
+    # Central stone pillar (splits apart left/right when Narasimha bursts out!)
+    off = 320 * pillar_split
+    if pillar_split < 0.95:
+        draw.rectangle([cx - 65 - off, 300, cx - off, 1760], fill=(92, 62, 54, 240))
+        draw.rectangle([cx + off, 300, cx + 65 + off, 1760], fill=(54, 34, 36, 240))
+        if crack_p > 0.05:
+            # Glowing golden fracture lines spreading up the pillar!
+            pts = [(cx, 1120), (cx - 24, 960), (cx + 28, 790), (cx - 18, 620), (cx + 12, 460)]
+            n_seg = max(2, int(len(pts) * crack_p))
+            draw.line(pts[:n_seg], fill=(255, 225, 95), width=10, joint="curve")
+            # Flying stone debris chunks!
+            for di in range(8):
+                ang = (di / 8.0) * math.tau
+                dist = 240 * crack_p
+                dx = cx + math.cos(ang) * dist
+                dy = 1040 + math.sin(ang) * dist + 140 * (crack_p ** 2)
+                draw.polygon([(dx - 16, dy - 12), (dx + 18, dy - 6), (dx + 8, dy + 16), (dx - 12, dy + 10)], fill=(115, 78, 64), outline=(24, 14, 10), width=3)
 
 
 def draw_detailed_split_char(
@@ -227,12 +245,16 @@ def draw_detailed_split_char(
         ny = cy + 165 * s + 8 * math.sin(t * 2.5)
         draw.polygon([(cx - 26 * s, ny + 55 * s), (cx, ny - 35 * s), (cx, ny + 55 * s)], fill=skin_l)
         draw.polygon([(cx, ny - 35 * s), (cx + 26 * s, ny + 55 * s), (cx, ny + 55 * s)], fill=skin_r)
-    elif raise_mace > 0:
-        mx = cx + 175 * s
-        my_m = cy + 120 * s - 160 * s * raise_mace
-        draw.line([(cx + 125 * s, cy + 180 * s), (mx, my_m)], fill=skin_r, width=max(8, int(24 * s)))
-        draw.line([(mx, my_m + 60 * s), (mx, my_m - 140 * s)], fill=crown_col, width=max(6, int(12 * s)))
-        draw.ellipse([mx - 36 * s, my_m - 185 * s, mx + 36 * s, my_m - 115 * s], fill=crown_col)
+    elif raise_mace != 0:
+        # Articulated mace-swinging arm! raise_mace: 0->1 wind-up, >1 swing into pillar!
+        sh = (cx + 125 * s, cy + 65 * s)
+        ang = -0.9 - 1.2 * min(1.0, raise_mace) if raise_mace <= 1.0 else -2.1 + 1.45 * min(1.0, raise_mace - 1.0)
+        elb = (sh[0] + math.cos(ang) * 115 * s, sh[1] + math.sin(ang) * 115 * s)
+        hand = (elb[0] + math.cos(ang - 0.4) * 105 * s, elb[1] + math.sin(ang - 0.4) * 105 * s)
+        draw.line([sh, elb, hand], fill=skin_r, width=max(8, int(28 * s)), joint="curve")
+        m_end = (hand[0] + math.cos(ang - 0.8) * 185 * s, hand[1] + math.sin(ang - 0.8) * 185 * s)
+        draw.line([hand, m_end], fill=crown_col, width=max(6, int(12 * s)))
+        draw.ellipse([m_end[0] - 38 * s, m_end[1] - 38 * s, m_end[0] + 38 * s, m_end[1] + 38 * s], fill=crown_col)
 
 
 def main() -> None:
@@ -306,22 +328,28 @@ def main() -> None:
                     draw_detailed_split_char(draw, 540, 1080, 1.30 + 0.08 * p, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink)
 
                 elif sid == 2:
-                    draw_ornate_archway(draw, 540, (255, 135, 45))
-                    draw_detailed_split_char(draw, 740, 1140, 0.90, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink, raise_mace=min(1.0, p * 1.6))
-                    draw_detailed_split_char(draw, 330, 1270, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, 0.0, blink, namaste=True, tear=True)
+                    draw_ornate_archway(draw, 540, (255, 135, 45), pillar_split=0.0, crack_p=0.0)
+                    draw_detailed_split_char(draw, 760, 1140, 0.90, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, mouth_open, blink, raise_mace=min(0.8, p * 1.4))
+                    draw_detailed_split_char(draw, 310, 1270, 0.72, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, 0.0, blink, namaste=True, tear=True)
 
                 elif sid == 3:
-                    if p < 0.60:
+                    if p < 0.48:
                         draw_concentric_halo(draw, 540, 880, 220, t, (115, 225, 255))
                         draw_detailed_split_char(draw, 540, 1100, 1.24 + 0.08 * p, (92, 168, 238), (44, 88, 152), (255, 195, 65), (185, 125, 35), (255, 215, 95), t, mouth_open, blink, namaste=True, tear=True)
                     else:
-                        draw_ornate_archway(draw, 540, (255, 165, 55))
-                        draw_detailed_split_char(draw, 680, 1140, 1.05, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, 0.0, blink, raise_mace=1.0)
+                        # REAL PILLAR SMASH ACTION! Wind-up -> Swing -> Impact + Cracks + Debris!
+                        sp = (p - 0.48) / 0.52
+                        mace_phase = 0.6 + 1.4 * min(1.0, sp * 1.5)
+                        crack_p = max(0.0, (sp - 0.50) / 0.50)
+                        shk_x = 18 * math.sin(t * 75) if crack_p > 0 else 0
+                        draw_ornate_archway(draw, 540 + shk_x, (255, 165, 55), pillar_split=0.0, crack_p=crack_p)
+                        draw_detailed_split_char(draw, 740 + shk_x, 1140, 1.02, (175, 78, 68), (92, 34, 38), (225, 165, 45), (145, 95, 22), (255, 205, 65), t, 0.0, blink, raise_mace=mace_phase)
 
                 elif sid == 4:
-                    draw_ornate_archway(draw, 540, (255, 225, 95))
+                    split_p = min(1.0, p * 2.2)
+                    draw_ornate_archway(draw, 540, (255, 225, 95), pillar_split=split_p, crack_p=0.0)
                     draw_concentric_halo(draw, 540 + sx, 900 + sy, 250, t, (255, 225, 95))
-                    draw_detailed_split_char(draw, 540 + sx, 1100 + sy, 1.24 + 0.12 * p, (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, mouth_open, blink, lion_mane=True)
+                    draw_detailed_split_char(draw, 540 + sx, 1100 + sy, 0.95 + 0.35 * min(1.0, p * 1.8), (255, 195, 75), (175, 105, 25), (215, 55, 35), (135, 28, 18), (255, 225, 85), t, mouth_open, blink, lion_mane=True)
                     if 0.0 <= dt_hit <= 0.20:
                         fa = int(200 * (1.0 - dt_hit / 0.20))
                         draw.rectangle([0, 0, W, H], fill=(255, 245, 200, fa))
