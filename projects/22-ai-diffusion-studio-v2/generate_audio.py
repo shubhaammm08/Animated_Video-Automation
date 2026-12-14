@@ -137,14 +137,34 @@ def read_wav_mono(path: str) -> np.ndarray:
     return np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
 
 
-def add_pulse(buf: np.ndarray, t0: float, freq: float = 110.0, amp: float = 0.20):
+def add_pluck(buf: np.ndarray, t0: float, freq: float, dur: float = 0.70, amp: float = 0.13, seed: int = 1):
+    """Organic Karplus-Strong plucked string (replaces repetitive sine-pulse thump)."""
+    rng = np.random.default_rng(seed)
     i0 = max(0, int(t0 * SR))
-    i1 = min(len(buf), i0 + int(0.28 * SR))
+    n_len = min(len(buf) - i0, int(dur * SR))
+    if n_len <= 10:
+        return
+    delay = max(16, int(round(SR / freq)))
+    ring = rng.uniform(-0.6, 0.6, delay).astype(np.float32)
+    out = np.zeros(n_len, dtype=np.float32)
+    for k in range(n_len):
+        idx = k % delay
+        nxt = (idx + 1) % delay
+        out[k] = ring[idx]
+        ring[idx] = 0.992 * 0.5 * (ring[idx] + ring[nxt])
+    env = np.exp(-np.arange(n_len, dtype=np.float32) / (SR * 0.45))
+    buf[i0 : i0 + n_len] += amp * out * env
+
+
+def add_impact_boom(buf: np.ndarray, t0: float, freq: float = 96.0, amp: float = 0.24):
+    """Reserved strictly for 1-2 climax/twist beats."""
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), i0 + int(0.42 * SR))
     if i1 <= i0:
         return
     lt = np.arange(i1 - i0, dtype=np.float32) / SR
-    f = freq * np.exp(-lt * 6.0) + 52.0
-    buf[i0:i1] += amp * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 8.0)
+    f = freq * np.exp(-lt * 6.5) + 42.0
+    buf[i0:i1] += amp * np.sin(2 * np.pi * f * lt) * np.exp(-lt * 6.0)
 
 
 def add_whoosh(buf: np.ndarray, t0: float, dur: float = 0.30, amp: float = 0.24, seed: int = 1):
@@ -230,40 +250,60 @@ def main() -> None:
     n_total = int(round(total_dur * SR))
     t = np.arange(n_total, dtype=np.float32) / SR
 
-    vo_track = np.zeros(n_total, dtype=np.float32)
+    vo_left = np.zeros(n_total, dtype=np.float32)
+    vo_right = np.zeros(n_total, dtype=np.float32)
     for sc in scenes:
         vo = read_wav_mono(sc["vo_wav"])
         i0 = int(round(sc["vo_start"] * SR))
         i1 = min(n_total, i0 + len(vo))
-        vo_track[i0:i1] += vo[: i1 - i0] * 0.96
+        seg = vo[: i1 - i0] * 0.96
+        # Subtle stereo dialogue separation: Teacher -15% L, Student +15% R
+        pan = -0.15 if sc["speaker"] == "teacher" else 0.15
+        gL = np.sqrt(0.5 * (1.0 - pan)) * 1.38
+        gR = np.sqrt(0.5 * (1.0 + pan)) * 1.38
+        vo_left[i0:i1] += seg * gL
+        vo_right[i0:i1] += seg * gR
+    vo_track = 0.5 * (vo_left + vo_right)
 
     twist_t = round(scenes[4]["scene_start"] + 0.05, 3)
     sil_start = round(twist_t - 0.36, 3)
     reveal_t = round(scenes[5]["scene_end"] - 0.15, 3)
 
-    # Synthwave / Curiosity Pad (A2, E3, A3, C4)
+    # Soft warm ambient pad (-24 dB) + organic Karplus-Strong plucked arpeggio
     score = (
-        0.09 * np.sin(2 * np.pi * 110.00 * t)
-        + 0.06 * np.sin(2 * np.pi * 164.81 * t)
-        + 0.04 * np.sin(2 * np.pi * 220.00 * t)
-        + 0.03 * np.sin(2 * np.pi * 261.63 * t)
-    ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.4 * t))
+        0.045 * np.sin(2 * np.pi * 110.00 * t)
+        + 0.032 * np.sin(2 * np.pi * 164.81 * t)
+        + 0.022 * np.sin(2 * np.pi * 220.00 * t)
+    ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * t))
     score[int(max(0, sil_start) * SR) : int(twist_t * SR)] = 0.0
 
+    # Musical arpeggio progression (Am7 -> Fmaj7 -> Dm7 -> Em7)
+    arp_chords = [
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [146.83, 174.61, 220.00, 261.63],
+        [164.81, 196.00, 246.94, 329.63],
+    ]
     ct = 0.05
+    step_idx = 0
     while ct < total_dur - 0.8:
         if sil_start - 0.05 <= ct <= twist_t + 0.12:
-            ct += 0.35
+            ct += 0.32
             continue
-        add_pulse(score, ct, freq=112.0 if ct < twist_t else 128.0, amp=0.18)
-        ct += 0.50 if ct < twist_t else 0.42
+        chord = arp_chords[(step_idx // 4) % len(arp_chords)]
+        note = chord[step_idx % 4]
+        add_pluck(score, ct, freq=note, dur=0.72, amp=0.13, seed=step_idx + 1)
+        ct += 0.34 if ct < twist_t else 0.30
+        step_idx += 1
 
     for idx, sc in enumerate(scenes):
         if idx > 0:
-            add_whoosh(score, sc["scene_start"], 0.28, amp=0.22, seed=idx + 10)
-    add_static_burst(score, scenes[3]["scene_start"] + 0.25, dur=0.70, amp=0.13)
-    add_chime(score, twist_t, freq=587.33, amp=0.22)
-    add_chime(score, reveal_t, freq=783.99, amp=0.25)
+            add_whoosh(score, sc["scene_start"], 0.28, amp=0.19, seed=idx + 10)
+    add_static_burst(score, scenes[3]["scene_start"] + 0.25, dur=0.65, amp=0.11)
+    add_impact_boom(score, twist_t, freq=98.0, amp=0.22)
+    add_chime(score, twist_t, freq=587.33, amp=0.20)
+    add_impact_boom(score, reveal_t, freq=108.0, amp=0.24)
+    add_chime(score, reveal_t, freq=783.99, amp=0.22)
 
     fade_out = int(0.8 * SR)
     score[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
@@ -281,13 +321,16 @@ def main() -> None:
             duck[s0:s1] = 0.34
     duck = np.convolve(duck, np.ones(900, dtype=np.float32) / 900.0, mode="same")
 
-    master = np.clip(vo_track + score * duck, -0.95, 0.95)
-    pcm = (master * 32767.0).astype(np.int16)
+    master_L = np.clip(vo_left + score * duck, -0.95, 0.95)
+    master_R = np.clip(vo_right + score * duck, -0.95, 0.95)
+    stereo = np.empty((n_total, 2), dtype=np.int16)
+    stereo[:, 0] = (master_L * 32767.0).astype(np.int16)
+    stereo[:, 1] = (master_R * 32767.0).astype(np.int16)
     with wave.open(MASTER_WAV, "wb") as wf:
-        wf.setnchannels(1)
+        wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(SR)
-        wf.writeframes(pcm.tobytes())
+        wf.writeframes(stereo.tobytes())
 
     with open(TIMING_PATH, "w", encoding="utf-8") as f:
         json.dump({
