@@ -156,6 +156,33 @@ def add_pluck(buf: np.ndarray, t0: float, freq: float, dur: float = 0.70, amp: f
     buf[i0 : i0 + n_len] += amp * out * env
 
 
+def add_hat(buf: np.ndarray, t0: float, amp: float = 0.055, open_hat: bool = False, seed: int = 1):
+    rng = np.random.default_rng(seed)
+    dur = 0.14 if open_hat else 0.045
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), i0 + int(dur * SR))
+    if i1 <= i0:
+        return
+    lt = np.arange(i1 - i0, dtype=np.float32) / SR
+    noise = rng.normal(0.0, 1.0, i1 - i0).astype(np.float32)
+    # High-pass feel via first-order difference
+    hp = np.diff(noise, prepend=0.0)
+    env = np.exp(-lt * (22.0 if open_hat else 75.0))
+    buf[i0:i1] += amp * hp * env
+
+
+def add_snare(buf: np.ndarray, t0: float, amp: float = 0.13, seed: int = 2):
+    rng = np.random.default_rng(seed)
+    i0 = max(0, int(t0 * SR))
+    i1 = min(len(buf), i0 + int(0.18 * SR))
+    if i1 <= i0:
+        return
+    lt = np.arange(i1 - i0, dtype=np.float32) / SR
+    body = np.sin(2 * np.pi * (195.0 * np.exp(-lt * 18.0) + 120.0) * lt) * np.exp(-lt * 22.0)
+    snap = np.diff(rng.normal(0.0, 1.0, i1 - i0).astype(np.float32), prepend=0.0) * np.exp(-lt * 28.0)
+    buf[i0:i1] += amp * (0.55 * body + 0.45 * snap)
+
+
 def add_impact_boom(buf: np.ndarray, t0: float, freq: float = 96.0, amp: float = 0.24):
     """Reserved strictly for 1-2 climax/twist beats."""
     i0 = max(0, int(t0 * SR))
@@ -269,32 +296,55 @@ def main() -> None:
     sil_start = round(twist_t - 0.36, 3)
     reveal_t = round(scenes[5]["scene_end"] - 0.15, 3)
 
-    # Soft warm ambient pad (-24 dB) + organic Karplus-Strong plucked arpeggio
-    score = (
-        0.045 * np.sin(2 * np.pi * 110.00 * t)
-        + 0.032 * np.sin(2 * np.pi * 164.81 * t)
-        + 0.022 * np.sin(2 * np.pi * 220.00 * t)
-    ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * t))
-    score[int(max(0, sil_start) * SR) : int(twist_t * SR)] = 0.0
+    # Check for user-supplied trending track (assets/audio/bgm_viral.mp3 or .wav)
+    custom_bgm = None
+    for ext in ("bgm_viral.mp3", "bgm_viral.wav"):
+        cand = os.path.join(AUDIO_DIR, ext)
+        if os.path.exists(cand):
+            custom_bgm = cand
+            break
 
-    # Musical arpeggio progression (Am7 -> Fmaj7 -> Dm7 -> Em7)
-    arp_chords = [
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 329.63],
-        [146.83, 174.61, 220.00, 261.63],
-        [164.81, 196.00, 246.94, 329.63],
-    ]
-    ct = 0.05
-    step_idx = 0
-    while ct < total_dur - 0.8:
-        if sil_start - 0.05 <= ct <= twist_t + 0.12:
-            ct += 0.32
-            continue
-        chord = arp_chords[(step_idx // 4) % len(arp_chords)]
-        note = chord[step_idx % 4]
-        add_pluck(score, ct, freq=note, dur=0.72, amp=0.13, seed=step_idx + 1)
-        ct += 0.34 if ct < twist_t else 0.30
-        step_idx += 1
+    if custom_bgm:
+        bgm_wav = os.path.join(AUDIO_DIR, "_bgm_norm.wav")
+        subprocess.run(
+            ["ffmpeg", "-y", "-stream_loop", "-1", "-i", custom_bgm, "-t", str(total_dur), "-ar", str(SR), "-ac", "1", bgm_wav],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        score = read_wav_mono(bgm_wav)[:n_total] * 0.55
+    else:
+        # Built-in Insta-Style 108 BPM Synthwave / Lo-Fi Trap Beat (copyright-free)
+        score = (
+            0.040 * np.sin(2 * np.pi * 110.00 * t)
+            + 0.028 * np.sin(2 * np.pi * 164.81 * t)
+            + 0.020 * np.sin(2 * np.pi * 220.00 * t)
+        ) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * t))
+
+        arp_chords = [
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [146.83, 174.61, 220.00, 261.63],
+            [164.81, 196.00, 246.94, 329.63],
+        ]
+        beat_step = 60.0 / 108.0 / 2.0  # 8th-note grid @ 108 BPM (~0.278s)
+        ct = 0.05
+        step_idx = 0
+        while ct < total_dur - 0.8:
+            if sil_start - 0.04 <= ct <= twist_t + 0.08:
+                ct += beat_step
+                step_idx += 1
+                continue
+            chord = arp_chords[(step_idx // 8) % len(arp_chords)]
+            add_pluck(score, ct, freq=chord[step_idx % 4], dur=0.65, amp=0.11, seed=step_idx + 1)
+            # Crisp 8th-note hats + snare on beats 2 & 4 after twist or hook
+            add_hat(score, ct, amp=0.050, open_hat=(step_idx % 8 == 6), seed=step_idx + 100)
+            if step_idx % 4 == 2:
+                add_snare(score, ct, amp=0.11, seed=step_idx + 200)
+            if step_idx % 8 == 0 and ct >= twist_t:
+                add_impact_boom(score, ct, freq=82.0, amp=0.18)
+            ct += beat_step
+            step_idx += 1
+
+    score[int(max(0, sil_start) * SR) : int(twist_t * SR)] = 0.0
 
     for idx, sc in enumerate(scenes):
         if idx > 0:

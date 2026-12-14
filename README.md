@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 22 end-to-end `9:16` animated video projects, 27 open-source production skills, and reference assets.
+A collection of 22 end-to-end `9:16` animated video projects, 28 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -40,6 +40,7 @@ A collection of 22 end-to-end `9:16` animated video projects, 27 open-source pro
 | `thumbnail-hook-designer` | Custom skill | High-CTR 9:16 cover frames with rim-lit close-ups, 1:1 grid crop & 3-word hooks |
 | `shorts-seo-packager` | Custom skill | Viral title variants, hook descriptions, pinned comment prompts & targeted hashtags |
 | `expressive-character-voices` | Custom skill | Open-source GitHub voice engines (Chatterbox, Kokoro, F5-TTS, Hinglish-TTS) & organic BGM |
+| `viral-bgm-beat-sync` | Custom skill | Storyline-matched Insta viral BGM, custom `bgm_viral.mp3` ducking & modern beat drops |
 
 ## Projects Index (`projects/`)
 
