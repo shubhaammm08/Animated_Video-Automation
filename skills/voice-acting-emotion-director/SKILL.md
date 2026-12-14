@@ -18,10 +18,14 @@ Split scripts into **emotional beats** and synthesize each beat separately with 
 
 ---
 
-## 2. Dual-Speaker & Interactive Pacing
-- **Distinct Timbres**: Pair contrasting voices (e.g., deep male `hi-IN-MadhurNeural` or `en-US-AndrewNeural` vs. warm female `hi-IN-SwaraNeural` or bright `en-US-AvaNeural`).
-- **Tight Turn-Taking**: Use `0.12s–0.20s` gaps between rapid back-and-forth dialogue (never `0.8s+` dead air).
-- **Pre-Climax Breath**: Always insert a `0.35s–0.45s` pause + music silence drop immediately before the climax line.
+## 2. Micro-Chunked Real-Speech Synthesis & Character Vocal EQ
+Never synthesize an entire emotional speech as one flat TTS call. Instead:
+1. **Split into Micro-Phrases**: Break lines into `2–6` word emotional beats (e.g., `"रुको पवनपुत्र!"` `[0.10s]` `"भूल गए?"` `[0.12s]` `"जागो!"`) with per-phrase `rate`, `pitch`, and `+1.5 to +2.5 dB` climax emphasis.
+2. **Distinct Character EQ Profiles** (even when sharing a base neural voice):
+   - **Narrator**: Warm chest (`180Hz +3.2dB`) + subtle hall reverb (`aecho=0.8:0.88:35:0.15`).
+   - **Young Hero / Devotee**: Tighter `highpass=95`, brighter presence (`2800Hz +3.0dB`), minimal room echo.
+   - **Elder / Commander**: Deep chest (`135Hz +4.5dB`), softened highs (`3800Hz -2.0dB`), commanding rate (`-9%`).
+3. **Tight Turn-Taking**: Use `0.10s–0.18s` gaps between opposing speakers so dialogue feels reactive and alive.
 
 ---
 
