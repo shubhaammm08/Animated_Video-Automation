@@ -28,8 +28,13 @@ Match the Instagram song pick to the video's emotional arc:
 - **Devotion / Sorrow**: *Namo Namo*, *Kun Faya Kun (Instrumental)*, *Flute Krishna Theme*
 - **Motivation / Triumph**: *Lakshya Title Track*, *Zinda*, *Kar Har Maidaan Fateh*
 
-### Optional Local BGM Override (`bgm_viral.mp3`)
-If you prefer baking a local track directly into the MP4, place it at `assets/audio/bgm_viral.mp3` (or `.wav`) and `generate_audio.py` will auto-loop, duck under speech, and align the silence drop to `twist_t`.
+### Optional Local / Auto-Fetched Royalty-Free Song (`bgm_viral.mp3`)
+To bake an **actual Indian song/instrumental** directly into the MP4:
+- Place any track at `assets/audio/bgm_viral.mp3` (or `.wav`), **or** fetch a No-Copyright / Creator-Safe Indian track via `yt-dlp`:
+  ```bash
+  python -m yt_dlp "ytsearch1:no copyright indian lofi background music instrumental" -x --audio-format mp3 -o "assets/audio/bgm_viral.%(ext)s" --no-playlist
+  ```
+- `generate_audio.py` automatically trims/loops `bgm_viral.mp3`, ducks it under speech (`0.34` gain), and aligns the silence drop to `twist_t` / `impact_t`.
 
 ---
 
