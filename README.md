@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 19 end-to-end `9:16` animated video projects, 12 open-source production skills, and reference assets.
+A collection of 20 end-to-end `9:16` animated video projects, 12 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -49,3 +49,4 @@ A collection of 19 end-to-end `9:16` animated video projects, 12 open-source pro
 | 17 | `projects/17-ai-self-attention-explained` | AI Self-Attention Explained (Dog & Ball Example) | Hindi + Gold/White Pop | 37.3s | 1080×1920 @ 30fps | `renders/final/self-attention-explained-9x16.mp4` |
 | 18 | `projects/18-transformer-20s-challenge` | Full Transformer Pipeline (Interactive Teacher + 3s Viewer Quiz) | English + Gold/White Pop | 29.3s | 1080×1920 @ 30fps | `renders/final/transformer-20s-9x16.mp4` |
 | 19 | `projects/19-ganesha-mahabharata-tholu` | Tholu Bommalata Ganesha & Mahabharata (Perforated Leather Rig) | Hindi + Gold/White Pop | 30.9s | 1080×1920 @ 30fps | `renders/final/ganesha-mahabharata-tholu-9x16.mp4` |
+| 20 | `projects/20-narasimha-mythology-retold` | `@MythologyRetold-x8r` Faceted Vector + Split-Tone Lighting | Hindi (Clean + `.srt`) | 40.8s | 1080×1920 @ 30fps | `renders/final/narasimha-mythology-retold-9x16.mp4` |
