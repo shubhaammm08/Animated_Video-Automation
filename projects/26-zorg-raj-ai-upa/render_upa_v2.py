@@ -1,12 +1,13 @@
 """
-Mid-Century UPA / Pink Panther Flat Minimalism Renderer for Project 26 (Zorg-7 & Raj):
-- Concept 3 from educational-character-bible:
-  * 4-color retro paper-cutout palette (Warm Cream, Olive Green, Mustard Yellow, Charcoal)
-  * Zorg-7: Mint-green alien, antennae poking through brown fedora, giant fake handlebar
-    mustache, oversized trench coat, rigid triangle body, wooden clipboard
-  * Raj: Tan skin, sharp geometric pompadour, leather jacket, steaming takeaway coffee cup,
-    smug half-closed eyes
-- Strict active-speaker lip-sync (speaker-lip-sync-director) + lossless PNG pipe
+100% Open-Source Upgraded UPA Renderer for Project 26 (Zorg-7 & Raj):
+- Active-Speaker Spotlight (Ping-Pong Focus):
+  * LEFT (Zorg): scale=1.06, opacity=1.0, dy=-4px; Raj: scale=0.95, opacity=0.72
+  * RIGHT (Raj): scale=1.06, opacity=1.0, dy=-4px; Zorg: scale=0.95, opacity=0.72
+  * NARRATOR: both scale=1.0, opacity=0.92; Top Chalkboard pulses scale=1.03
+- 3-State Mouth Swap from librosa rms_norm (<0.06 closed, <0.24 half, >=0.24 open)
+- Secondary Motion: Zorg antennae bob (+-5 deg) & shock eyes; Raj coffee tilt & smug brows
+- Word-Synced Hinglish Karaoke Subtitles at Y=1480px (strictly above Y=1660px safe zone)
+  in 4-word chunks with #FFE600 active-word highlight against #FFFFFF.
 """
 import argparse
 import json
@@ -33,32 +34,32 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EDE0; }
   svg { width: 1080px; height: 1920px; display: block; }
   .cap-text {
-    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-family: 'Montserrat', 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-weight: 900;
-    font-size: 62px;
+    font-size: 56px;
     text-anchor: middle;
     paint-order: stroke fill;
-    stroke: #1E2022;
-    stroke-width: 14px;
+    stroke: #000000;
+    stroke-width: 12px;
     stroke-linejoin: round;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
   .upa-title {
-    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-family: 'Montserrat', 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-weight: 900;
     font-size: 36px;
     text-anchor: middle;
     fill: #1E2022;
   }
   .upa-body {
-    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-family: 'Montserrat', 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-weight: 800;
     font-size: 34px;
     text-anchor: middle;
     fill: #F4EDE0;
   }
   .cover-title {
-    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-family: 'Montserrat', 'Poppins', 'Segoe UI', Arial, sans-serif;
     font-weight: 900;
     font-size: 86px;
     text-anchor: middle;
@@ -71,20 +72,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="10" dy="12" stdDeviation="0" flood-color="#1E2022" flood-opacity="0.18"/>
-    </filter>
-  </defs>
-
-  <!-- Mid-Century UPA Paper Cutout Background -->
   <g id="bgLayer">
     <rect width="1080" height="1920" fill="#F4EDE0"/>
-    <!-- Minimal Geometric Mid-Century Shapes -->
-    <rect x="-40" y="210" width="520" height="1220" fill="#EAE0CC"/>
-    <circle cx="820" cy="480" r="240" fill="#E0A526" opacity="0.24"/>
-    <rect x="0" y="1380" width="1080" height="540" fill="#4E6E44" opacity="0.16"/>
-    <rect x="0" y="1480" width="1080" height="440" fill="#1E2022"/>
+    <rect x="-40" y="170" width="520" height="1230" fill="#EAE0CC"/>
+    <circle cx="820" cy="460" r="240" fill="#E0A526" opacity="0.24"/>
+    <rect x="0" y="1350" width="1080" height="570" fill="#4E6E44" opacity="0.16"/>
+    <!-- Bottom Safe-Zone Dark Contrast Band (Y=1410..1920) -->
+    <rect x="0" y="1400" width="1080" height="520" fill="#1E2022"/>
   </g>
 
   <g id="camWorld">
@@ -106,17 +100,29 @@ function el(tag, attrs, parent) {
   return n;
 }
 
+function drawMouth3State(parent, cx, cy, mouthState, fillCol) {
+  if (mouthState === 0) {
+    el("line", {x1: cx - 12, y1: cy, x2: cx + 12, y2: cy, stroke: fillCol, "stroke-width": 4.5, "stroke-linecap": "round"}, parent);
+  } else if (mouthState === 1) {
+    el("ellipse", {cx, cy, rx: 14, ry: 7, fill: fillCol}, parent);
+  } else {
+    el("ellipse", {cx, cy, rx: 16, ry: 13, fill: fillCol}, parent);
+    el("ellipse", {cx, cy: cy + 5, rx: 9, ry: 5, fill: "#D9534F"}, parent);
+  }
+}
+
 function drawZorg(opts) {
-  // Mint-green alien, brown fedora with 2 antennae poking through, fake mustache, trench coat, clipboard
-  const g = el("g", {transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`});
+  const g = el("g", {
+    transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`,
+    opacity: opts.opacity
+  });
   // Rigid Triangle Trench Coat
   el("polygon", {points: "-125,270 -55,-20 55,-20 125,270", fill: "#C4A77D"}, g);
-  // Coat Lapels & Buttons
   el("polygon", {points: "-55,-20 0,68 55,-20 35,-20 0,32 -35,-20", fill: "#A3855C"}, g);
   el("circle", {cx: 0, cy: 105, r: 7, fill: "#4E6E44"}, g);
   el("circle", {cx: 0, cy: 155, r: 7, fill: "#4E6E44"}, g);
 
-  // Wooden Clipboard on Left Hand
+  // Wooden Clipboard
   const clipRot = opts.writing ? Math.sin((opts.t || 0) * 14) * 6 : 0;
   const clipG = el("g", {transform: `translate(96, 85) rotate(${clipRot})`}, g);
   el("rect", {x: -36, y: -55, width: 72, height: 96, rx: 6, fill: "#8D5B34"}, clipG);
@@ -125,94 +131,97 @@ function drawZorg(opts) {
   el("line", {x1: -18, y1: -22, x2: 18, y2: -22, stroke: "#4E6E44", "stroke-width": 4}, clipG);
   el("line", {x1: -18, y1: -4, x2: 12, y2: -4, stroke: "#1E2022", "stroke-width": 4}, clipG);
 
-  // Mint-Green Alien Head (angular geometric)
+  // Mint-Green Alien Head
   el("rect", {x: -22, y: -68, width: 44, height: 54, fill: "#74C69D"}, g);
   el("polygon", {points: "-54,-180 54,-180 42,-66 -42,-66", fill: "#74C69D"}, g);
-  // Subtle Flat Paper Shadow on Right Half
   el("polygon", {points: "0,-180 54,-180 42,-66 0,-66", fill: "#1E2022", opacity: 0.14}, g);
 
-  // Eyes (wide literal alien eyes)
+  // Eyes (shocked wide eyes when eyesShock=true)
   const b = opts.blink;
-  el("ellipse", {cx: -22, cy: -136, rx: 14, ry: 14 * b, fill: "#F4EDE0"}, g);
-  el("ellipse", {cx: 22, cy: -136, rx: 14, ry: 14 * b, fill: "#F4EDE0"}, g);
-  el("circle", {cx: -20, cy: -136, r: 6 * b, fill: "#1E2022"}, g);
-  el("circle", {cx: 20, cy: -136, r: 6 * b, fill: "#1E2022"}, g);
+  const eyeR = opts.eyesShock ? 17 : 14;
+  el("ellipse", {cx: -22, cy: -136, rx: eyeR, ry: eyeR * b, fill: "#F4EDE0"}, g);
+  el("ellipse", {cx: 22, cy: -136, rx: eyeR, ry: eyeR * b, fill: "#F4EDE0"}, g);
+  el("circle", {cx: -20, cy: -136, r: (opts.eyesShock ? 4.5 : 6) * b, fill: "#1E2022"}, g);
+  el("circle", {cx: 20, cy: -136, r: (opts.eyesShock ? 4.5 : 6) * b, fill: "#1E2022"}, g);
 
   // Giant Fake Handlebar Mustache
   el("path", {d: "M0,-104 Q-26,-116 -44,-92 Q-24,-84 0,-96 Q24,-84 44,-92 Q26,-116 0,-104 Z", fill: "#2B2118"}, g);
 
-  // Mouth (below mustache)
-  const mh = 3 + opts.mouthOpen * 16;
-  el("ellipse", {cx: 0, cy: -80, rx: 14, ry: mh * 0.6, fill: "#1E2022"}, g);
+  // 3-State Mouth
+  drawMouth3State(g, 0, -78, opts.mouthState, "#1E2022");
 
-  // 2 Antennae poking straight through Brown Detective Fedora!
-  el("line", {x1: -22, y1: -225, x2: -32, y2: -285, stroke: "#74C69D", "stroke-width": 7, "stroke-linecap": "round"}, g);
-  el("circle", {cx: -32, cy: -288, r: 10, fill: "#E0A526"}, g);
-  el("line", {x1: 22, y1: -225, x2: 32, y2: -285, stroke: "#74C69D", "stroke-width": 7, "stroke-linecap": "round"}, g);
-  el("circle", {cx: 32, cy: -288, r: 10, fill: "#E0A526"}, g);
+  // Antennae bobbing (+-5 deg) during active speech
+  const antBob = opts.mouthState > 0 ? Math.sin((opts.t || 0) * 18) * 5 : 0;
+  const antG = el("g", {transform: `translate(0,-225) rotate(${antBob}) translate(0,225)`}, g);
+  el("line", {x1: -22, y1: -225, x2: -32, y2: -285, stroke: "#74C69D", "stroke-width": 7, "stroke-linecap": "round"}, antG);
+  el("circle", {cx: -32, cy: -288, r: 10, fill: "#E0A526"}, antG);
+  el("line", {x1: 22, y1: -225, x2: 32, y2: -285, stroke: "#74C69D", "stroke-width": 7, "stroke-linecap": "round"}, antG);
+  el("circle", {cx: 32, cy: -288, r: 10, fill: "#E0A526"}, antG);
 
   // Brown Detective Fedora
   el("polygon", {points: "-48,-178 -34,-236 34,-236 48,-178", fill: "#6B4423"}, g);
   el("rect", {x: -74, y: -182, width: 148, height: 14, rx: 6, fill: "#523218"}, g);
   el("rect", {x: -46, y: -194, width: 92, height: 12, fill: "#E0A526"}, g);
-
   return g;
 }
 
 function drawRaj(opts) {
-  // Tan-skinned guy, sharp geometric pompadour, charcoal leather jacket over mustard tee, steaming coffee cup, smug eyes
-  const g = el("g", {transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`});
-  // Charcoal Leather Jacket + Mustard Graphic Tee
+  const g = el("g", {
+    transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`,
+    opacity: opts.opacity
+  });
   el("polygon", {points: "-115,270 -88,-18 88,-18 115,270", fill: "#1E2022"}, g);
   el("polygon", {points: "-38,-18 38,-18 26,270 -26,270", fill: "#E0A526"}, g);
-  // Graphic Tee Geometric Circle
   el("circle", {cx: 0, cy: 95, r: 22, fill: "#4E6E44"}, g);
 
-  // Steaming Takeaway Coffee Cup in Left Hand
-  const cupG = el("g", {transform: `translate(-105, 85) rotate(${opts.gestAngle || 0})`}, g);
+  // Coffee cup tilt (4 deg every 3.5s)
+  const cupTilt = ((opts.t || 0) % 3.5 < 0.6) ? 4 : -2;
+  const cupG = el("g", {transform: `translate(-105, 85) rotate(${(opts.gestAngle || 0) + cupTilt})`}, g);
   el("polygon", {points: "-24,-34 24,-34 18,36 -18,36", fill: "#F4EDE0"}, cupG);
   el("rect", {x: -22, y: -12, width: 44, height: 22, fill: "#4E6E44"}, cupG);
   el("rect", {x: -27, y: -42, width: 54, height: 10, rx: 4, fill: "#1E2022"}, cupG);
   const stY = Math.sin((opts.t || 0) * 3) * 6;
   el("path", {d: `M-8,-52 Q-14,-72 -6,-88 M8,-52 Q14,-72 6,-88`, fill: "none", stroke: "#4E6E44", "stroke-width": 4, "stroke-opacity": 0.45, transform: `translate(0,${stY})`}, cupG);
 
-  // Tan Neck + Angular Face
   el("rect", {x: -22, y: -66, width: 44, height: 52, fill: "#C88A5E"}, g);
   el("polygon", {points: "-52,-182 52,-182 44,-64 -44,-64", fill: "#C88A5E"}, g);
   el("polygon", {points: "0,-182 52,-182 44,-64 0,-64", fill: "#1E2022", opacity: 0.14}, g);
 
-  // Sharp Geometric Pompadour Hair
   el("polygon", {points: "-56,-172 -62,-248 48,-262 64,-186 48,-168 -48,-168", fill: "#1E2022"}, g);
 
-  // Smug Half-Closed Eyes
+  // Smug Half-Closed Eyes + Smug Eyebrows
   const b = opts.blink;
   el("rect", {x: -36, y: -140, width: 26, height: 12 * b, rx: 4, fill: "#F4EDE0"}, g);
   el("rect", {x: 10, y: -140, width: 26, height: 12 * b, rx: 4, fill: "#F4EDE0"}, g);
   el("circle", {cx: -23, cy: -134, r: 5 * b, fill: "#1E2022"}, g);
   el("circle", {cx: 23, cy: -134, r: 5 * b, fill: "#1E2022"}, g);
-  // Half-closed smug eyelids
   el("rect", {x: -38, y: -145, width: 30, height: 9, fill: "#C88A5E"}, g);
   el("rect", {x: 8, y: -145, width: 30, height: 9, fill: "#C88A5E"}, g);
-
-  // Smug Smirk or Active Mouth
-  const mh = 3 + opts.mouthOpen * 16;
-  if (opts.mouthOpen < 0.05) {
-    el("path", {d: "M-16,-92 Q4,-84 22,-98", fill: "none", stroke: "#1E2022", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
-  } else {
-    el("ellipse", {cx: 0, cy: -92, rx: 15, ry: mh * 0.6, fill: "#1E2022"}, g);
+  if (opts.smugBrows) {
+    el("line", {x1: -38, y1: -152, x2: -10, y2: -158, stroke: "#1E2022", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
+    el("line", {x1: 10, y1: -158, x2: 38, y2: -152, stroke: "#1E2022", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
   }
+
+  // 3-State Mouth
+  drawMouth3State(g, 0, -90, opts.mouthState, "#1E2022");
   return g;
 }
 
-function drawUPABoard(parent, topLabel, mainTxt, accentCol) {
-  const g = el("g", {}, parent);
-  el("rect", {x: 140, y: 245, width: 800, height: 320, rx: 14, fill: "#E0A526"}, g);
-  el("rect", {x: 162, y: 267, width: 756, height: 276, rx: 10, fill: "#1E2022"}, g);
-  el("rect", {x: 220, y: 220, width: 640, height: 54, rx: 10, fill: accentCol}, g);
-  const tt = el("text", {x: 540, y: 259, class: "upa-title"}, g);
+function drawUPABoard(parent, topLabel, mainTxt, accentCol, boardScale) {
+  const g = el("g", {transform: `translate(540, 360) scale(${boardScale}) translate(-540, -360)`}, parent);
+  el("rect", {x: 140, y: 205, width: 800, height: 310, rx: 14, fill: "#E0A526"}, g);
+  el("rect", {x: 162, y: 227, width: 756, height: 266, rx: 10, fill: "#1E2022"}, g);
+  el("rect", {x: 220, y: 180, width: 640, height: 54, rx: 10, fill: accentCol}, g);
+  const tt = el("text", {x: 540, y: 219, class: "upa-title"}, g);
   tt.textContent = topLabel;
-  const mt = el("text", {x: 540, y: 420, class: "upa-body", style: "font-size:44px;"}, g);
+  const mt = el("text", {x: 540, y: 380, class: "upa-body", style: "font-size:42px;"}, g);
   mt.textContent = mainTxt;
+}
+
+function rmsToMouthState(rmsVal) {
+  if (rmsVal < 0.06) return 0;
+  if (rmsVal < 0.24) return 1;
+  return 2;
 }
 
 window.renderFrame = function(state) {
@@ -222,85 +231,78 @@ window.renderFrame = function(state) {
 
   const diagLayer = document.getElementById("diagramLayer");
   const charLayer = document.getElementById("charLayer");
-  const vfxLayer = document.getElementById("vfxLayer");
   const capLayer = document.getElementById("captionLayer");
-  const camWorld = document.getElementById("camWorld");
   const hitFlash = document.getElementById("hitFlash");
 
   diagLayer.innerHTML = "";
   charLayer.innerHTML = "";
-  vfxLayer.innerHTML = "";
   capLayer.innerHTML = "";
 
   const bMod = t % 3.0;
   const blink = (bMod > 2.86) ? Math.max(0.10, Math.abs(bMod - 2.93) / 0.07) : 1.0;
 
-  // Strict Active-Speaker Lip-Sync Gating (speaker-lip-sync-director)
-  const zorgMouth = (state.activeSpeaker === "zorg") ? state.rms : 0.0;
-  const rajMouth = (state.activeSpeaker === "raj") ? state.rms : 0.0;
-  const breath = Math.sin(t * 2.4) * 2.5;
+  // Active-Speaker Spotlight (Ping-Pong Focus)
+  const spk = state.activeSpeaker;
+  let zorgScale = 1.0, zorgOp = 0.92, zorgDy = 0;
+  let rajScale = 1.0, rajOp = 0.92, rajDy = 0;
+  let boardScale = 1.0;
 
-  let camScale = 1.0, camX = 0, camY = 0, camRot = 0;
-
-  if (state.isCover) {
-    drawUPABoard(diagLayer, "HOW AI WORKS?!", "TINY ENGINEERS? ☕", "#74C69D");
-    charLayer.appendChild(drawZorg({x: 300, y: 1080, scale: 1.15, mouthOpen: 0.0, blink: 1.0, writing: false, t: 1}));
-    charLayer.appendChild(drawRaj({x: 780, y: 1080, scale: 1.15, mouthOpen: 0.0, blink: 1.0, gestAngle: -10, t: 1}));
-    const t1 = el("text", {x: 540, y: 160, class: "cover-title", fill: "#E0A526"}, capLayer);
-    t1.textContent = "ALIEN VS RAJ!";
-  } else if (state.sceneRole === "hook") {
-    camScale = 1.04 + 0.05 * Math.min(1, t / 3.0);
-    drawUPABoard(diagLayer, "EARTH REPORT #404", "HOW DOES AI WORK?", "#74C69D");
-    charLayer.appendChild(drawZorg({x: 295, y: 1090 + breath, scale: 1.08, mouthOpen: zorgMouth, blink, writing: true, t}));
-    charLayer.appendChild(drawRaj({x: 785, y: 1090 - breath, scale: 1.08, mouthOpen: rajMouth, blink, gestAngle: 0, t}));
-  } else if (state.sceneRole === "raj_bluff") {
-    camScale = 1.08;
-    camRot = -1.2;
-    drawUPABoard(diagLayer, "RAJ'S THEORY:", "1000 TINY ENGINEERS!", "#E0A526");
-    charLayer.appendChild(drawZorg({x: 280, y: 1100 + breath, scale: 1.0, mouthOpen: zorgMouth, blink, writing: false, t}));
-    charLayer.appendChild(drawRaj({x: 760, y: 1075 - breath, scale: 1.14, mouthOpen: rajMouth, blink, gestAngle: -18, t}));
-  } else if (state.sceneRole === "zorg_literal") {
-    camScale = 1.08;
-    camRot = 1.2;
-    drawUPABoard(diagLayer, "ALIEN SCANNER:", "[TOKENS] + [MATH]", "#74C69D");
-    charLayer.appendChild(drawZorg({x: 320, y: 1075 + breath, scale: 1.14, mouthOpen: zorgMouth, blink, writing: true, t}));
-    charLayer.appendChild(drawRaj({x: 790, y: 1100 - breath, scale: 1.0, mouthOpen: rajMouth, blink, gestAngle: 5, t}));
-  } else if (state.sceneRole === "raj_confident") {
-    camScale = 1.05;
-    drawUPABoard(diagLayer, "NEXT-WORD PROBABILITY", "blue (78%) | clear (14%)", "#E0A526");
-    charLayer.appendChild(drawZorg({x: 295, y: 1090 + breath, scale: 1.04, mouthOpen: zorgMouth, blink, writing: false, t}));
-    charLayer.appendChild(drawRaj({x: 775, y: 1080 - breath, scale: 1.12, mouthOpen: rajMouth, blink, gestAngle: -15, t}));
-  } else if (state.sceneRole === "climax_reveal") {
-    const p = Math.min(1, Math.max(0, dtRev / 2.5));
-    camScale = 1.12 - 0.08 * p;
-    drawUPABoard(diagLayer, "THE TRUTH:", "NO BRAIN — JUST PATTERNS!", "#74C69D");
-    charLayer.appendChild(drawZorg({x: 295, y: 1090 + breath, scale: 1.08, mouthOpen: zorgMouth, blink, writing: true, t}));
-    charLayer.appendChild(drawRaj({x: 785, y: 1090 - breath, scale: 1.08, mouthOpen: rajMouth, blink, gestAngle: 0, t}));
+  if (spk === "zorg") {
+    zorgScale = 1.06; zorgOp = 1.0; zorgDy = -4;
+    rajScale = 0.95; rajOp = 0.72; rajDy = 0;
+  } else if (spk === "raj") {
+    rajScale = 1.06; rajOp = 1.0; rajDy = -4;
+    zorgScale = 0.95; zorgOp = 0.72; zorgDy = 0;
   } else {
-    camScale = 1.0;
-    drawUPABoard(diagLayer, "EARTH LOGBOOK:", "CONFIDENCE: 100%!", "#E0A526");
-    charLayer.appendChild(drawZorg({x: 295, y: 1090 + breath, scale: 1.10, mouthOpen: zorgMouth, blink, writing: true, t}));
-    charLayer.appendChild(drawRaj({x: 785, y: 1090 - breath, scale: 1.06, mouthOpen: rajMouth, blink, gestAngle: -8, t}));
+    boardScale = 1.0 + 0.03 * Math.abs(Math.sin(t * 2.5));
   }
 
-  if (!state.isCover && dtRev >= 0 && dtRev < 0.70) {
-    hitFlash.setAttribute("opacity", dtRev < 0.075 ? "0.58" : "0");
-    const amp = 24 * Math.exp(-8.0 * dtRev);
-    camX += amp * Math.sin(42 * dtRev);
-    camY += amp * Math.cos(53 * dtRev) * 0.7;
+  // 3-State Mouth Swap gated strictly to activeSpeaker
+  const mState = rmsToMouthState(state.rms);
+  const zorgMouth = (spk === "zorg") ? mState : 0;
+  const rajMouth = (spk === "raj") ? mState : 0;
+  const breath = Math.sin(t * 2.4) * 2.0;
+
+  if (state.isCover) {
+    drawUPABoard(diagLayer, "HOW AI WORKS?!", "TINY ENGINEERS? ☕", "#74C69D", 1.0);
+    charLayer.appendChild(drawZorg({x: 295, y: 1020, scale: 1.08, opacity: 1.0, mouthState: 0, blink: 1.0, writing: false, eyesShock: true, t: 1}));
+    charLayer.appendChild(drawRaj({x: 785, y: 1020, scale: 1.08, opacity: 1.0, mouthState: 0, blink: 1.0, gestAngle: -10, smugBrows: true, t: 1}));
+    const t1 = el("text", {x: 540, y: 140, class: "cover-title", fill: "#E0A526"}, capLayer);
+    t1.textContent = "ALIEN VS RAJ!";
+  } else {
+    let topL = "EARTH REPORT #404", mainT = "HOW DOES AI WORK?", acc = "#74C69D";
+    if (state.sceneRole === "raj_bluff") { topL = "RAJ'S THEORY:"; mainT = "1000 TINY ENGINEERS!"; acc = "#E0A526"; }
+    else if (state.sceneRole === "zorg_literal") { topL = "ALIEN SCANNER:"; mainT = "[TOKENS] + [MATH]"; acc = "#74C69D"; }
+    else if (state.sceneRole === "raj_confident") { topL = "NEXT-WORD PROBABILITY"; mainT = "blue (78%) | clear (14%)"; acc = "#E0A526"; }
+    else if (state.sceneRole === "climax_reveal") { topL = "THE TRUTH:"; mainT = "NO BRAIN — JUST PATTERNS!"; acc = "#74C69D"; }
+    else if (state.sceneRole === "finale") { topL = "EARTH LOGBOOK:"; mainT = "CONFIDENCE: 100%!"; acc = "#E0A526"; }
+
+    drawUPABoard(diagLayer, topL, mainT, acc, boardScale);
+    charLayer.appendChild(drawZorg({
+      x: 295, y: 1020 + zorgDy + breath, scale: zorgScale, opacity: zorgOp,
+      mouthState: zorgMouth, blink, writing: (spk === "zorg" || state.sceneRole === "finale"),
+      eyesShock: (state.sceneRole === "zorg_literal"), t
+    }));
+    charLayer.appendChild(drawRaj({
+      x: 785, y: 1020 + rajDy - breath, scale: rajScale, opacity: rajOp,
+      mouthState: rajMouth, blink, gestAngle: (spk === "raj" ? -14 : 0),
+      smugBrows: (state.sceneRole === "raj_bluff" || state.sceneRole === "raj_confident"), t
+    }));
+  }
+
+  if (!state.isCover && dtRev >= 0 && dtRev < 0.14) {
+    hitFlash.setAttribute("opacity", dtRev < 0.07 ? "0.52" : "0");
   } else {
     hitFlash.setAttribute("opacity", "0");
   }
 
-  camWorld.setAttribute("transform", `translate(540, 960) rotate(${camRot}) scale(${camScale}) translate(${-540 + camX}, ${-960 + camY})`);
-
+  // Word-Synced Hinglish Karaoke Subtitles at Y=1480px (4-word chunks, #FFE600 active word)
   if (!state.isCover && state.captionWords && state.captionWords.length > 0) {
-    const chunkAge = Math.max(0, t - state.chunkStart);
-    const popScale = chunkAge < 0.12 ? (0.85 + 0.22 * Math.sin((chunkAge / 0.12) * Math.PI * 0.7)) : 1.0;
-    const cg = el("g", {transform: `translate(540, 1650) scale(${popScale}) translate(-540, -1650)`}, capLayer);
-    const txt = el("text", {x: 540, y: 1650, class: "cap-text"}, cg);
+    const cg = el("g", {}, capLayer);
+    const txt = el("text", {x: 540, y: 1510, class: "cap-text"}, cg);
     state.captionWords.forEach((w, idx) => {
-      const sp = el("tspan", {fill: w.is_power ? "#E0A526" : "#F4EDE0"}, txt);
+      const isSpoken = (t >= w.start && t <= w.end);
+      const sp = el("tspan", {fill: isSpoken ? "#FFE600" : "#FFFFFF"}, txt);
       sp.textContent = (idx > 0 ? " " : "") + w.word;
     });
   }
@@ -315,10 +317,10 @@ def get_chunk_for_time(scenes, t):
     for sc in scenes:
         if sc["scene_start"] <= t <= sc["scene_end"]:
             words = sc["words"]
-            for i in range(0, len(words), 3):
-                chunk = words[i : i + 3]
+            for i in range(0, len(words), 4):
+                chunk = words[i : i + 4]
                 c_start = chunk[0]["start"]
-                c_end = chunk[-1]["end"] + 0.15
+                c_end = chunk[-1]["end"] + 0.16
                 if c_start <= t <= c_end:
                     return sc, chunk, c_start
             return sc, [], t
@@ -366,18 +368,18 @@ def main():
 
         if args.qa_only:
             qa_times = [
-                round(scenes[0]["scene_start"] + 1.0, 2),
-                round(scenes[0]["scene_end"] - 0.8, 2),
-                round(scenes[1]["scene_start"] + 1.2, 2),
-                round(scenes[1]["scene_end"] - 0.8, 2),
-                round(scenes[2]["scene_start"] + 1.2, 2),
-                round(scenes[2]["scene_end"] - 0.8, 2),
-                round(scenes[3]["scene_start"] + 1.2, 2),
-                round(scenes[3]["scene_end"] - 0.8, 2),
+                round(scenes[0]["scene_start"] + 0.8, 2),
+                round(scenes[0]["scene_end"] - 0.5, 2),
+                round(scenes[1]["scene_start"] + 0.7, 2),
+                round(scenes[1]["scene_end"] - 0.5, 2),
+                round(scenes[2]["scene_start"] + 0.7, 2),
+                round(scenes[2]["scene_end"] - 0.5, 2),
+                round(scenes[3]["scene_start"] + 0.7, 2),
+                round(scenes[3]["scene_end"] - 0.5, 2),
                 round(reveal_t + 0.02, 2),
-                round(scenes[4]["scene_end"] - 0.8, 2),
-                round(scenes[5]["scene_start"] + 1.2, 2),
-                round(scenes[5]["scene_end"] - 1.0, 2),
+                round(scenes[4]["scene_end"] - 0.5, 2),
+                round(scenes[5]["scene_start"] + 0.8, 2),
+                round(scenes[5]["scene_end"] - 1.1, 2),
             ]
             tmp_frames = []
             for idx, qt in enumerate(qa_times):
@@ -414,7 +416,6 @@ def main():
             "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
             "-i", timing["master_wav"],
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-g", "15", "-bf", "0", "-preset", "medium", "-crf", "16",
-            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "192k", "-shortest",
             FINAL_MP4,
         ]
