@@ -1,0 +1,132 @@
+{
+  "title": "Shri Krishna & Shishupala — The 100 Sins Promise",
+  "genre": "mythology",
+  "has_dialogue": true,
+  "hook_candidates": [
+    {"type": "paradox", "text": "गालियाँ गिनते-गिनते श्रीकृष्ण मुस्कुराते रहे... पर सौवीं गाली पर क्या हुआ?!", "score": 10},
+    {"type": "in_media_res", "text": "भरी सभा में शिशुपाल ने श्रीकृष्ण को निन्यानवे बार ललकारा!", "score": 8},
+    {"type": "contrarian", "text": "श्रीकृष्ण चुप डर से नहीं... एक माँ को दिए वचन की वजह से थे!", "score": 9}
+  ],
+  "selected_hook": "paradox",
+  "open_loops": [
+    {"id": 1, "opened_scene": 1, "resolved_scene": 5, "question": "Why did Krishna smile through 99 insults—and what happened on the 100th?"},
+    {"id": 2, "opened_scene": 2, "resolved_scene": 3, "question": "What sacred promise did Krishna make to Shishupala's mother?"}
+  ],
+  "climax_silence_drop_scene": 5,
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "speaker": "narrator",
+      "emotion": "Curiosity",
+      "phrases": [
+        {
+          "text": "गालियाँ गिनते-गिनते श्रीकृष्ण मुस्कुराते रहे...",
+          "words": ["GAALIYAN", "GINTE", "KRISHNA", "MUSKURATE", "RAHE..."],
+          "power": ["KRISHNA", "MUSKURATE"],
+          "rate": "-3%", "pitch": "-2Hz", "gain": 1.0, "gap": 0.14
+        },
+        {
+          "text": "पर सौवीं गाली पर क्या हुआ?!",
+          "words": ["PAR", "SAUVI", "GAALI", "PAR", "KYA", "HUA?!"],
+          "power": ["SAUVI", "KYA", "HUA?!"],
+          "rate": "-4%", "pitch": "-3Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "sabha_insult",
+      "speaker": "shishupala",
+      "emotion": "Confrontation",
+      "phrases": [
+        {
+          "text": "अरे ग्वाले! तू किस अधिकार से यहाँ बैठा है?!",
+          "words": ["ARE", "GWALE!", "TU", "YAHAN", "KYUN", "BAITHA", "HAI?!"],
+          "power": ["GWALE!", "BAITHA"],
+          "rate": "+4%", "pitch": "-8Hz", "gain": 1.20, "gap": 0.12
+        },
+        {
+          "text": "निन्यानवे!",
+          "words": ["NINYANVE..."],
+          "power": ["NINYANVE..."],
+          "rate": "+0%", "pitch": "-6Hz", "gain": 1.10, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "mother_promise",
+      "speaker": "narrator",
+      "emotion": "Dread",
+      "phrases": [
+        {
+          "text": "भीम क्रोध से काँप उठे...",
+          "words": ["SABHA", "KRODH", "SE", "KAANP", "UTHI..."],
+          "power": ["KRODH", "KAANP"],
+          "rate": "-4%", "pitch": "-2Hz", "gain": 1.0, "gap": 0.12
+        },
+        {
+          "text": "पर कृष्ण को उसकी माँ को दिया सौ अपराधों का वचन याद था!",
+          "words": ["PAR", "KRISHNA", "KO", "100", "PAAP", "KA", "VACHAN", "YAAD", "THA!"],
+          "power": ["100", "VACHAN"],
+          "rate": "-5%", "pitch": "-3Hz", "gain": 1.10, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "krishna_warning",
+      "speaker": "krishna",
+      "emotion": "Calm",
+      "phrases": [
+        {
+          "text": "शिशुपाल... निन्यानवे पूरे हो चुके।",
+          "words": ["SHISHUPAL...", "99", "POORE", "HO", "CHUKE."],
+          "power": ["SHISHUPAL...", "99"],
+          "rate": "-6%", "pitch": "-4Hz", "gain": 1.10, "gap": 0.14
+        },
+        {
+          "text": "अब एक शब्द और नहीं!",
+          "words": ["AB", "EK", "SHABD", "AUR", "NAHI!"],
+          "power": ["EK", "SHABD", "NAHI!"],
+          "rate": "-5%", "pitch": "-5Hz", "gain": 1.20, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "chakra_climax",
+      "speaker": "narrator",
+      "emotion": "Awe",
+      "phrases": [
+        {
+          "text": "अहंकारी ने सौवीं गाली दी—और प्रकट हुआ सुदर्शन चक्र!",
+          "words": ["100TH", "INSULT...", "PRAGAT", "HUA", "SUDARSHAN", "CHAKRA!"],
+          "power": ["100TH", "SUDARSHAN", "CHAKRA!"],
+          "rate": "+3%", "pitch": "-3Hz", "gain": 1.25, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "finale",
+      "speaker": "narrator",
+      "emotion": "Goosebumps",
+      "phrases": [
+        {
+          "text": "ईश्वर का धैर्य कमज़ोरी नहीं होता...",
+          "words": ["ISHWAR", "KA", "DHAIRYA", "KAMZORI", "NAHI", "HOTA..."],
+          "power": ["DHAIRYA", "NAHI"],
+          "rate": "-6%", "pitch": "-2Hz", "gain": 1.05, "gap": 0.14
+        },
+        {
+          "text": "जब गिनती पूरी होती है, न्याय खुद चलता है! जय श्री कृष्ण!",
+          "words": ["NYAY", "KHUD", "CHALTA", "HAI!", "JAI", "SHRI", "KRISHNA!"],
+          "power": ["NYAY", "JAI", "KRISHNA!"],
+          "rate": "-6%", "pitch": "-3Hz", "gain": 1.22, "gap": 0.0
+        }
+      ]
+    }
+  ]
+}
