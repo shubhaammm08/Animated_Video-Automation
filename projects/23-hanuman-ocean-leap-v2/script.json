@@ -1,0 +1,145 @@
+{
+  "title": "Hanuman — The Forgotten Strength & Leap Across the Ocean",
+  "genre": "mythology",
+  "has_dialogue": true,
+  "hook_candidates": [
+    {"type": "paradox", "text": "दुनिया का सबसे ताक़तवर योद्धा... खुद अपनी ही शक्ति भूल चुका था!"},
+    {"type": "in_media_res", "text": "सौ योजन उफनते समुद्र के सामने पूरी वानर सेना काँप रही थी!"},
+    {"type": "contrarian", "text": "हनुमान समुद्र ताकत से नहीं... सिर्फ़ एक भूले हुए सच से पार कर पाए!"}
+  ],
+  "climax_silence_drop_scene": 5,
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "speaker": "narrator",
+      "emotion": "Curiosity",
+      "phrases": [
+        {
+          "text": "दुनिया का सबसे ताक़तवर योद्धा...",
+          "words": ["DUNIYA", "KA", "SABSE", "TAKATAWAR", "YODDHA..."],
+          "power": ["TAKATAWAR", "YODDHA..."],
+          "rate": "-2%", "pitch": "-4Hz", "gain": 1.0, "gap": 0.14
+        },
+        {
+          "text": "खुद अपनी ही शक्ति भूल चुका था!",
+          "words": ["KHUD", "APNI", "SHAKTI", "BHOOL", "CHUKA", "THA!"],
+          "power": ["SHAKTI", "BHOOL"],
+          "rate": "-4%", "pitch": "-6Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "ocean_despair",
+      "speaker": "narrator",
+      "emotion": "Dread",
+      "phrases": [
+        {
+          "text": "सामने था सौ योजन का उफनता महासागर...",
+          "words": ["SAMNE", "THA", "SAU", "YOJAN", "MAHASAGAR..."],
+          "power": ["SAU", "YOJAN", "MAHASAGAR..."],
+          "rate": "-3%", "pitch": "-5Hz", "gain": 1.0, "gap": 0.14
+        },
+        {
+          "text": "पूरी वानर सेना सन्न थी—कौन पार करेगा?!",
+          "words": ["POORI", "SENA", "SANN", "THI—KAUN", "PAAR", "KAREGA?!"],
+          "power": ["KAUN", "PAAR", "KAREGA?!"],
+          "rate": "+2%", "pitch": "-4Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "hanuman_doubt",
+      "speaker": "hanuman",
+      "emotion": "Doubt",
+      "phrases": [
+        {
+          "text": "सौ योजन?!",
+          "words": ["SAU", "YOJAN?!"],
+          "power": ["SAU", "YOJAN?!"],
+          "rate": "+2%", "pitch": "+4Hz", "gain": 1.10, "gap": 0.16
+        },
+        {
+          "text": "जामवंत जी... मुझमें इतना बल कहाँ?",
+          "words": ["JAMVANT", "JI...", "MUJHME", "ITNA", "BAL", "KAHAN?"],
+          "power": ["ITNA", "BAL", "KAHAN?"],
+          "rate": "-6%", "pitch": "+1Hz", "gain": 1.0, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "jambavan_awaken",
+      "speaker": "jambavan",
+      "emotion": "Confrontation",
+      "phrases": [
+        {
+          "text": "रुको पवनपुत्र!",
+          "words": ["RUKO", "PAWANPUTRA!"],
+          "power": ["RUKO", "PAWANPUTRA!"],
+          "rate": "+4%", "pitch": "-8Hz", "gain": 1.22, "gap": 0.10
+        },
+        {
+          "text": "भूल गए? बचपन में तुमने सूरज को फल समझकर निगल लिया था!",
+          "words": ["BHOOL", "GAYE?", "SURAJ", "KO", "NIGAL", "LIYA", "THA!"],
+          "power": ["SURAJ", "NIGAL"],
+          "rate": "-5%", "pitch": "-9Hz", "gain": 1.05, "gap": 0.12
+        },
+        {
+          "text": "जागो!",
+          "words": ["JAGO!"],
+          "power": ["JAGO!"],
+          "rate": "-10%", "pitch": "-10Hz", "gain": 1.28, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "virat_leap",
+      "speaker": "narrator",
+      "emotion": "Awe",
+      "phrases": [
+        {
+          "text": "और उसी पल... पहाड़ काँप उठा!",
+          "words": ["USI", "PAL...", "PAHAD", "KAANP", "UTHA!"],
+          "power": ["PAHAD", "KAANP"],
+          "rate": "+3%", "pitch": "-5Hz", "gain": 1.12, "gap": 0.10
+        },
+        {
+          "text": "गूँजा सिर्फ़ एक नाम—जय श्री राम!",
+          "words": ["GOONJA", "EK", "NAAM—JAI", "SHRI", "RAM!"],
+          "power": ["JAI", "SHRI", "RAM!"],
+          "rate": "+4%", "pitch": "-4Hz", "gain": 1.25, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "finale",
+      "speaker": "narrator",
+      "emotion": "Goosebumps",
+      "phrases": [
+        {
+          "text": "जब भी रास्ता नामुमकिन लगे...",
+          "words": ["JAB", "BHI", "RAASTA", "NAMUMKIN", "LAGE..."],
+          "power": ["NAMUMKIN"],
+          "rate": "-6%", "pitch": "-5Hz", "gain": 1.0, "gap": 0.14
+        },
+        {
+          "text": "याद रखना, तुम्हारी असली शक्ति तुम्हारे अंदर ही सोई है!",
+          "words": ["ASLI", "SHAKTI", "TUMHARE", "ANDAR", "SOI", "HAI!"],
+          "power": ["SHAKTI", "ANDAR"],
+          "rate": "-5%", "pitch": "-5Hz", "gain": 1.08, "gap": 0.16
+        },
+        {
+          "text": "जय बजरंगबली!",
+          "words": ["JAI", "BAJRANGBALI!"],
+          "power": ["JAI", "BAJRANGBALI!"],
+          "rate": "-8%", "pitch": "-7Hz", "gain": 1.25, "gap": 0.0
+        }
+      ]
+    }
+  ]
+}
