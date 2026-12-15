@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 27 end-to-end `9:16` animated video projects, 34 open-source production skills, and reference assets.
+A collection of 28 end-to-end `9:16` animated video projects, 34 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -79,3 +79,4 @@ A collection of 27 end-to-end `9:16` animated video projects, 34 open-source pro
 | 25 | `projects/25-how-llm-predicts-v2` | Studio v2 Educational AI (Tokens, Probability Bars & Temperature) | Hindi + Hinglish Pop | 32.2s | 1080×1920 @ 30fps | `renders/final/how-llm-predicts-v2-9x16.mp4` |
 | 26 | `projects/26-zorg-raj-ai-upa` | Mid-Century UPA (Piper TTS + Sidechain + Spotlight + Karaoke Subs) | Hindi + Hinglish Karaoke | 26.2s | 1080×1920 @ 30fps | `renders/final/zorg-raj-ai-upa-9x16.mp4` |
 | 27 | `projects/27-dec14-news-upa` | Mid-Century UPA News (Top 10 Headlines, Camera Rig, PiP Stickers, Loop) | Hindi + Hinglish Karaoke | 52.7s | 1080×1920 @ 30fps | `renders/final/dec14-news-upa-9x16.mp4` |
+| 28 | `projects/28-rajasthan-ucc-hotswap` | Hot-Swappable UPA (`Conspiracy Pigeon` vs `Living Bronze Statue`, Camera Rig, PiP, Loop) | Hindi + Hinglish Karaoke | 57.3s | 1080×1920 @ 30fps | `renders/final/rajasthan-ucc-hotswap-9x16.mp4` |

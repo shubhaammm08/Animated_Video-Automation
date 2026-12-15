@@ -1,0 +1,175 @@
+{
+  "episode_id": "2026_12_15_rajasthan_ucc",
+  "title": "Rajasthan UCC Bill 2026 — Hot-Swappable [CHAR_A] vs [CHAR_B]",
+  "genre": "civic_law_explainer",
+  "climax_silence_drop_scene": 7,
+  "cast": {
+    "CHAR_A": {
+      "name": "Conspiracy Pigeon",
+      "character_id": "conspiracy_pigeon",
+      "sprite_dir": "assets/characters/conspiracy_pigeon",
+      "tts_voice": "hi_IN-rohan-medium",
+      "pitch_shift": 0.96
+    },
+    "CHAR_B": {
+      "name": "Living Bronze Statue",
+      "character_id": "bronze_statue",
+      "sprite_dir": "assets/characters/bronze_statue",
+      "tts_voice": "hi_IN-pratham-medium",
+      "pitch_shift": 1.02
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook_ucc",
+      "speaker": "CHAR_A",
+      "tag": "HOOK_SHOCK",
+      "card_top": "RAJASTHAN UCC: LIVE-IN JAIL RULE?!",
+      "card_main": "FORM FOR LOVE?!",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "एक सेकंड, राजस्थान में कल नया UCC बिल पास हुआ—इसमें प्यार करने के लिए भी गवर्नमेंट को फॉर्म भर के देना पड़ेगा?!",
+          "words": ["NEW", "UCC", "BILL—", "FORM", "FOR", "LOVE?!"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "charb_jail_rule",
+      "speaker": "CHAR_B",
+      "tag": "DEADPAN_03S",
+      "card_top": "RAJASTHAN UCC: LIVE-IN JAIL RULE?!",
+      "card_main": "UNREGISTERED = 3 MO JAIL!",
+      "card_accent": "#74C69D",
+      "visual_prop": "jail_rule",
+      "phrases": [
+        {
+          "text": "अरे ब्रो, प्यार नहीं—लिव-इन रिलेशनशिप! 1 महीने से ज़्यादा साथ रहे और रजिस्टर नहीं किया, तो 3 महीने की जेल।",
+          "words": ["NOT", "LOVE—", "LIVE-IN!", "3", "MONTHS", "JAIL!"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "chara_age_q",
+      "speaker": "CHAR_A",
+      "tag": "SHOCK",
+      "card_top": "SAFETY LAW VS. PRIVACY INVASION",
+      "card_main": "AGE 18 TO 20?",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "और अगर कपल 18 से 20 साल का है?",
+          "words": ["WHAT", "IF", "AGE", "IS", "18-20?"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "charb_parents",
+      "speaker": "CHAR_B",
+      "card_top": "SAFETY LAW VS. PRIVACY INVASION",
+      "card_main": "NOTICE TO PARENTS!",
+      "card_accent": "#74C69D",
+      "visual_prop": "parents_notice",
+      "phrases": [
+        {
+          "text": "तो पेरेंट्स को भी नोटिस जाएगा! गवर्नमेंट बोल रही है इससे फ्रॉड रुकेगा, और अबैंडन्ड पार्टनर को मेंटेनेंस मिलेगा।",
+          "words": ["NOTICE", "TO", "PARENTS!", "MAINTENANCE", "GUARANTEED!"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "chara_sarcasm",
+      "speaker": "CHAR_A",
+      "tag": "DRY_ROAST",
+      "card_top": "SAFETY LAW VS. PRIVACY INVASION",
+      "card_main": "VOTE @ 18 | REGISTRAR CALLS MOM",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "मतलब 18 की उम्र में वोट दे के गवर्नमेंट चुन सकते हो, पर किसके साथ रहना है यह मम्मी-पापा को रजिस्ट्रार बताएगा।",
+          "words": ["VOTE", "AT", "18,", "REGISTRAR", "TELLS", "PARENTS!"]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "charb_walkout",
+      "speaker": "CHAR_B",
+      "card_top": "WALKOUT + TRIBAL EXEMPTION",
+      "card_main": "CONGRESS ASSEMBLY WALKOUT!",
+      "card_accent": "#74C69D",
+      "phrases": [
+        {
+          "text": "इसी पे तो कल असेंबली में कांग्रेस ने वॉकआउट कर दिया—बोले लॉ एंड ऑर्डर पर बात नहीं कर रहे और बिल दिल्ली से डिक्टेट हो रहा है।",
+          "words": ["CONGRESS", "WALKOUT!", "BILL", "DICTATED", "FROM", "DELHI?"]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "role": "chara_uniform_q",
+      "speaker": "CHAR_A",
+      "card_top": "WALKOUT + TRIBAL EXEMPTION",
+      "card_main": "SAME FOR EVERYONE?",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "पर नाम तो 'यूनिफॉर्म' सिविल कोड है, तो सब पर एक जैसा अप्लाई होगा?",
+          "words": ["CALLED", "'UNIFORM'", "CODE—", "SAME", "FOR", "ALL?"]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "role": "charb_exempt",
+      "speaker": "CHAR_B",
+      "tag": "AWKWARD_BOOM",
+      "card_top": "WALKOUT + TRIBAL EXEMPTION",
+      "card_main": "TRIBALS EXEMPT | STATE-WISE!",
+      "card_accent": "#74C69D",
+      "visual_prop": "tribal_exempt",
+      "phrases": [
+        {
+          "text": "उह... शेड्यूल्ड ट्राइब्स एग्ज़ेम्प्ट हैं, अडॉप्शन बाहर है, और हर स्टेट का अपना अलग UCC है।",
+          "words": ["TRIBALS", "EXEMPT!", "EACH", "STATE", "DIFFERENT!"]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "role": "finale_chara",
+      "speaker": "CHAR_A",
+      "tag": "DEADPAN_DRY_ROAST",
+      "card_top": "VERDICT: UNIFORM = FLEXIBLE",
+      "card_main": "SAFETY OR PRIVACY ATTACK?",
+      "card_accent": "#E0A526",
+      "visual_prop": "terms_apply",
+      "phrases": [
+        {
+          "text": "मतलब 'यूनिफॉर्म' का मतलब होता है—टर्म्स एंड कंडीशंस अप्लाई! तुम्हारे हिसाब से यह सेफ्टी है या प्राइवेसी पर अटैक? कमेंट्स में बताओ—",
+          "words": ["TERMS", "APPLY!", "SAFETY", "OR", "PRIVACY", "ATTACK?"]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "role": "finale_loop",
+      "speaker": "CHAR_B",
+      "tag": "CUTOFF",
+      "card_top": "VERDICT: UNIFORM = FLEXIBLE",
+      "card_main": "COMMENT BELOW!",
+      "card_accent": "#74C69D",
+      "phrases": [
+        {
+          "text": "और रुक, एक और ट्विस्ट है क्योंकि—",
+          "words": ["WAIT,", "ONE", "MORE", "TWIST..."]
+        }
+      ]
+    }
+  ]
+}
