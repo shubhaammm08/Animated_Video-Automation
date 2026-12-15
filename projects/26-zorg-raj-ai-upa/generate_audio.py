@@ -133,6 +133,12 @@ def ensure_sfx_and_meme() -> dict:
     write_mono_wav(p5, sting / (np.max(np.abs(sting)) + 1e-6) * 0.78, SR)
     paths["meme_shock"] = p5
 
+    lt = np.arange(int(0.22 * SR), dtype=np.float32) / SR
+    cdrop = np.sin(2 * np.pi * (780.0 - 420.0 * (lt / 0.22)) * lt) * np.exp(-lt * 14.0)
+    p6 = os.path.join(SFX_DIR, "coin_drop.wav")
+    write_mono_wav(p6, cdrop / (np.max(np.abs(cdrop)) + 1e-6) * peak, SR)
+    paths["coin_drop"] = p6
+
     return paths
 
 
@@ -150,9 +156,10 @@ def main() -> None:
     thud_sfx = AudioSegment.from_file(sfx_paths["thud"]) - 1
     boom_sfx = AudioSegment.from_file(sfx_paths["vine_boom"]) - 4
     meme_sfx = AudioSegment.from_file(sfx_paths["meme_shock"]).normalize(headroom=1.5) - 1
+    coin_sfx = AudioSegment.from_file(sfx_paths["coin_drop"]) - 2
 
-    dialogue_track = AudioSegment.silent(duration=200, frame_rate=SR)
-    current_ms = 200
+    dialogue_track = AudioSegment.empty()
+    current_ms = 0
     punchline_ms = 0
     sfx_events = []
     bgm_mute_windows = []
@@ -194,6 +201,8 @@ def main() -> None:
         if role == "finale":
             punchline_ms = sc_start_ms
             sfx_events.append((max(0, sc_start_ms - 80), thud_sfx))
+        if item.get("iq_delta", 0) < 0:
+            sfx_events.append((sc_start_ms + 350, coin_sfx))
 
         timed_words = []
         vo_start_ms = current_ms
@@ -229,7 +238,7 @@ def main() -> None:
                 dialogue_track += AudioSegment.silent(duration=120, frame_rate=SR)
                 current_ms += 120
 
-        # Ripple Meme Insertion after Scene 3 (zorg_literal)
+        # Ripple Meme Insertion after zorg_literal
         if role == "zorg_literal":
             meme_start_ms = current_ms
             meme_end_ms = meme_start_ms + len(meme_sfx)
@@ -243,21 +252,34 @@ def main() -> None:
             })
             current_ms = meme_end_ms
         elif "DRY_ROAST" in tag:
-            sfx_events.append((max(0, current_ms - 50), boom_sfx))
-            bgm_mute_windows.append((current_ms, current_ms + 450))
-            dialogue_track += AudioSegment.silent(duration=650, frame_rate=SR)
-            current_ms += 650
+            sfx_events.append((max(0, current_ms - 180), boom_sfx))
+            if idx < len(script_data["scenes"]) - 1:
+                bgm_mute_windows.append((current_ms, current_ms + 450))
+                dialogue_track += AudioSegment.silent(duration=650, frame_rate=SR)
+                current_ms += 650
+            # On final scene: 0ms trailing silence for seamless infinite loop
         else:
-            gap_ms = 800 if idx == len(script_data["scenes"]) - 1 else 160
-            dialogue_track += AudioSegment.silent(duration=gap_ms, frame_rate=SR)
-            current_ms += gap_ms
+            gap_ms = 0 if idx == len(script_data["scenes"]) - 1 else 140
+            if gap_ms > 0:
+                dialogue_track += AudioSegment.silent(duration=gap_ms, frame_rate=SR)
+                current_ms += gap_ms
 
         sc_end_ms = current_ms
+        if item.get("visual_prop"):
+            visual_cues.append({
+                "type": "PIP_STICKER",
+                "prop": item["visual_prop"],
+                "speaker": speaker,
+                "start_s": round((vo_start_ms + 250) / 1000.0, 3),
+                "end_s": round(max(vo_start_ms + 900, sc_end_ms - 120) / 1000.0, 3),
+            })
         scenes.append({
             "id": item["id"],
             "role": role,
             "speaker": speaker,
             "tag": tag,
+            "visual_prop": item.get("visual_prop", ""),
+            "iq_delta": item.get("iq_delta", 0),
             "words": timed_words,
             "vo_start": round(vo_start_ms / 1000.0, 3),
             "scene_start": round(sc_start_ms / 1000.0, 3),
