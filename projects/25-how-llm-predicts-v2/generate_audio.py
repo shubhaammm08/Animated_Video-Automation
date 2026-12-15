@@ -221,7 +221,7 @@ def main() -> None:
         rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2))) if s1 > s0 else 0.0
         lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
         if rms > 0.015:
-            duck[s0:s1] = 0.12  # ~12% under dialogue
+            duck[s0:s1] = 0.14  # ~14% subtle rap beat under dialogue
     duck = np.convolve(duck, np.ones(900, dtype=np.float32) / 900.0, mode="same")
 
     master_L = np.clip(vo_left + score * duck, -0.95, 0.95)

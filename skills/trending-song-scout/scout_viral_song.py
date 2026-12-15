@@ -49,7 +49,11 @@ def scout_and_download(query: str, out_mp3: str) -> None:
             break
 
     if not chosen_track:
-        chosen_track = "lofi chill instrumental beat no vocals"
+        q_low = query.lower()
+        if any(k in q_low for k in ("krishna", "shiva", "hanuman", "durga", "myth", "ram", "narasimha")):
+            chosen_track = "epic indian devotional flute dhol instrumental"
+        else:
+            chosen_track = "hard rap hip hop instrumental beat no vocals"
     print(f"Downloading pure instrumental track: {chosen_track}")
 
     out_tmpl = os.path.splitext(out_mp3)[0] + ".%(ext)s"

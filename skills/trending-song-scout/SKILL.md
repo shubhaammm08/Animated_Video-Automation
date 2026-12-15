@@ -13,7 +13,7 @@ description: "Scout top-viewed YouTube Shorts / Reels for a project's exact topi
    ```
 3. **Extract / Fetch Pure Instrumental Track (Zero Lyrics/Talking)**:
    - If the top-viewed Short carries `track` + `artist` metadata, `scout_viral_song.py` searches `<track> <artist> instrumental` so there are **zero competing lyrics or talking**.
-   - Otherwise, it searches pure instrumental vibe tracks (`lofi chill instrumental beat no vocals`), skipping tutorials/compilations (`duration` `45s–240s`).
+   - Otherwise, it selects a genre-matched pure instrumental (`"hard rap hip hop instrumental beat no vocals"` for Tech/AI/Educational reels, or `"epic indian devotional flute dhol instrumental"` for Mythology), skipping tutorials/compilations (`duration` `35s–300s`).
 4. **Clean Single-Song Mix (`~12%` Under Dialogue)**:
    - Keep it simple: **Dialogue + One Single Song (`bgm_viral.mp3`) only** — do NOT stack extra whooshes, chimes, bells, or synthetic pads on top of the song.
    - Duck `bgm_viral.mp3` to `0.12` (`~12%`) whenever `vo_rms > 0.015`, rising gently in pauses.
