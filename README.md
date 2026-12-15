@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 25 end-to-end `9:16` animated video projects, 31 open-source production skills, and reference assets.
+A collection of 26 end-to-end `9:16` animated video projects, 31 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -74,3 +74,4 @@ A collection of 25 end-to-end `9:16` animated video projects, 31 open-source pro
 | 23 | `projects/23-hanuman-ocean-leap-v2` | Studio v2 (Female Narrator + Male Cast + Indian Song + Lip-Sync) | Hindi + Hinglish Pop | 41.1s | 1080×1920 @ 30fps | `renders/final/hanuman-ocean-leap-v2-9x16.mp4` |
 | 24 | `projects/24-krishna-shishupala-v2` | Studio v2 (All 29 Skills: `script.json`, 3-Voice, Sudarshan Chakra) | Hindi + Hinglish Pop | 37.7s | 1080×1920 @ 30fps | `renders/final/krishna-shishupala-v2-9x16.mp4` |
 | 25 | `projects/25-how-llm-predicts-v2` | Studio v2 Educational AI (Tokens, Probability Bars & Temperature) | Hindi + Hinglish Pop | 32.2s | 1080×1920 @ 30fps | `renders/final/how-llm-predicts-v2-9x16.mp4` |
+| 26 | `projects/26-zorg-raj-ai-upa` | Mid-Century UPA Paper-Cutout (Zorg-7 & Raj Explain AI + Rap Beat) | Hindi + Hinglish Pop | 38.9s | 1080×1920 @ 30fps | `renders/final/zorg-raj-ai-upa-9x16.mp4` |

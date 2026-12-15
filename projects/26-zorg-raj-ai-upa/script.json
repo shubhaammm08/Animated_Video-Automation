@@ -1,0 +1,108 @@
+{
+  "title": "Zorg-7 & Raj Explain How AI / ChatGPT Actually Works",
+  "genre": "educational_ai",
+  "has_dialogue": true,
+  "hook_candidates": [
+    {"type": "paradox", "text": "ये एलियन AI समझने धरती पर आया... पर इसे मिला सबसे कॉन्फिडेंट दोस्त!", "score": 10},
+    {"type": "contrarian", "text": "ChatGPT के अंदर कोई दिमाग़ नहीं... सिर्फ़ नंबरों का गेस चलता है!", "score": 9},
+    {"type": "in_media_res", "text": "राज ने एलियन को AI समझाया—और एलियन का दिमाग़ घूम गया!", "score": 8}
+  ],
+  "selected_hook": "paradox",
+  "open_loops": [
+    {"id": 1, "opened_scene": 1, "resolved_scene": 5, "question": "How does Raj bluff about ChatGPT, and how does AI actually work?"},
+    {"id": 2, "opened_scene": 2, "resolved_scene": 3, "question": "Are there really tiny engineers inside ChatGPT, or something else?"}
+  ],
+  "climax_silence_drop_scene": 5,
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "speaker": "narrator",
+      "emotion": "Curiosity",
+      "phrases": [
+        {
+          "text": "ये एलियन AI समझने धरती पर आया...",
+          "words": ["ALIEN", "CAME", "TO", "LEARN", "AI..."],
+          "power": ["ALIEN", "AI..."],
+          "rate": "-2%", "pitch": "-2Hz", "gain": 1.0, "gap": 0.12
+        },
+        {
+          "text": "पर इसे मिला सबसे कॉन्फिडेंट दोस्त!",
+          "words": ["PAR", "MILA", "OVER-CONFIDENT", "RAJ!"],
+          "power": ["OVER-CONFIDENT", "RAJ!"],
+          "rate": "-3%", "pitch": "-3Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "raj_bluff",
+      "speaker": "raj",
+      "emotion": "Confrontation",
+      "phrases": [
+        {
+          "text": "अरे ब्रदर, ChatGPT के अंदर हज़ारों छोटे इंजीनियर टाइप कर रहे हैं—सिंपल!",
+          "words": ["BRO,", "TINY", "ENGINEERS", "TYPE", "INSIDE", "CHATGPT!"],
+          "power": ["TINY", "ENGINEERS"],
+          "rate": "-2%", "pitch": "-5Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "zorg_literal",
+      "speaker": "zorg",
+      "emotion": "Doubt",
+      "phrases": [
+        {
+          "text": "इंजीनियर?! मेरे स्कैनर में तो सिर्फ़ Tokens और मैथ्स के नंबर दिख रहे हैं!",
+          "words": ["ENGINEERS?!", "SCANNER", "SEES", "ONLY", "TOKENS", "AND", "MATH!"],
+          "power": ["TOKENS", "MATH!"],
+          "rate": "+3%", "pitch": "+5Hz", "gain": 1.12, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "raj_confident",
+      "speaker": "raj",
+      "emotion": "Discovery",
+      "phrases": [
+        {
+          "text": "हाँ तो... वही नंबर अगला शब्द गेस करते हैं—मैंने यही बोला था!",
+          "words": ["YEAH...", "NUMBERS", "GUESS", "THE", "NEXT", "WORD!"],
+          "power": ["GUESS", "NEXT", "WORD!"],
+          "rate": "-2%", "pitch": "-5Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "climax_reveal",
+      "speaker": "narrator",
+      "emotion": "Awe",
+      "phrases": [
+        {
+          "text": "दिमाग़ नहीं, सिर्फ़ पैटर्न! हर शब्द बस अगले शब्द का सबसे स्मार्ट गेस है!",
+          "words": ["NO", "BRAIN,", "JUST", "PATTERNS—NEXT", "WORD", "GUESS!"],
+          "power": ["PATTERNS—NEXT", "GUESS!"],
+          "rate": "-2%", "pitch": "-3Hz", "gain": 1.20, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "finale",
+      "speaker": "zorg",
+      "emotion": "Goosebumps",
+      "phrases": [
+        {
+          "text": "नोट कर लिया! पृथ्वी पर ज्ञान कम... और कॉन्फिडेंस बहुत ज़्यादा है!",
+          "words": ["NOTED!", "LOW", "KNOWLEDGE,", "100%", "CONFIDENCE!"],
+          "power": ["100%", "CONFIDENCE!"],
+          "rate": "+2%", "pitch": "+4Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    }
+  ]
+}
