@@ -14,6 +14,7 @@ description: "Scout top-viewed YouTube Shorts / Reels for a project's exact topi
 3. **Extract / Fetch the Trending Track**:
    - If the top-viewed Short carries `track` + `artist` metadata, `scout_viral_song.py` searches and downloads that exact trending song (`<track> <artist> audio`) to `assets/audio/bgm_viral.mp3`.
    - Otherwise, it falls back to the highest-viewed viral background-music search for that topic's genre.
-4. **Duck & Mix (`~12%` Under Dialogue)**:
-   - Keep `bgm_viral.mp3` ducked to `0.12` (`~12%`) whenever `vo_rms > 0.015`, rising gently in pauses and cutting cleanly for the climax `[SILENCE DROP]`.
+4. **Clean Single-Song Mix (`~12%` Under Dialogue)**:
+   - Keep it simple: **Dialogue + One Single Song (`bgm_viral.mp3`) only** — do NOT stack extra whooshes, chimes, bells, or synthetic pads on top of the song.
+   - Duck `bgm_viral.mp3` to `0.12` (`~12%`) whenever `vo_rms > 0.015`, rising gently in pauses.
    - Note: Using exact commercial viral songs is ideal for Instagram Reels; for monetized YouTube Shorts, swap in a copyright-free/instrumental cover if Content-ID flags it.

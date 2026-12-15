@@ -207,16 +207,7 @@ def main() -> None:
         t = np.arange(n_total, dtype=np.float32) / SR
         score = 0.04 * np.sin(2 * np.pi * 110.0 * t)
 
-    score[int(max(0, sil_start) * SR) : int(temp_t * SR)] = 0.0
-
-    for idx, sc in enumerate(scenes):
-        if idx > 0:
-            add_whoosh(score, sc["scene_start"], 0.28, amp=0.18, seed=idx + 10)
-    add_chime(score, 0.04, freq=587.33, amp=0.14)
-    add_pop_boom(score, temp_t, amp=0.32)
-    add_chime(score, temp_t + 0.08, freq=783.99, amp=0.20)
-    add_chime(score, scenes[-1]["scene_start"] + 0.12, freq=659.25, amp=0.16)
-
+    # Clean Single-Song Mix: Voice + one single background song (no extra whooshes/chimes/booms)
     fade_out = int(0.8 * SR)
     score[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
 
