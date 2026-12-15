@@ -3,9 +3,14 @@
   "genre": "mythology",
   "has_dialogue": true,
   "hook_candidates": [
-    {"type": "paradox", "text": "दुनिया का सबसे ताक़तवर योद्धा... खुद अपनी ही शक्ति भूल चुका था!"},
-    {"type": "in_media_res", "text": "सौ योजन उफनते समुद्र के सामने पूरी वानर सेना काँप रही थी!"},
-    {"type": "contrarian", "text": "हनुमान समुद्र ताकत से नहीं... सिर्फ़ एक भूले हुए सच से पार कर पाए!"}
+    {"type": "paradox", "text": "दुनिया का सबसे ताक़तवर योद्धा... खुद अपनी ही शक्ति भूल चुका था!", "score": 10},
+    {"type": "in_media_res", "text": "सौ योजन उफनते समुद्र के सामने पूरी वानर सेना काँप रही थी!", "score": 8},
+    {"type": "contrarian", "text": "हनुमान समुद्र ताकत से नहीं... सिर्फ़ एक भूले हुए सच से पार कर पाए!", "score": 9}
+  ],
+  "selected_hook": "paradox",
+  "open_loops": [
+    {"id": 1, "opened_scene": 1, "resolved_scene": 5, "question": "How did the strongest warrior forget his own power?"},
+    {"id": 2, "opened_scene": 2, "resolved_scene": 4, "question": "Who can possibly cross 100 yojanas of roaring ocean?"}
   ],
   "climax_silence_drop_scene": 5,
   "scenes": [

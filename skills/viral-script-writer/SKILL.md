@@ -36,9 +36,14 @@ Never bury scripts inside `generate_audio.py`. Store every project's script in `
   "genre": "mythology",
   "has_dialogue": true,
   "hook_candidates": [
-    {"type": "paradox", "text": "..."},
-    {"type": "in_media_res", "text": "..."},
-    {"type": "contrarian", "text": "..."}
+    {"type": "paradox", "text": "...", "score": 9},
+    {"type": "in_media_res", "text": "...", "score": 7},
+    {"type": "contrarian", "text": "...", "score": 8}
+  ],
+  "selected_hook": "paradox",
+  "open_loops": [
+    {"id": 1, "opened_scene": 1, "resolved_scene": 5, "question": "Why did the strongest warrior forget his power?"},
+    {"id": 2, "opened_scene": 2, "resolved_scene": 4, "question": "Who can cross 100 yojanas of ocean?"}
   ],
   "climax_silence_drop_scene": 5,
   "scenes": [

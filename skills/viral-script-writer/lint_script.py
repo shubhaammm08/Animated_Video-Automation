@@ -17,6 +17,12 @@ def lint_script(path: str) -> list[str]:
     hooks = data.get("hook_candidates", [])
     if len(hooks) < 3:
         errors.append(f"Expected >= 3 hook_candidates, found {len(hooks)}.")
+    if not data.get("selected_hook"):
+        errors.append("Missing 'selected_hook' field.")
+
+    open_loops = data.get("open_loops", [])
+    if len(open_loops) < 2:
+        errors.append(f"Expected >= 2 stacked 'open_loops', found {len(open_loops)}.")
 
     scenes = data.get("scenes", [])
     if len(scenes) < 4:
