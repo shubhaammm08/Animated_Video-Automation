@@ -1,0 +1,126 @@
+{
+  "title": "How LLMs Predict the Next Word (Tokens, Probabilities & Temperature)",
+  "genre": "educational_ai",
+  "has_dialogue": true,
+  "hook_candidates": [
+    {"type": "contrarian", "text": "ChatGPT कुछ 'सोचता' नहीं... वो सिर्फ़ अगला एक शब्द गेस करता है!", "score": 10},
+    {"type": "paradox", "text": "सिर्फ़ एक शब्द गेस करके AI पूरा कोड और कविता कैसे लिख लेता है?!", "score": 9},
+    {"type": "in_media_res", "text": "जब तुम AI से सवाल पूछते हो, पर्दे के पीछे सिर्फ़ एक मैथ्स गेम चलता है!", "score": 8}
+  ],
+  "selected_hook": "contrarian",
+  "open_loops": [
+    {"id": 1, "opened_scene": 1, "resolved_scene": 6, "question": "How can guessing just one word at a time produce smart answers?"},
+    {"id": 2, "opened_scene": 2, "resolved_scene": 5, "question": "What controls whether AI gives a boring vs creative answer?"}
+  ],
+  "climax_silence_drop_scene": 5,
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "speaker": "narrator",
+      "emotion": "Curiosity",
+      "phrases": [
+        {
+          "text": "ChatGPT कुछ सोचता नहीं...",
+          "words": ["CHATGPT", "KUCH", "SOCHTA", "NAHI..."],
+          "power": ["SOCHTA", "NAHI..."],
+          "rate": "-2%", "pitch": "-2Hz", "gain": 1.0, "gap": 0.14
+        },
+        {
+          "text": "वो सिर्फ़ अगला एक शब्द गेस करता है!",
+          "words": ["SIRF", "AGLA", "WORD", "GUESS", "KARTA", "HAI!"],
+          "power": ["WORD", "GUESS"],
+          "rate": "-3%", "pitch": "-3Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "student_doubt",
+      "speaker": "student",
+      "emotion": "Doubt",
+      "phrases": [
+        {
+          "text": "पर मैम, सिर्फ़ एक शब्द से इतना स्मार्ट जवाब कैसे बन जाता है?!",
+          "words": ["EK", "WORD", "SE", "ITNA", "SMART", "JAWAB", "KAISE?!"],
+          "power": ["SMART", "KAISE?!"],
+          "rate": "+3%", "pitch": "+6Hz", "gain": 1.12, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "tokens_demo",
+      "speaker": "teacher",
+      "emotion": "Discovery",
+      "phrases": [
+        {
+          "text": "पहले AI तुम्हारे वाक्य को छोटे टुकड़ों में तोड़ता है...",
+          "words": ["PEHLE", "AI", "TEXT", "KO", "TODTA", "HAI..."],
+          "power": ["TODTA"],
+          "rate": "-2%", "pitch": "-4Hz", "gain": 1.05, "gap": 0.12
+        },
+        {
+          "text": "इन्हें Tokens कहते हैं!",
+          "words": ["INHE", "TOKENS", "KEHTE", "HAIN!"],
+          "power": ["TOKENS"],
+          "rate": "-4%", "pitch": "-5Hz", "gain": 1.15, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "probability_bars",
+      "speaker": "teacher",
+      "emotion": "Confrontation",
+      "phrases": [
+        {
+          "text": "फिर करोड़ों किताबों के पैटर्न से अगले शब्द का चांस निकलता है!",
+          "words": ["HAR", "NEXT", "WORD", "KA", "CHANCE", "NIKALTA", "HAI!"],
+          "power": ["NEXT", "WORD", "CHANCE"],
+          "rate": "+0%", "pitch": "-4Hz", "gain": 1.10, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "temperature_twist",
+      "speaker": "narrator",
+      "emotion": "Awe",
+      "phrases": [
+        {
+          "text": "और असली जादू है Temperature...",
+          "words": ["ASLI", "JAADU", "HAI", "TEMPERATURE..."],
+          "power": ["TEMPERATURE..."],
+          "rate": "-3%", "pitch": "-3Hz", "gain": 1.15, "gap": 0.12
+        },
+        {
+          "text": "कम पर सटीक, और ज़्यादा पर क्रिएटिव!",
+          "words": ["LOW", "PE", "LOGIC,", "HIGH", "PE", "CREATIVE!"],
+          "power": ["LOGIC,", "CREATIVE!"],
+          "rate": "-2%", "pitch": "-2Hz", "gain": 1.20, "gap": 0.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "finale",
+      "speaker": "narrator",
+      "emotion": "Goosebumps",
+      "phrases": [
+        {
+          "text": "बस एक-एक शब्द जोड़कर...",
+          "words": ["BAS", "EK-EK", "WORD", "JODKAR..."],
+          "power": ["EK-EK", "WORD"],
+          "rate": "-5%", "pitch": "-2Hz", "gain": 1.05, "gap": 0.12
+        },
+        {
+          "text": "यही छोटा सा गेस पूरी दुनिया बदल देता है!",
+          "words": ["YEHI", "MATHS", "DUNIYA", "BADAL", "DETA", "HAI!"],
+          "power": ["MATHS", "DUNIYA"],
+          "rate": "-5%", "pitch": "-3Hz", "gain": 1.18, "gap": 0.0
+        }
+      ]
+    }
+  ]
+}
