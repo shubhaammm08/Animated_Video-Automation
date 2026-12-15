@@ -1,12 +1,12 @@
 """
-100% Open-Source Viral Music, SFX & Meme Timing Pipeline for Project 26:
+100% Open-Source Viral Music, SFX, Meme & Sarcasm Timing Pipeline for Project 26:
 - Local Piper TTS (hi_IN-pratham-medium & hi_IN-rohan-medium) + regex Hindi normalization
-- pydub silence trimming (< -45 dBFS) + tight 160ms inter-turn gaps
-- Ripple Meme Splitter: pauses TTS after Scene 3 (zorg_literal) for 1.05s meme_shock.wav
-  and emits MEME_ZOOM timeline event for 1.06x -> 1.18x camera zoom
-- Pre-rolled Micro-SFX: -60ms ui_pop_wood, -50ms record_scratch, -80ms stamp_thud
-- librosa.onset.onset_strength beat-drop alignment (T_offset = max(0, T_drop - T_punchline))
-- 3-Stage Gain Envelope: -4 dB intro (0-1.5s) -> -20 dB dialogue -> -3 dB punchline/outro
+- Sarcasm & Comedic Timing Engine:
+  * [CUTOFF] on Scene 3 (zorg_literal): -160ms negative-gap overlap + +1.0st punchy + record_scratch
+  * [DEADPAN_DRY_ROAST] on Scene 6 (finale): 750ms awkward DEADPAN_STARE silence (hard BGM mute),
+    -2.0 semitone (0.8909x) 4:1 compressed dry roast prosody, vine_boom_soft + 450ms landing mute
+- Ripple Meme Splitter: 1.05s meme_shock.wav + MEME_ZOOM after Scene 3
+- librosa.onset.onset_strength beat-drop alignment + 3-stage gain envelope
 """
 import json
 import os
@@ -70,19 +70,40 @@ def write_mono_wav(path: str, arr: np.ndarray, sr: int = SR) -> None:
         wf.writeframes(pcm.tobytes())
 
 
+def apply_sarcastic_vocal_fx(input_wav: str, output_wav: str, mode: str, base_factor: float = 1.0) -> None:
+    if mode == "DRY_ROAST":
+        # -2.0 semitones (0.8909x) + 4:1 compressor for dry deadpan sarcasm
+        r = 0.8909 * base_factor
+        af = (
+            f"asetrate={SR}*{r:.4f},aresample={SR},"
+            f"atempo={1.0/r:.4f},"
+            f"acompressor=threshold=-18dB:ratio=4:attack=10:release=120"
+        )
+    elif mode == "CUTOFF":
+        # +1.0 semitone sharper interruption
+        r = 1.0595 * base_factor
+        af = f"asetrate={SR}*{r:.4f},aresample={SR},atempo={min(1.12, 1.02/base_factor):.4f}"
+    elif base_factor != 1.0:
+        af = f"asetrate={SR}*{base_factor:.4f},aresample={SR},atempo={1.0/base_factor:.4f}"
+    else:
+        af = "anull"
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", input_wav, "-af", af, "-ar", str(SR), "-ac", "1", output_wav],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+
 def ensure_sfx_and_meme() -> dict:
     os.makedirs(SFX_DIR, exist_ok=True)
     peak = 0.316  # -10 dBFS
     paths = {}
 
-    # ui_pop_wood.wav
     lt = np.arange(int(0.11 * SR), dtype=np.float32) / SR
     pop = np.sin(2 * np.pi * (420.0 + 380.0 * np.exp(-lt * 45.0)) * lt) * np.exp(-lt * 34.0)
     p1 = os.path.join(SFX_DIR, "ui_pop_wood.wav")
     write_mono_wav(p1, pop / (np.max(np.abs(pop)) + 1e-6) * peak, SR)
     paths["pop"] = p1
 
-    # record_scratch_short.wav
     lt = np.arange(int(0.24 * SR), dtype=np.float32) / SR
     rng = np.random.default_rng(12)
     scr = (np.sin(2 * np.pi * (950.0 * np.exp(-lt * 6.0) + 180.0) * lt) * 0.6 +
@@ -91,22 +112,26 @@ def ensure_sfx_and_meme() -> dict:
     write_mono_wav(p2, scr / (np.max(np.abs(scr)) + 1e-6) * peak, SR)
     paths["scratch"] = p2
 
-    # stamp_thud.wav
     lt = np.arange(int(0.28 * SR), dtype=np.float32) / SR
     thud = np.sin(2 * np.pi * (140.0 * np.exp(-lt * 14.0) + 48.0) * lt) * np.exp(-lt * 12.0)
     p3 = os.path.join(SFX_DIR, "stamp_thud.wav")
     write_mono_wav(p3, thud / (np.max(np.abs(thud)) + 1e-6) * peak, SR)
     paths["thud"] = p3
 
-    # meme_shock.wav (1.05s dramatic zoom reaction sting)
+    lt = np.arange(int(0.65 * SR), dtype=np.float32) / SR
+    vboom = np.sin(2 * np.pi * (110.0 * np.exp(-lt * 5.0) + 42.0) * lt) * np.exp(-lt * 4.5)
+    p4 = os.path.join(SFX_DIR, "vine_boom_soft.wav")
+    write_mono_wav(p4, vboom / (np.max(np.abs(vboom)) + 1e-6) * 0.60, SR)
+    paths["vine_boom"] = p4
+
     lt = np.arange(int(1.05 * SR), dtype=np.float32) / SR
     sting = (
         0.55 * np.sin(2 * np.pi * (220.0 * np.exp(-lt * 2.5) + 65.0) * lt) * np.exp(-lt * 2.2)
         + 0.30 * np.sin(2 * np.pi * 660.0 * lt) * np.exp(-lt * 4.5)
     )
-    p4 = os.path.join(SFX_DIR, "meme_shock.wav")
-    write_mono_wav(p4, sting / (np.max(np.abs(sting)) + 1e-6) * 0.78, SR)
-    paths["meme_shock"] = p4
+    p5 = os.path.join(SFX_DIR, "meme_shock.wav")
+    write_mono_wav(p5, sting / (np.max(np.abs(sting)) + 1e-6) * 0.78, SR)
+    paths["meme_shock"] = p5
 
     return paths
 
@@ -121,36 +146,59 @@ def main() -> None:
     sfx_paths = ensure_sfx_and_meme()
 
     pop_sfx = AudioSegment.from_file(sfx_paths["pop"]) - 4
-    scratch_sfx = AudioSegment.from_file(sfx_paths["scratch"]) - 2
+    scratch_sfx = AudioSegment.from_file(sfx_paths["scratch"]) - 3
     thud_sfx = AudioSegment.from_file(sfx_paths["thud"]) - 1
+    boom_sfx = AudioSegment.from_file(sfx_paths["vine_boom"]) - 4
     meme_sfx = AudioSegment.from_file(sfx_paths["meme_shock"]).normalize(headroom=1.5) - 1
 
     dialogue_track = AudioSegment.silent(duration=200, frame_rate=SR)
     current_ms = 200
     punchline_ms = 0
     sfx_events = []
-    meme_events = []
+    bgm_mute_windows = []
+    visual_cues = []
     scenes = []
 
     for idx, item in enumerate(script_data["scenes"]):
         speaker = item["speaker"]
         role = item["role"]
+        tag = item.get("tag", "NORMAL")
+
+        # Deadpan silence beat before DRY_ROAST / DEADPAN line
+        if "DEADPAN" in tag and idx > 0:
+            deadpan_ms = 750
+            dialogue_track += AudioSegment.silent(duration=deadpan_ms, frame_rate=SR)
+            bgm_mute_windows.append((current_ms, current_ms + deadpan_ms))
+            visual_cues.append({
+                "type": "DEADPAN_STARE",
+                "speaker": speaker,
+                "start_s": round(current_ms / 1000.0, 3),
+                "end_s": round((current_ms + deadpan_ms) / 1000.0, 3),
+            })
+            current_ms += deadpan_ms
+
+        # Negative-gap Comedic Interruption (-160ms overlap)
+        if tag == "CUTOFF" and idx > 0:
+            overlap_ms = min(160, current_ms)
+            current_ms -= overlap_ms
+            dialogue_track = dialogue_track[:current_ms]
+            sfx_events.append((max(0, current_ms - 40), scratch_sfx))
+
         sc_start_ms = current_ms
         voice_obj = rohan if speaker == "raj" else pratham
-        len_scale = 0.85 if speaker == "raj" else (0.88 if speaker == "zorg" else 0.86)
+        len_scale = 0.85 if speaker == "raj" else (0.96 if "DRY_ROAST" in tag else (0.88 if speaker == "zorg" else 0.86))
         syn_cfg = SynthesisConfig(length_scale=len_scale)
 
-        # Pre-rolled Micro-SFX (-60ms pop, -50ms scratch, -80ms thud)
-        if idx > 0:
+        if idx > 0 and tag != "CUTOFF":
             sfx_events.append((max(0, sc_start_ms - 60), pop_sfx))
-        if role == "zorg_literal":
-            sfx_events.append((max(0, sc_start_ms - 50), scratch_sfx))
         if role == "finale":
             punchline_ms = sc_start_ms
             sfx_events.append((max(0, sc_start_ms - 80), thud_sfx))
 
         timed_words = []
         vo_start_ms = current_ms
+        base_pitch = 1.0905 if (speaker == "zorg" and "DRY_ROAST" not in tag) else 1.0
+        fx_mode = "DRY_ROAST" if "DRY_ROAST" in tag else ("CUTOFF" if tag == "CUTOFF" else "NORMAL")
 
         for pidx, ph in enumerate(item["phrases"]):
             norm_txt = normalize_hindi_for_piper(ph["text"])
@@ -159,18 +207,7 @@ def main() -> None:
 
             with wave.open(raw_wav, "wb") as wf:
                 voice_obj.synthesize_wav(norm_txt, wf, syn_config=syn_cfg)
-
-            if speaker == "zorg":
-                factor = 1.0905
-                subprocess.run(
-                    ["ffmpeg", "-y", "-i", raw_wav, "-af", f"asetrate={SR}*{factor},aresample={SR},atempo={1/factor}", "-ar", str(SR), "-ac", "1", proc_wav],
-                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                )
-            else:
-                subprocess.run(
-                    ["ffmpeg", "-y", "-i", raw_wav, "-ar", str(SR), "-ac", "1", proc_wav],
-                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                )
+            apply_sarcastic_vocal_fx(raw_wav, proc_wav, mode=fx_mode, base_factor=base_pitch)
 
             seg = trim_silence_pydub(AudioSegment.from_wav(proc_wav), thresh_dbfs=-45.0).normalize(headroom=1.0)
             seg_dur_s = len(seg) / 1000.0
@@ -192,21 +229,26 @@ def main() -> None:
                 dialogue_track += AudioSegment.silent(duration=120, frame_rate=SR)
                 current_ms += 120
 
-        # Ripple Meme Insertion after Scene 3 (zorg_literal: "ENGINEERS?!")
+        # Ripple Meme Insertion after Scene 3 (zorg_literal)
         if role == "zorg_literal":
             meme_start_ms = current_ms
             meme_end_ms = meme_start_ms + len(meme_sfx)
             dialogue_track += AudioSegment.silent(duration=len(meme_sfx), frame_rate=SR)
             sfx_events.append((meme_start_ms, meme_sfx))
-            meme_events.append({
+            visual_cues.append({
                 "type": "MEME_ZOOM",
                 "speaker": "zorg",
                 "start_s": round(meme_start_ms / 1000.0, 3),
                 "end_s": round(meme_end_ms / 1000.0, 3),
             })
             current_ms = meme_end_ms
+        elif "DRY_ROAST" in tag:
+            sfx_events.append((max(0, current_ms - 50), boom_sfx))
+            bgm_mute_windows.append((current_ms, current_ms + 450))
+            dialogue_track += AudioSegment.silent(duration=650, frame_rate=SR)
+            current_ms += 650
         else:
-            gap_ms = 900 if idx == len(script_data["scenes"]) - 1 else 160
+            gap_ms = 800 if idx == len(script_data["scenes"]) - 1 else 160
             dialogue_track += AudioSegment.silent(duration=gap_ms, frame_rate=SR)
             current_ms += gap_ms
 
@@ -215,6 +257,7 @@ def main() -> None:
             "id": item["id"],
             "role": role,
             "speaker": speaker,
+            "tag": tag,
             "words": timed_words,
             "vo_start": round(vo_start_ms / 1000.0, 3),
             "scene_start": round(sc_start_ms / 1000.0, 3),
@@ -226,7 +269,6 @@ def main() -> None:
     total_ms = len(dialogue_track)
     total_dur = round(total_ms / 1000.0, 3)
 
-    # Beat-Drop Alignment via librosa.onset.onset_strength
     y_bgm, sr_bgm = librosa.load(BGM_WAV, duration=60.0)
     onset_env = librosa.onset.onset_strength(y=y_bgm, sr=sr_bgm)
     t_drop_ms = int(librosa.frames_to_time(np.argmax(onset_env), sr=sr_bgm) * 1000)
@@ -237,20 +279,23 @@ def main() -> None:
         raw_bgm += raw_bgm
     bgm_slice = raw_bgm[bgm_offset_ms : bgm_offset_ms + total_ms]
 
-    # 3-Stage Gain Envelope: Intro (-4dB) -> Dialogue (-20dB) -> Punchline (-3dB)
     intro_ms = min(1500, punchline_ms)
     part_intro = bgm_slice[:intro_ms] - 4
     part_mid = bgm_slice[intro_ms:punchline_ms] - 20
     part_outro = bgm_slice[punchline_ms:] - 3
-    ducked_bgm = part_intro.append(part_mid, crossfade=100).append(part_outro, crossfade=120)
-    ducked_bgm = ducked_bgm[:total_ms]
+    ducked_bgm = part_intro.append(part_mid, crossfade=100).append(part_outro, crossfade=120)[:total_ms]
+
+    # Hard-mute BGM (-60 dB) during DEADPAN_STARE and DRY_ROAST landing beats
+    for ms0, ms1 in bgm_mute_windows:
+        ms1 = min(ms1, len(ducked_bgm))
+        if ms1 > ms0:
+            ducked_bgm = ducked_bgm[:ms0] + AudioSegment.silent(duration=(ms1 - ms0), frame_rate=SR) + ducked_bgm[ms1:]
 
     final_mix = ducked_bgm.overlay(dialogue_track)
     for pos_ms, sfx_clip in sfx_events:
         final_mix = final_mix.overlay(sfx_clip, position=pos_ms)
     final_mix.export(RAW_MIX_WAV, format="wav")
 
-    # Normalize to -14 LUFS stereo
     subprocess.run(
         ["ffmpeg", "-y", "-i", RAW_MIX_WAV, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", MASTER_WAV],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -266,16 +311,14 @@ def main() -> None:
             "total_duration": total_dur,
             "fps": FPS,
             "punchline_s": round(punchline_ms / 1000.0, 3),
-            "t_drop_s": round(t_drop_ms / 1000.0, 3),
-            "bgm_offset_s": round(bgm_offset_ms / 1000.0, 3),
             "reveal_t": scenes[script_data["climax_silence_drop_scene"] - 1]["scene_start"],
-            "meme_events": meme_events,
+            "visual_cues": visual_cues,
             "master_wav": MASTER_WAV,
             "scenes": scenes,
             "lip_sync_rms": lip_sync_rms,
         }, f, ensure_ascii=False, indent=2)
 
-    print(f"Generated {MASTER_WAV} ({total_dur:.2f}s, punchline={punchline_ms/1000:.2f}s, t_drop={t_drop_ms/1000:.2f}s, bgm_offset={bgm_offset_ms/1000:.2f}s)")
+    print(f"Generated Sarcasm+Meme {MASTER_WAV} ({total_dur:.2f}s, cues={len(visual_cues)})")
 
 
 if __name__ == "__main__":

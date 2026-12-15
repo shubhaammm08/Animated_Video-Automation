@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 26 end-to-end `9:16` animated video projects, 32 open-source production skills, and reference assets.
+A collection of 26 end-to-end `9:16` animated video projects, 33 open-source production skills, and reference assets.
 
 ## Directory Layout
 
@@ -45,6 +45,7 @@ A collection of 26 end-to-end `9:16` animated video projects, 32 open-source pro
 | `trending-song-scout` | Custom skill | Scouts top-viewed Shorts for a topic via `yt-dlp` and extracts the viral song |
 | `educational-character-bible` | Custom skill | 9-Concept 2D Character Bible (Zorg-7 & Raj, Cortex & Spark, Grog & Arthur, etc.) |
 | `viral-audio-meme-timing` | Custom skill | `librosa` beat-drop offset, 3-stage gain envelope, pre-roll SFX & ripple meme zoom |
+| `sarcasm-humor-timing` | Custom skill | `[DEADPAN]` BGM dropouts, `[CUTOFF]` `-160ms` overlaps & `[DRY_ROAST]` `-2 st` prosody |
 
 ## Projects Index (`projects/`)
 

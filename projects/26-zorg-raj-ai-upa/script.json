@@ -53,6 +53,7 @@
       "role": "zorg_literal",
       "speaker": "zorg",
       "emotion": "Doubt",
+      "tag": "CUTOFF",
       "phrases": [
         {
           "text": "इंजीनियर?! मेरे स्कैनर में तो सिर्फ़ Tokens और मैथ्स के नंबर दिख रहे हैं!",
@@ -95,6 +96,7 @@
       "role": "finale",
       "speaker": "zorg",
       "emotion": "Goosebumps",
+      "tag": "DEADPAN_DRY_ROAST",
       "phrases": [
         {
           "text": "नोट कर लिया! पृथ्वी पर ज्ञान कम... और कॉन्फिडेंस बहुत ज़्यादा है!",
