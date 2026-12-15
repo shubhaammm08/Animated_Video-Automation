@@ -1,6 +1,6 @@
 # Video Production Playbook — Mistakes Avoided, Rules & User Preferences
 
-> **Mandatory Pre-Flight Reference:** Read this file before planning, scripting, rendering, or delivering any new video in this repository.
+> **Mandatory Pre-Flight Reference:** Read this file and run `skills/master-production-guardrails/preflight_guardrails.py` before planning, scripting, rendering, or delivering any new video in this repository.
 
 ---
 
