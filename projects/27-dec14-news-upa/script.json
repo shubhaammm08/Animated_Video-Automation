@@ -1,0 +1,184 @@
+{
+  "title": "Dec 14, 2026 Top 10 News — Zorg-7 & Raj",
+  "genre": "news_explainer_upa",
+  "has_dialogue": true,
+  "climax_silence_drop_scene": 11,
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook_cloud",
+      "speaker": "zorg",
+      "card_top": "DEC 14: EARTH'S WILDEST DAY",
+      "card_main": "300 FLIGHTS GROUNDED?!",
+      "card_accent": "#74C69D",
+      "visual_prop": "azure_outage",
+      "phrases": [
+        {
+          "text": "राज, कल एक क्लाउड क्रैश हुआ और तुम्हारे 300 प्लेन ज़मीन पर रुक गए?!",
+          "words": ["RAJ,", "300", "PLANES", "GROUNDED", "BY", "CLOUD?!"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "role": "raj_azure",
+      "speaker": "raj",
+      "tag": "CUTOFF",
+      "card_top": "DEC 14: EARTH'S WILDEST DAY",
+      "card_main": "MICROSOFT AZURE GLITCH!",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "अरे ब्रो, आसमान का क्लाउड नहीं—Microsoft Azure! टेक ग्लिच था!",
+          "words": ["NOT", "SKY", "CLOUD—", "AZURE", "GLITCH!"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "role": "raj_sports_space",
+      "speaker": "raj",
+      "card_top": "KOHLI: 86TH TON | GEMINIDS",
+      "card_main": "150 METEORS + 56TH ODI!",
+      "card_accent": "#E0A526",
+      "visual_prop": "kohli_geminids",
+      "phrases": [
+        {
+          "text": "पर असली आसमान में कल 150 शूटिंग स्टार्स गिरे Geminid मेटियोर शावर में—और नीचे Virat Kohli ने 56th ODI सेंचुरी मार के सचिन का रिकॉर्ड तोड़ दिया!",
+          "words": ["150", "METEORS", "FELL,", "AND", "KOHLI", "HIT", "56TH", "ODI", "TON!"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "zorg_marsh",
+      "speaker": "zorg",
+      "card_top": "CRICKET TRANSFER ALERT",
+      "card_main": "MITCHELL MARSH?",
+      "card_accent": "#74C69D",
+      "phrases": [
+        {
+          "text": "और मिचेल मार्श?",
+          "words": ["AND", "MITCHELL", "MARSH?"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "raj_marsh",
+      "speaker": "raj",
+      "tag": "CUTOFF",
+      "card_top": "CRICKET TRANSFER ALERT",
+      "card_main": "IPL -> PSL NEXT SEASON!",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "IPL छोड़ के PSL चला गया!",
+          "words": ["LEFT", "IPL", "FOR", "PSL!"]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "zorg_global",
+      "speaker": "zorg",
+      "card_top": "G20 MIAMI | INDIA-CANADA",
+      "card_main": "$48B CEPA TRADE DEAL!",
+      "card_accent": "#74C69D",
+      "visual_prop": "cepa_deal",
+      "phrases": [
+        {
+          "text": "Miami में G20 समिट चल रहा है, पर तुम लोग Canada से 48 बिलियन डॉलर की ट्रेड डील साइन कर रहे हो?",
+          "words": ["G20", "IN", "MIAMI,", "AND", "$48B", "CANADA", "DEAL?"]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "role": "raj_national",
+      "speaker": "raj",
+      "card_top": "REPUBLIC DAY | UCC",
+      "card_main": "SRI LANKA | RAJASTHAN 5TH!",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "प्लस श्रीलंका के प्रेसिडेंट को Republic Day चीफ़ गेस्ट बुलाया, और राजस्थान UCC पास करने वाला 5th स्टेट बन गया!",
+          "words": ["SRI", "LANKA", "GUEST,", "RAJASTHAN", "PASSES", "UCC!"]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "role": "zorg_quake",
+      "speaker": "zorg",
+      "tag": "RESPECTFUL_DIP",
+      "card_top": "CHINA GANSU EARTHQUAKE",
+      "card_main": "62 DEAD, 120+ INJURED",
+      "card_accent": "#4E6E44",
+      "phrases": [
+        {
+          "text": "एक सेकंड—चीन के Gansu में भयानक भूकंप आया, जिसमें 62 लोगों की जान गई...",
+          "words": ["GANSU", "QUAKE:", "62", "LIVES", "LOST..."]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "role": "zorg_tiger",
+      "speaker": "zorg",
+      "card_top": "8-DAY TIGER CHASE",
+      "card_main": "VANDALUR, TAMIL NADU!",
+      "card_accent": "#74C69D",
+      "visual_prop": "tiger_chase",
+      "phrases": [
+        {
+          "text": "और तमिलनाडु में एक टाइगर 8 दिन से भाग रहा था?!",
+          "words": ["AND", "A", "TIGER", "RAN", "8", "DAYS?!"]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "role": "raj_tiger",
+      "speaker": "raj",
+      "card_top": "8-DAY TIGER CHASE",
+      "card_main": "SAFELY RECAPTURED!",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "पकड़ लिया ब्रो, सेफ़ है!",
+          "words": ["CAUGHT", "HIM,", "ALL", "SAFE!"]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "role": "finale_zorg",
+      "speaker": "zorg",
+      "tag": "DEADPAN_DRY_ROAST",
+      "card_top": "EARTH LOGBOOK:",
+      "card_main": "CHAOS LEVEL = 100%",
+      "card_accent": "#74C69D",
+      "phrases": [
+        {
+          "text": "नोट कर लिया! एक ही दिन में क्लाउड क्रैश, मेटियोर शावर, और टाइगर चेज़—अर्थ पर बोरिंग दिन कब आता है?",
+          "words": ["NOTE", "TO", "GALAXY:", "WHEN", "IS", "EARTH", "BORING?"]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "role": "finale_loop",
+      "speaker": "raj",
+      "card_top": "EARTH LOGBOOK:",
+      "card_main": "CHAOS LEVEL = 100%",
+      "card_accent": "#E0A526",
+      "phrases": [
+        {
+          "text": "कभी नहीं, क्योंकि कल फिर—",
+          "words": ["NEVER!", "BECAUSE", "TOMORROW..."]
+        }
+      ]
+    }
+  ]
+}
