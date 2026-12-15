@@ -200,7 +200,9 @@ def main() -> None:
             ["ffmpeg", "-y", "-stream_loop", "-1", "-i", bgm_mp3, "-t", str(total_dur), "-ar", str(SR), "-ac", "1", bgm_wav],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
-        score = read_wav_mono(bgm_wav)[:n_total] * 0.22
+        raw = read_wav_mono(bgm_wav)[:n_total]
+        score = np.zeros(n_total, dtype=np.float32)
+        score[: len(raw)] = raw * 0.25
     else:
         t = np.arange(n_total, dtype=np.float32) / SR
         score = 0.04 * np.sin(2 * np.pi * 110.0 * t)
@@ -228,7 +230,7 @@ def main() -> None:
         rms = float(np.sqrt(np.mean(vo_track[s0:s1] ** 2))) if s1 > s0 else 0.0
         lip_sync_rms.append(round(min(1.0, rms / 0.16), 3))
         if rms > 0.015:
-            duck[s0:s1] = 0.16
+            duck[s0:s1] = 0.12  # ~12% under dialogue
     duck = np.convolve(duck, np.ones(900, dtype=np.float32) / 900.0, mode="same")
 
     master_L = np.clip(vo_left + score * duck, -0.95, 0.95)

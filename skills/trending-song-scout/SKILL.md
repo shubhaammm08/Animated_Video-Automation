@@ -1,0 +1,19 @@
+---
+name: trending-song-scout
+description: "Scout top-viewed YouTube Shorts / Reels for a project's exact topic via yt-dlp, identify the viral background song or trending BGM track they use, download it to assets/audio/bgm_viral.mp3, and duck it to ~12% under dialogue."
+---
+
+# Trending Song Scout (Topic-Matched Viral Audio)
+
+## 1. Workflow: Match Song to What Top Reels Actually Use
+1. **Inspect Project Topic**: Read `script.json` (`title`, `genre`, `emotion`) to form a topic Shorts query (e.g. `"how chatgpt works ai #shorts"`, `"krishna shishupala #shorts"`).
+2. **Scout Top-Viewed Shorts**: Run `scout_viral_song.py` (`yt-dlp` metadata scan across top 8–10 Shorts on the topic, ranked by `view_count`):
+   ```bash
+   python skills/trending-song-scout/scout_viral_song.py "<topic query>" projects/<project>/assets/audio/bgm_viral.mp3
+   ```
+3. **Extract / Fetch the Trending Track**:
+   - If the top-viewed Short carries `track` + `artist` metadata, `scout_viral_song.py` searches and downloads that exact trending song (`<track> <artist> audio`) to `assets/audio/bgm_viral.mp3`.
+   - Otherwise, it falls back to the highest-viewed viral background-music search for that topic's genre.
+4. **Duck & Mix (`~12%` Under Dialogue)**:
+   - Keep `bgm_viral.mp3` ducked to `0.12` (`~12%`) whenever `vo_rms > 0.015`, rising gently in pauses and cutting cleanly for the climax `[SILENCE DROP]`.
+   - Note: Using exact commercial viral songs is ideal for Instagram Reels; for monetized YouTube Shorts, swap in a copyright-free/instrumental cover if Content-ID flags it.
