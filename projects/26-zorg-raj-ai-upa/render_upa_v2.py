@@ -232,6 +232,7 @@ window.renderFrame = function(state) {
   const diagLayer = document.getElementById("diagramLayer");
   const charLayer = document.getElementById("charLayer");
   const capLayer = document.getElementById("captionLayer");
+  const camWorld = document.getElementById("camWorld");
   const hitFlash = document.getElementById("hitFlash");
 
   diagLayer.innerHTML = "";
@@ -281,13 +282,21 @@ window.renderFrame = function(state) {
     charLayer.appendChild(drawZorg({
       x: 295, y: 1020 + zorgDy + breath, scale: zorgScale, opacity: zorgOp,
       mouthState: zorgMouth, blink, writing: (spk === "zorg" || state.sceneRole === "finale"),
-      eyesShock: (state.sceneRole === "zorg_literal"), t
+      eyesShock: (state.sceneRole === "zorg_literal" || state.inMeme), t
     }));
     charLayer.appendChild(drawRaj({
       x: 785, y: 1020 + rajDy - breath, scale: rajScale, opacity: rajOp,
       mouthState: rajMouth, blink, gestAngle: (spk === "raj" ? -14 : 0),
       smugBrows: (state.sceneRole === "raj_bluff" || state.sceneRole === "raj_confident"), t
     }));
+  }
+
+  // Camera zoom-in (1.06 -> 1.18) on Zorg-7 during MEME_ZOOM ripple window
+  if (!state.isCover && state.inMeme) {
+    const zScale = 1.06 + 0.12 * Math.min(1, state.memeProg || 0);
+    camWorld.setAttribute("transform", `translate(295, 920) scale(${zScale}) translate(-295, -920)`);
+  } else {
+    camWorld.setAttribute("transform", "");
   }
 
   if (!state.isCover && dtRev >= 0 && dtRev < 0.14) {
@@ -358,6 +367,7 @@ def main():
     fps = timing["fps"]
     reveal_t = timing["reveal_t"]
     scenes = timing["scenes"]
+    meme_events = timing.get("meme_events", [])
     rms_arr = timing["lip_sync_rms"]
     n_frames = int(round(total_dur * fps))
 
@@ -425,11 +435,18 @@ def main():
                 t = fidx / fps
                 rms = rms_arr[min(fidx, len(rms_arr) - 1)]
                 sc, chunk, c_start = get_chunk_for_time(scenes, t)
+                in_meme, meme_prog = False, 0.0
+                for me in meme_events:
+                    if me["start_s"] <= t <= me["end_s"]:
+                        in_meme = True
+                        meme_prog = (t - me["start_s"]) / max(0.1, me["end_s"] - me["start_s"])
+                        break
                 page.evaluate(
                     "(s) => window.renderFrame(s)",
                     {
                         "t": t, "reveal_t": reveal_t, "rms": rms,
                         "sceneRole": sc["role"], "activeSpeaker": sc["speaker"],
+                        "inMeme": in_meme, "memeProg": meme_prog,
                         "captionWords": chunk, "chunkStart": c_start, "isCover": False,
                     },
                 )

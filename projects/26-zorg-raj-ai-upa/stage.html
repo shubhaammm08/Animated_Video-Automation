@@ -205,6 +205,7 @@ window.renderFrame = function(state) {
   const diagLayer = document.getElementById("diagramLayer");
   const charLayer = document.getElementById("charLayer");
   const capLayer = document.getElementById("captionLayer");
+  const camWorld = document.getElementById("camWorld");
   const hitFlash = document.getElementById("hitFlash");
 
   diagLayer.innerHTML = "";
@@ -254,13 +255,21 @@ window.renderFrame = function(state) {
     charLayer.appendChild(drawZorg({
       x: 295, y: 1020 + zorgDy + breath, scale: zorgScale, opacity: zorgOp,
       mouthState: zorgMouth, blink, writing: (spk === "zorg" || state.sceneRole === "finale"),
-      eyesShock: (state.sceneRole === "zorg_literal"), t
+      eyesShock: (state.sceneRole === "zorg_literal" || state.inMeme), t
     }));
     charLayer.appendChild(drawRaj({
       x: 785, y: 1020 + rajDy - breath, scale: rajScale, opacity: rajOp,
       mouthState: rajMouth, blink, gestAngle: (spk === "raj" ? -14 : 0),
       smugBrows: (state.sceneRole === "raj_bluff" || state.sceneRole === "raj_confident"), t
     }));
+  }
+
+  // Camera zoom-in (1.06 -> 1.18) on Zorg-7 during MEME_ZOOM ripple window
+  if (!state.isCover && state.inMeme) {
+    const zScale = 1.06 + 0.12 * Math.min(1, state.memeProg || 0);
+    camWorld.setAttribute("transform", `translate(295, 920) scale(${zScale}) translate(-295, -920)`);
+  } else {
+    camWorld.setAttribute("transform", "");
   }
 
   if (!state.isCover && dtRev >= 0 && dtRev < 0.14) {
