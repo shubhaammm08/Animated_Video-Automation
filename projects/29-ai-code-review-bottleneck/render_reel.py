@@ -650,22 +650,34 @@ def main():
         with multiprocessing.Pool(processes=len(tasks)) as pool:
             pool.map(_render_worker, tasks)
 
+        tmp_mp4 = os.path.join(RENDERS_DIR, "_tmp_out.mp4")
         ff_cmd = [
             "ffmpeg", "-y",
             "-framerate", str(fps),
             "-i", os.path.join(frames_dir, "f_%05d.jpg"),
             "-i", master_wav,
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-g", "15", "-bf", "0", "-preset", "medium", "-crf", "16",
-            "-c:a", "aac", "-b:a", "192k", "-shortest",
-            FINAL_MP4,
+            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
+            "-pix_fmt", "yuv420p", "-g", "15", "-bf", "0", "-preset", "medium", "-crf", "16",
+            "-c:a", "aac", "-b:a", "192k", "-ac", "2",
+            "-movflags", "+faststart", "-shortest",
+            tmp_mp4,
         ]
         with open(FFMPEG_LOG, "w", encoding="utf-8") as logf:
             ret = subprocess.call(ff_cmd, stdout=subprocess.DEVNULL, stderr=logf)
             if ret != 0:
                 raise RuntimeError(f"FFmpeg failed ({ret}); see {FFMPEG_LOG}")
 
+        # Verify zero decode errors before replacing final MP4
+        chk = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", tmp_mp4, "-f", "null", "-"],
+            capture_output=True, text=True,
+        )
+        if chk.returncode != 0 or chk.stderr.strip():
+            raise RuntimeError(f"MP4 decode verification failed: {chk.stderr[:500]}")
+        os.replace(tmp_mp4, FINAL_MP4)
+
         shutil.rmtree(frames_dir, ignore_errors=True)
-        print(f"Rendered {n_frames} frames -> {FINAL_MP4}")
+        print(f"Rendered & verified {n_frames} frames -> {FINAL_MP4}")
         print(f"QA sheet saved -> {QA_PNG}")
 
 
