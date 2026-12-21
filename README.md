@@ -1,12 +1,13 @@
 # Animated Video Automation
 
-A collection of 29 end-to-end `9:16` animated video projects, 35 open-source production skills, and reference assets.
+A collection of 29 end-to-end `9:16` animated video projects, 36 open-source production skills, reusable templates, and reference assets.
 
 ## Directory Layout
 
 - `VIDEO_PRODUCTION_PLAYBOOK.md` — Mandatory pre-flight checklist of mistakes avoided, technical rules, and user preferences
 - `projects/` — All animated video projects (source scripts, audio, assets, previews, and final MP4s)
 - `skills/` — Installed open-source animation & character creation skills
+- `templates/` — Reusable multi-character Reel templates (`dev-cave-3char-reel/`)
 - `references/` — Reference clips (`Video-28326.mp4`)
 
 ## Skills Index (`skills/`)
@@ -48,6 +49,7 @@ A collection of 29 end-to-end `9:16` animated video projects, 35 open-source pro
 | `sarcasm-humor-timing` | Custom skill | `[DEADPAN]` BGM dropouts, `[CUTOFF]` `-160ms` overlaps & `[DRY_ROAST]` `-2 st` prosody |
 | `video-retention-camera-rig` | Custom skill | Virtual camera punch-ins (`1.22x`–`1.42x`), 4-layer procedural rig, PiP stickers, cold-open loop & `lore.json` |
 | `master-production-guardrails` | Custom skill | Pre-flight validator (`preflight_guardrails.py`): 2.5s backstory hook, 32–42s cap, phonetic Hinglish & UI locks |
+| `dev-cave-3char-reel` | Custom skill | 75s 3-character dev-cave comedy Reel template (`templates/dev-cave-3char-reel/`) with B-roll & faststart QA |
 
 ## Projects Index (`projects/`)
 
