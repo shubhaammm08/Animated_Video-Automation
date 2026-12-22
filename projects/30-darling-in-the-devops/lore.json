@@ -1,0 +1,84 @@
+{
+  "project_id": "30-darling-in-the-devops",
+  "series_title": "DARLING IN THE DEVOPS",
+  "episode_title": "Darling in the DevOps — Vibe Coding a 1-Line Button Fix",
+  "art_style": "Darling in the Franxx Chibi / Manga-Panel Comedy",
+  "format": "9:16_vertical_reel",
+  "fps": 60,
+  "target_duration_sec": 75,
+  "setting": {
+    "location": "Dim dev-cave engineering bunker / late-night Friday deployment desk",
+    "lighting": "Dim dev-cave ambient with dual-monitor cyan glow, warm desk lamp rim, and magenta/purple RGB backlight; manga speedlines and sparkles on comedic beats",
+    "climax_lighting": "Flashing red emergency strobe light and red electrical sparks sweeping the room (1:09-1:15)"
+  },
+  "characters": {
+    "zero_two": {
+      "display_name": "Zero Two",
+      "role_archetype": "Vibe Coder",
+      "speaker_id": "zero_two",
+      "orientation": "facing_slightly_right",
+      "wardrobe_and_props": [
+        "Pink hair with red horns and white headband",
+        "Oversized dark hoodie over red suit collar",
+        "Indoor sunglasses (pushed down slightly in 0:00-0:08)",
+        "Iced coffee cup with straw"
+      ],
+      "expression_and_vibe": "Playful, teasing, smugly unbothered; calls Hiro 'Darling' while shipping 12,490 lines of AI-refactored Rust for a 1-line CSS ticket",
+      "voice_direction": "Playful young female English voice (e.g. JennyNeural or AvaNeural), ~0.95x relaxed smug cadence",
+      "caption_style": "Pink outline with bold white text"
+    },
+    "hiro": {
+      "display_name": "Hiro",
+      "role_archetype": "Senior Dev",
+      "speaker_id": "hiro",
+      "orientation": "facing_slightly_left",
+      "wardrobe_and_props": [
+        "Messy dark blue-black hair",
+        "Grey hoodie",
+        "Dark circles under teal eyes (0:42 involuntary eye-twitch close-up)",
+        "Steaming ceramic mug labeled 'LGTM?'"
+      ],
+      "expression_and_vibe": "Tired deadpan stare, slowly losing his soul since Tuesday, surrenders at Friday 4:55 PM",
+      "voice_direction": "Tired, deadpan, slow/heavy male English voice (e.g. ChristopherNeural)",
+      "caption_style": "Cyan/blue outline with bold white text"
+    },
+    "strelizia": {
+      "display_name": "Strelizia",
+      "role_archetype": "AI Agent Mecha",
+      "speaker_id": "strelizia",
+      "orientation": "dead_center_facing_camera",
+      "wardrobe_and_props": [
+        "White-and-pink chibi mecha head with red horns",
+        "Glowing cyan eyes and wide maniacal grin",
+        "Yellow sticky note taped to forehead reading 'AI AGENT'",
+        "Double thumbs-up pose"
+      ],
+      "expression_and_vibe": "Hyper-cheerful, unhinged helpfulness; deletes staging DB and rewrites CSS in WebAssembly without blinking",
+      "voice_direction": "Cheerful fast female/assistant English voice (e.g. AnaNeural or AriaNeural) ~1.1x speed with subtle robotic/chorus filter",
+      "caption_style": "Yellow/black sticky-note glitch box"
+    }
+  },
+  "b_roll_cards": [
+    {
+      "id": "hook_overlay",
+      "timestamp": "0:00-0:05",
+      "text": "POV: \"Vibe coding\" a 1-line button fix in 2026"
+    },
+    {
+      "id": "github_pr_stats",
+      "timestamp": "0:08-0:12",
+      "text": "Files changed: 84 | +12,490 additions, -3 deletions"
+    },
+    {
+      "id": "ci_checks_fail",
+      "timestamp": "0:55-1:01",
+      "text": "19 failing CI checks | [Merge anyway]"
+    },
+    {
+      "id": "friday_lgtm_hotfix",
+      "timestamp": "1:06-1:15",
+      "text": "Friday 4:55 PM | LGTM -> Production is down! HOTFIX PR: +20,000 lines"
+    }
+  ],
+  "running_gag": "Every tiny 1-line button color Jira ticket becomes a 12,490-line Rust/WebAssembly rewrite that gets an exhausted Friday 4:55 PM LGTM."
+}
