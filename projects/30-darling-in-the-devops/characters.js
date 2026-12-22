@@ -1,8 +1,9 @@
 // 4-Layer Procedural 2D Character Registry for Project 30: Darling in the DevOps
-// Style: Darling in the Franxx Chibi / Manga-Panel Comedy in dim dev-cave lighting
+// Style: Darling in the Franxx (Masayoshi Tanaka / Shigeto Koyama / Hiroyuki Imaishi cues)
 window.CHAR_REGISTRY = {
-  // 1. ZERO TWO (Vibe Coder): pink hair, red horns, white headband, oversized dark hoodie over red suit collar,
-  //    indoor sunglasses (pushed down slightly in 0:00-0:08), iced coffee, facing slightly right.
+  // 1. ZERO TWO (Vibe Coder): asymmetric tapered framing bangs, curved red horns integrated into white headband,
+  //    oversized dark hoodie over red suit collar with slight shoulder/collar tilt, indoor sunglasses (pushed down 0:00-0:08),
+  //    smug half-lids, raised brows over sunglasses, iced coffee, facing slightly right.
   zero_two: function(el, opts) {
     const g = el("g", {
       transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`,
@@ -14,57 +15,77 @@ window.CHAR_REGISTRY = {
     const pushedDown = Boolean(opts.sunglassesPushedDown || t <= 8.0);
     const blankStare = Boolean(opts.blankStare);
 
-    // Layer 1: Back Hair + Oversized Dark Hoodie over Red Pilot Suit Collar
-    // Long flowing pink back hair
+    // Layer 1: Asymmetric Flowing Back Hair + Oversized Dark Hoodie with Slight Shoulder/Collar Tilt
+    // Flowing tapered pink back hair (asymmetric Masayoshi Tanaka silhouette)
     el("path", {
-      d: "M-92,-130 Q-118,-20 -106,145 Q-72,165 -55,110 L55,110 Q75,165 108,140 Q118,-20 90,-130 Z",
-      fill: "#DB2777"
+      d: "M-84,-138 Q-116,-35 -114,98 Q-108,142 -88,162 Q-76,125 -68,95 L56,105 Q74,148 94,158 Q112,115 106,45 Q104,-55 82,-135 Z",
+      fill: "#DB2777",
+      stroke: "#831843",
+      "stroke-width": 2.5
     }, g);
+    // Tapered left/right back-hair strands
     el("path", {
-      d: "M-86,-125 Q-108,-15 -98,132 Q-78,142 -66,105 L-62,-95 Z",
+      d: "M-82,-128 Q-106,-25 -98,128 Q-84,112 -74,78 L-66,-98 Z",
       fill: "#F472B6"
     }, g);
-
-    // Oversized dark hoodie torso
     el("path", {
-      d: "M-108,265 Q-112,55 -72,-14 L72,-14 Q112,55 108,265 Z",
+      d: "M78,-124 Q98,-20 92,122 Q80,108 70,74 L62,-96 Z",
+      fill: "#F472B6",
+      opacity: 0.78
+    }, g);
+
+    // Slight smug shoulder/collar tilt (-2.5 deg)
+    const torsoG = el("g", {transform: "rotate(-2.5 0 40)"}, g);
+
+    // Oversized dark hoodie torso (relaxed drop-shoulder silhouette)
+    el("path", {
+      d: "M-114,265 Q-116,52 -74,-18 L70,-10 Q114,58 110,265 Z",
       fill: "#1E2235",
       stroke: "#090D16",
       "stroke-width": 4
-    }, g);
+    }, torsoG);
+    // Hoodie shoulder & sleeve folds
+    el("path", {
+      d: "M-88,54 Q-68,78 -56,118 M84,58 Q66,84 58,120",
+      fill: "none",
+      stroke: "#0F172A",
+      "stroke-width": 3,
+      "stroke-linecap": "round",
+      opacity: 0.7
+    }, torsoG);
     // Magenta RGB rim on left, cyan monitor glow on right
     el("path", {
-      d: "M-108,265 Q-112,55 -72,-14 L-54,-14 Q-88,55 -86,265 Z",
+      d: "M-114,265 Q-116,52 -74,-18 L-56,-16 Q-92,52 -90,265 Z",
       fill: "#EC4899",
-      opacity: 0.25
-    }, g);
+      opacity: 0.28
+    }, torsoG);
     el("path", {
-      d: "M72,-14 Q112,55 108,265 L90,265 Q92,55 56,-14 Z",
+      d: "M70,-10 Q114,58 110,265 L92,265 Q94,58 54,-10 Z",
       fill: "#38BDF8",
-      opacity: 0.20
-    }, g);
-    // Red Franxx pilot suit high collar peeking out of hoodie
+      opacity: 0.22
+    }, torsoG);
+    // Red Franxx pilot suit high collar peeking out of hoodie (tilted slightly)
     el("path", {
-      d: "M-44,-20 L-28,28 L0,42 L28,28 L44,-20 L26,-28 L0,-10 L-26,-28 Z",
+      d: "M-46,-22 L-28,28 L2,42 L30,24 L46,-18 L26,-26 L0,-8 L-26,-28 Z",
       fill: "#DC2626",
       stroke: "#7F1D1D",
       "stroke-width": 3
-    }, g);
+    }, torsoG);
     el("path", {
-      d: "M-32,-16 L-18,18 L0,26 L18,18 L32,-16",
+      d: "M-34,-17 L-18,17 L1,26 L20,16 L34,-14",
       fill: "none",
       stroke: "#FACC15",
       "stroke-width": 2.5
-    }, g);
+    }, torsoG);
     // Hoodie drawstrings
     el("path", {
-      d: "M-20,18 Q-22,68 -16,105",
-      fill: "none", stroke: "#E2E8F0", "stroke-width": 5, "stroke-linecap": "round"
-    }, g);
+      d: "M-20,16 Q-22,68 -16,108",
+      fill: "none", stroke: "#E2E8F0", "stroke-width": 4.5, "stroke-linecap": "round"
+    }, torsoG);
     el("path", {
-      d: "M24,18 Q28,65 22,98",
-      fill: "none", stroke: "#E2E8F0", "stroke-width": 5, "stroke-linecap": "round"
-    }, g);
+      d: "M24,20 Q28,66 22,102",
+      fill: "none", stroke: "#E2E8F0", "stroke-width": 4.5, "stroke-linecap": "round"
+    }, torsoG);
 
     // Layer 2: Head Group (Facing slightly right)
     const headG = el("g", {
@@ -72,94 +93,118 @@ window.CHAR_REGISTRY = {
     }, g);
 
     // Neck
-    el("rect", {x: -20, y: -64, width: 40, height: 48, rx: 12, fill: "#FDE2D2"}, headG);
+    el("rect", {x: -18, y: -64, width: 36, height: 48, rx: 12, fill: "#FDE2D2"}, headG);
+    // Chin shadow on neck
+    el("path", {d: "M-16,-60 Q2,-48 18,-60 L18,-46 Q0,-38 -16,-48 Z", fill: "#F3C6B1", opacity: 0.65}, headG);
 
-    // Chibi Anime Head (shifted slightly right)
+    // Anime Head (tapered chin, facing slightly right)
     el("path", {
-      d: "M-52,-152 Q-54,-192 2,-192 Q58,-192 58,-146 Q58,-86 42,-66 Q10,-46 -18,-56 Q-50,-74 -52,-152 Z",
+      d: "M-50,-152 Q-52,-194 4,-194 Q58,-194 58,-144 Q58,-86 40,-66 Q12,-46 -16,-56 Q-48,-76 -50,-152 Z",
       fill: "#FFE8DA",
       stroke: "#2D1E2F",
       "stroke-width": 3.5
     }, headG);
     // Anime cheek blush
-    el("ellipse", {cx: -24, cy: -94, rx: 11, ry: 6, fill: "#FB7185", opacity: 0.45}, headG);
-    el("ellipse", {cx: 38, cy: -94, rx: 10, ry: 6, fill: "#FB7185", opacity: 0.45}, headG);
+    el("ellipse", {cx: -24, cy: -94, rx: 11, ry: 5.5, fill: "#FB7185", opacity: 0.42}, headG);
+    el("ellipse", {cx: 38, cy: -94, rx: 9.5, ry: 5.5, fill: "#FB7185", opacity: 0.42}, headG);
 
-    // Pink bangs & side locks
+    // White Headband (integrated cleanly with horn sockets)
     el("path", {
-      d: "M-58,-142 Q-56,-198 4,-198 Q62,-198 64,-138 Q50,-166 34,-154 Q20,-172 6,-146 Q-8,-172 -22,-146 Q-38,-168 -58,-142 Z",
+      d: "M-50,-164 Q4,-188 56,-162 L52,-147 Q4,-172 -46,-149 Z",
+      fill: "#F8FAFC",
+      stroke: "#94A3B8",
+      "stroke-width": 2.2
+    }, headG);
+
+    // Curved Red Horns integrated cleanly into the white headband
+    el("path", {
+      d: "M-34,-166 Q-48,-194 -46,-222 Q-30,-200 -18,-171 Z",
+      fill: "#EF4444",
+      stroke: "#7F1D1D",
+      "stroke-width": 2.5,
+      "stroke-linejoin": "round"
+    }, headG);
+    el("path", {
+      d: "M-34,-168 Q-43,-192 -43,-214 Q-34,-195 -26,-172 Z",
+      fill: "#FCA5A5",
+      opacity: 0.35
+    }, headG);
+    el("path", {
+      d: "M34,-166 Q50,-194 48,-222 Q30,-200 18,-171 Z",
+      fill: "#EF4444",
+      stroke: "#7F1D1D",
+      "stroke-width": 2.5,
+      "stroke-linejoin": "round"
+    }, headG);
+    el("path", {
+      d: "M34,-168 Q44,-192 44,-214 Q35,-195 26,-172 Z",
+      fill: "#FCA5A5",
+      opacity: 0.35
+    }, headG);
+
+    // Asymmetric, Tapered Framing Bangs (Masayoshi Tanaka cues)
+    // Crown & hair base above headband
+    el("path", {
+      d: "M-54,-154 Q-52,-200 4,-200 Q58,-200 60,-152 Q32,-172 4,-174 Q-26,-172 -54,-154 Z",
       fill: "#F472B6",
       stroke: "#831843",
       "stroke-width": 2.5
     }, headG);
+    // Long asymmetric tapered side-framing locks + swept forehead strands
+    el("path", {
+      d: "M-56,-156 Q-64,-108 -54,-56 Q-44,-82 -44,-122 L-38,-146 Q-32,-120 -26,-106 Q-20,-128 -16,-148 Q-6,-126 2,-112 Q8,-132 14,-150 Q24,-128 30,-116 Q38,-134 42,-148 Q50,-118 54,-66 Q64,-108 58,-154 Q30,-170 4,-170 Q-26,-170 -56,-156 Z",
+      fill: "#F472B6",
+      stroke: "#831843",
+      "stroke-width": 2.3,
+      "stroke-linejoin": "round"
+    }, headG);
     // Glossy anime hair highlight arc
     el("path", {
-      d: "M-34,-174 Q2,-186 38,-172",
-      fill: "none", stroke: "#FCE7F3", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.8
+      d: "M-32,-180 Q4,-190 36,-178",
+      fill: "none", stroke: "#FCE7F3", "stroke-width": 4.5, "stroke-linecap": "round", opacity: 0.85
     }, headG);
 
-    // White Headband
-    el("path", {
-      d: "M-50,-164 Q4,-186 56,-162 L52,-148 Q4,-170 -46,-150 Z",
-      fill: "#F8FAFC",
-      stroke: "#94A3B8",
-      "stroke-width": 2
-    }, headG);
-
-    // Red Horns poking through hair
-    el("path", {
-      d: "M-32,-176 L-48,-222 L-14,-184 Z",
-      fill: "#EF4444",
-      stroke: "#7F1D1D",
-      "stroke-width": 2.5,
-      "stroke-linejoin": "round"
-    }, headG);
-    el("path", {
-      d: "M34,-176 L54,-222 L18,-184 Z",
-      fill: "#EF4444",
-      stroke: "#7F1D1D",
-      "stroke-width": 2.5,
-      "stroke-linejoin": "round"
-    }, headG);
-
-    // Layer 3: Anime Eyes + Indoor Sunglasses (pushed down slightly in 0:00-0:08) + Smirk
+    // Layer 3: Smug Half-Lidded Anime Eyes + Indoor Sunglasses (pushed down in 0:00-0:08) + Raised Brows + Smirk
     const blinkScale = opts.blink !== undefined ? opts.blink : 1.0;
-    const eyeY = -118;
-    // Draw anime eyes behind/above sunglasses so they peek out when pushedDown
+    const eyeY = -117;
     [-16, 26].forEach((ex, idx) => {
       const ew = idx === 0 ? 15 : 13.5;
       const eyeG = el("g", {
         transform: `translate(${ex},${eyeY}) scale(1,${blinkScale}) translate(${-ex},${-eyeY})`
       }, headG);
-      el("ellipse", {cx: ex, cy: eyeY, rx: ew, ry: 15, fill: "#FFFFFF", stroke: "#1E1B2E", "stroke-width": 2.5}, eyeG);
+      el("ellipse", {cx: ex, cy: eyeY, rx: ew, ry: 14, fill: "#FFFFFF", stroke: "#1E1B2E", "stroke-width": 2.5}, eyeG);
       if (blankStare) {
-        // Tiny deadpan dot pupils for 0:45 blank stare
-        el("circle", {cx: ex + 2, cy: eyeY, r: 4, fill: "#0F766E"}, eyeG);
+        el("circle", {cx: ex + 2, cy: eyeY + 1, r: 4, fill: "#0F766E"}, eyeG);
       } else {
-        el("circle", {cx: ex + 2, cy: eyeY + 1, r: 9.5, fill: "#14B8A6"}, eyeG);
-        el("circle", {cx: ex + 2, cy: eyeY + 2, r: 4.5, fill: "#0F172A"}, eyeG);
-        el("circle", {cx: ex - 2, cy: eyeY - 4, r: 3.5, fill: "#FFFFFF"}, eyeG);
+        el("circle", {cx: ex + 2, cy: eyeY + 2, r: 9, fill: "#14B8A6"}, eyeG);
+        el("circle", {cx: ex + 2, cy: eyeY + 2.5, r: 4.5, fill: "#0F172A"}, eyeG);
+        el("circle", {cx: ex - 2, cy: eyeY - 2, r: 3.2, fill: "#FFFFFF"}, eyeG);
+        // Smug half-lid upper eyelid
+        el("path", {
+          d: `M${ex - ew - 1},${eyeY - 14} L${ex + ew + 1},${eyeY - 14} L${ex + ew + 1},${eyeY - 3} Q${ex},${eyeY - 6} ${ex - ew - 1},${eyeY - 2} Z`,
+          fill: "#FFE8DA"
+        }, eyeG);
       }
-      // Red eyeliner wing (Zero Two signature)
+      // Crisp red eyeliner wing (Zero Two signature)
       el("path", {
-        d: `M${ex - ew},${eyeY - 6} Q${ex},${eyeY - 18} ${ex + ew + 4},${eyeY - 9}`,
-        fill: "none", stroke: "#E11D48", "stroke-width": 3.5, "stroke-linecap": "round"
+        d: `M${ex - ew},${eyeY - 3} Q${ex},${eyeY - 8} ${ex + ew + 5},${eyeY - 6}`,
+        fill: "none", stroke: "#E11D48", "stroke-width": 3.8, "stroke-linecap": "round"
       }, eyeG);
     });
 
-    // Sunglasses (shifted down by +15px in 0:00-0:08 so eyes peek over!)
+    // Sunglasses (shifted down by +15px in 0:00-0:08 so eyes & smug half-lids peek over!)
     const sgOffsetY = pushedDown ? 15 : 0;
     const sgG = el("g", {transform: `translate(0, ${sgOffsetY})`}, headG);
     el("line", {x1: -44, y1: -120, x2: -34, y2: -120, stroke: "#0F172A", "stroke-width": 5}, sgG);
     el("line", {x1: 3, y1: -120, x2: 14, y2: -120, stroke: "#0F172A", "stroke-width": 6}, sgG);
-    el("rect", {x: -36, y: -133, width: 41, height: 25, rx: 8, fill: "#0B0F19", stroke: "#EC4899", "stroke-width": 2.5}, sgG);
-    el("rect", {x: 12, y: -133, width: 37, height: 25, rx: 8, fill: "#0B0F19", stroke: "#EC4899", "stroke-width": 2.5}, sgG);
-    el("line", {x1: -28, y1: -128, x2: -14, y2: -114, stroke: "#38BDF8", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8}, sgG);
-    el("line", {x1: 20, y1: -128, x2: 33, y2: -114, stroke: "#F472B6", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8}, sgG);
+    el("rect", {x: -36, y: -132, width: 41, height: 24, rx: 7, fill: "#0B0F19", stroke: "#EC4899", "stroke-width": 2.5}, sgG);
+    el("rect", {x: 12, y: -132, width: 37, height: 24, rx: 7, fill: "#0B0F19", stroke: "#EC4899", "stroke-width": 2.5}, sgG);
+    el("line", {x1: -28, y1: -127, x2: -14, y2: -114, stroke: "#38BDF8", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8}, sgG);
+    el("line", {x1: 20, y1: -127, x2: 33, y2: -114, stroke: "#F472B6", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8}, sgG);
 
-    // Eyebrows
-    el("path", {d: "M-30,-142 Q-14,-150 0,-142", fill: "none", stroke: "#9D174D", "stroke-width": 3.5, "stroke-linecap": "round"}, headG);
-    el("path", {d: "M16,-144 Q30,-153 42,-144", fill: "none", stroke: "#9D174D", "stroke-width": 3.5, "stroke-linecap": "round"}, headG);
+    // Raised smug eyebrows clearly above sunglasses
+    el("path", {d: "M-30,-143 Q-15,-152 0,-143", fill: "none", stroke: "#9D174D", "stroke-width": 3.5, "stroke-linecap": "round"}, headG);
+    el("path", {d: "M15,-147 Q30,-158 43,-145", fill: "none", stroke: "#9D174D", "stroke-width": 3.5, "stroke-linecap": "round"}, headG);
 
     // Nose
     el("path", {d: "M8,-102 L14,-93 L6,-90", fill: "none", stroke: "#D99B82", "stroke-width": 2.5, "stroke-linecap": "round"}, headG);
@@ -190,8 +235,9 @@ window.CHAR_REGISTRY = {
     return g;
   },
 
-  // 2. HIRO (Senior Dev): messy dark blue-black hair, grey hoodie, dark circles under teal eyes
-  //    (with 0:42 eye-twitch close-up), steaming mug labeled "LGTM?", facing slightly left.
+  // 2. HIRO (Senior Dev): softened layered anime tufts, posture slump (chin-to-chest fatigue) on tired beats,
+  //    micro-tremor / eye-twitch on Rust & failing CI reveals, subtle cyan/blue rim lighting on grey hoodie edges,
+  //    steaming "LGTM?" mug, facing slightly left.
   hiro: function(el, opts) {
     const g = el("g", {
       transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`,
@@ -200,44 +246,60 @@ window.CHAR_REGISTRY = {
 
     const t = opts.t || 0;
     const talkBob = (opts.mouthState > 0) ? -2 : 0;
+    const slump = Boolean(opts.slump);
+    const microTremor = Boolean(opts.microTremor || opts.eyeTwitch);
+    const tremorX = microTremor ? Math.sin(t * 78) * 1.8 : 0;
+    const tremorY = microTremor ? Math.cos(t * 64) * 1.2 : 0;
 
-    // Layer 1: Grey Hoodie Body
+    // Layer 1: Grey Hoodie Body with Subtle Cyan/Blue Rim Lighting
+    const shoulderY = slump ? 12 : 0;
     el("path", {
-      d: "M-104,265 Q-108,58 -68,-12 L68,-12 Q108,58 104,265 Z",
+      d: `M-106,265 Q-110,${58 + shoulderY} -68,${-12 + shoulderY} L68,${-12 + shoulderY} Q110,${58 + shoulderY} 106,265 Z`,
       fill: "#475569",
       stroke: "#0F172A",
       "stroke-width": 4
     }, g);
-    // Cyan monitor glow on left (facing slightly left), warm desk lamp rim on right
+    // Subtle cyan/blue rim lighting on grey hoodie edges to separate from dark BG
     el("path", {
-      d: "M-104,265 Q-108,58 -68,-12 L-50,-12 Q-86,58 -84,265 Z",
+      d: `M-105,260 Q-109,${58 + shoulderY} -68,${-12 + shoulderY} L-52,${-12 + shoulderY} Q-88,${58 + shoulderY} -86,260 Z`,
       fill: "#38BDF8",
-      opacity: 0.25
+      opacity: 0.28
     }, g);
     el("path", {
-      d: "M68,-12 Q108,58 104,265 L86,265 Q88,58 54,-12 Z",
-      fill: "#F59E0B",
+      d: `M-105,262 Q-109,${58 + shoulderY} -68,${-12 + shoulderY} L68,${-12 + shoulderY} Q109,${58 + shoulderY} 105,262`,
+      fill: "none",
+      stroke: "#38BDF8",
+      "stroke-width": 2.8,
+      opacity: 0.55
+    }, g);
+    el("path", {
+      d: `M68,${-12 + shoulderY} Q108,${58 + shoulderY} 104,265 L86,265 Q88,${58 + shoulderY} 54,${-12 + shoulderY} Z`,
+      fill: "#0EA5E9",
       opacity: 0.16
     }, g);
     // Hoodie hood collar & drawstrings
     el("path", {
-      d: "M-58,-16 Q0,24 58,-16 Q30,-38 -30,-38 Z",
+      d: `M-58,${-16 + shoulderY} Q0,${24 + shoulderY} 58,${-16 + shoulderY} Q30,${-38 + shoulderY} -30,${-38 + shoulderY} Z`,
       fill: "#334155",
       stroke: "#1E293B",
       "stroke-width": 3
     }, g);
-    el("line", {x1: -18, y1: 6, x2: -22, y2: 74, stroke: "#CBD5E1", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
-    el("line", {x1: 18, y1: 6, x2: 20, y2: 68, stroke: "#CBD5E1", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
+    el("line", {x1: -18, y1: 6 + shoulderY, x2: -22, y2: 74 + shoulderY, stroke: "#CBD5E1", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
+    el("line", {x1: 18, y1: 6 + shoulderY, x2: 20, y2: 68 + shoulderY, stroke: "#CBD5E1", "stroke-width": 4.5, "stroke-linecap": "round"}, g);
 
-    // Layer 2: Head Group (Facing slightly left)
+    // Layer 2: Head Group (Facing slightly left, with chin-to-chest slump on tired beats + micro-tremor)
+    const slumpY = slump ? 18 : 0;
+    const slumpTilt = slump ? -5.5 : 0;
     const headG = el("g", {
-      transform: `translate(0,-68) rotate(${opts.headTilt || 0}) translate(0,${68 + talkBob})`
+      transform: `translate(${tremorX.toFixed(2)},${(-68 + slumpY + tremorY).toFixed(2)}) rotate(${(opts.headTilt || 0) + slumpTilt}) translate(0,${68 + talkBob})`
     }, g);
 
-    // Neck
-    el("rect", {x: -20, y: -64, width: 40, height: 48, rx: 12, fill: "#F3D2BE"}, headG);
+    // Neck (tucked in when slumped)
+    if (!slump) {
+      el("rect", {x: -20, y: -64, width: 40, height: 48, rx: 12, fill: "#F3D2BE"}, headG);
+    }
 
-    // Chibi Head (shifted slightly left)
+    // Anime Head (shifted slightly left)
     el("path", {
       d: "M-58,-146 Q-58,-192 -2,-192 Q54,-192 52,-152 Q50,-74 18,-56 Q-10,-46 -42,-66 Q-58,-86 -58,-146 Z",
       fill: "#FDE2D2",
@@ -245,24 +307,26 @@ window.CHAR_REGISTRY = {
       "stroke-width": 3.5
     }, headG);
 
-    // Messy dark blue-black anime hair
+    // Softened Layered Anime Hair Tufts (dark blue-black)
     el("path", {
-      d: "M-66,-138 Q-68,-204 0,-204 Q66,-202 62,-136 Q52,-160 36,-142 Q22,-170 6,-138 Q-10,-172 -26,-136 Q-44,-162 -66,-138 Z",
+      d: "M-64,-138 Q-68,-182 -44,-198 Q-24,-208 0,-206 Q28,-208 48,-194 Q66,-176 62,-136 Q52,-158 38,-142 Q26,-166 12,-140 Q0,-168 -14,-138 Q-28,-166 -42,-138 Q-54,-154 -64,-138 Z",
       fill: "#0F172A",
       stroke: "#020617",
-      "stroke-width": 2.5
+      "stroke-width": 2.5,
+      "stroke-linejoin": "round"
     }, headG);
-    // Hair spikes at top/sides
+    // Soft curved anime crown tufts (replacing rigid triangles)
     el("path", {
-      d: "M-48,-182 L-64,-208 L-28,-192 L-10,-214 L8,-194 L32,-210 L42,-182",
+      d: "M-46,-184 Q-58,-204 -36,-198 Q-22,-216 -6,-198 Q10,-214 24,-198 Q44,-206 44,-184 Z",
       fill: "#0F172A"
     }, headG);
+    // Subtle cyan/slate hair sheen
     el("path", {
       d: "M-32,-178 Q0,-188 32,-176",
-      fill: "none", stroke: "#334155", "stroke-width": 4, "stroke-linecap": "round"
+      fill: "none", stroke: "#38BDF8", "stroke-width": 3.5, "stroke-linecap": "round", opacity: 0.42
     }, headG);
 
-    // Layer 3: Tired Teal Eyes + Dark Circles + 0:42 Eye Twitch + Deadpan Mouth
+    // Layer 3: Tired Teal Eyes + Dark Circles + Eye Twitch / Micro-Tremor + Deadpan Mouth
     const blinkScale = opts.blink !== undefined ? opts.blink : 1.0;
     const twitchOffset = opts.eyeTwitch ? Math.sin(t * 62) * 3.5 : 0;
 
@@ -272,22 +336,23 @@ window.CHAR_REGISTRY = {
       // Dark under-eye circles
       el("path", {
         d: `M${ex - ew + 2},${ey + 14} Q${ex},${ey + 24} ${ex + ew - 2},${ey + 14}`,
-        fill: "none", stroke: "#475569", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.75
+        fill: "none", stroke: "#475569", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.78
       }, headG);
 
       const eyeG = el("g", {
         transform: `translate(${ex},${ey}) scale(1,${blinkScale}) translate(${-ex},${-ey})`
       }, headG);
       el("ellipse", {cx: ex, cy: ey, rx: ew, ry: 13, fill: "#FFFFFF", stroke: "#0F172A", "stroke-width": 2.5}, eyeG);
-      el("circle", {cx: ex - 2, cy: ey + 1, r: 8.5, fill: "#0D9488"}, eyeG);
-      el("circle", {cx: ex - 2, cy: ey + 1, r: 4, fill: "#0F172A"}, eyeG);
+      const pupilJit = microTremor ? Math.sin(t * 88) * 1.4 : 0;
+      el("circle", {cx: ex - 2 + pupilJit, cy: ey + 1, r: 8.5, fill: "#0D9488"}, eyeG);
+      el("circle", {cx: ex - 2 + pupilJit, cy: ey + 1, r: 4, fill: "#0F172A"}, eyeG);
       el("circle", {cx: ex - 5, cy: ey - 3, r: 2.5, fill: "#FFFFFF"}, eyeG);
       // Heavy deadpan upper eyelid
       el("rect", {x: ex - ew - 1, y: ey - 15, width: ew * 2 + 2, height: 11, fill: "#FDE2D2"}, eyeG);
       el("line", {x1: ex - ew, y1: ey - 4, x2: ex + ew, y2: ey - 4, stroke: "#0F172A", "stroke-width": 3.5}, eyeG);
     });
 
-    // Anime stress cross-vein on forehead during 0:42 eye-twitch
+    // Anime stress cross-vein on forehead during eye-twitch / micro-tremor
     if (opts.eyeTwitch) {
       const vg = el("g", {transform: `translate(${-44 + twitchOffset * 0.5}, -146)`}, headG);
       el("path", {d: "M-8,-4 Q-2,-2 -4,-10 M8,-4 Q2,-2 4,-10 M-8,4 Q-2,2 -4,10 M8,4 Q2,2 4,10", fill: "none", stroke: "#EF4444", "stroke-width": 3, "stroke-linecap": "round"}, vg);
@@ -311,7 +376,6 @@ window.CHAR_REGISTRY = {
 
     // Layer 4: Steaming Mug labeled "LGTM?" in Foreground Left Hand
     const mugG = el("g", {transform: `translate(-70, ${116 + talkBob * 0.5})`}, g);
-    // Animated rising steam wisps
     for (let i = 0; i < 3; i++) {
       const sy = -58 - ((t * 28 + i * 18) % 45);
       const sx = -14 + i * 14 + Math.sin(t * 4 + i) * 5;
@@ -324,21 +388,22 @@ window.CHAR_REGISTRY = {
     el("rect", {x: -44, y: -44, width: 88, height: 92, rx: 10, fill: "#F8FAFC", stroke: "#334155", "stroke-width": 3}, mugG);
     el("ellipse", {cx: 0, cy: -44, rx: 44, ry: 10, fill: "#3B1D0A"}, mugG);
     const mugTxt = el("text", {
-      x: 0, y: 10,
+      x: -4, y: 10,
       fill: "#0F172A",
       "font-family": "Consolas, Arial, sans-serif",
       "font-weight": "900",
-      "font-size": "22",
+      "font-size": "20",
       "text-anchor": "middle"
     }, mugG);
     mugTxt.textContent = "LGTM?";
-    el("circle", {cx: 38, cy: 14, r: 22, fill: "#FDE2D2", stroke: "#0F172A", "stroke-width": 3}, mugG);
+    el("circle", {cx: 42, cy: 18, r: 19, fill: "#FDE2D2", stroke: "#0F172A", "stroke-width": 3}, mugG);
 
     return g;
   },
 
-  // 3. STRELIZIA (AI Agent Mecha): white-and-pink chibi mecha head with red horns, glowing cyan eyes,
-  //    wide maniacal grin, sticky note taped to forehead reading "AI AGENT", double thumbs-up, dead-center facing camera.
+  // 3. STRELIZIA (AI Agent Mecha): tightened angular Shigeto Koyama mecha-collar silhouette (non-boxy jaw/torso),
+  //    cyan visor flicker/scanlines, "AI AGENT" forehead sticky note, red horns, double thumbs-up,
+  //    and sharp grin-to-glitch transition on final production/hotfix lines.
   strelizia: function(el, opts) {
     const g = el("g", {
       transform: `translate(${opts.x},${opts.y}) scale(${opts.scale})`,
@@ -347,86 +412,139 @@ window.CHAR_REGISTRY = {
 
     const t = opts.t || 0;
     const talkBob = (opts.mouthState > 0) ? -4 : 0;
+    const glitchMode = Boolean(opts.glitchMode || t >= 69.0);
+    const glitchPulse = glitchMode && (Math.sin(t * 53) > 0.25);
 
-    // Layer 1: Chibi Mecha Body (White & Pink armor plates + Cyan core)
-    el("path", {
-      d: "M-100,265 L-84,12 L-38,-22 L38,-22 L84,12 L100,265 Z",
+    // Layer 1: Tightened Angular Shigeto Koyama Mecha Torso & Collar Silhouette
+    el("polygon", {
+      points: "-68,265 -58,125 -96,24 -42,-26 42,-26 96,24 58,125 68,265",
       fill: "#F8FAFC",
       stroke: "#1E293B",
-      "stroke-width": 4
+      "stroke-width": 4,
+      "stroke-linejoin": "round"
     }, g);
-    // Pink Franxx chest armor & shoulder pauldrons
-    el("path", {
-      d: "M-92,38 L-40,0 L0,36 L40,0 L92,38 L78,130 L0,104 L-78,130 Z",
+    // Angular high mecha-collar trim & tapered V-chest armor
+    el("polygon", {
+      points: "-92,26 -44,-22 -22,6 0,34 22,6 44,-22 92,26 68,94 0,122 -68,94",
       fill: "#EC4899",
       stroke: "#831843",
-      "stroke-width": 3
+      "stroke-width": 3,
+      "stroke-linejoin": "round"
+    }, g);
+    // Sharp white collar lapels
+    el("polygon", {
+      points: "-56,-20 -26,-34 -14,12 -38,14",
+      fill: "#F8FAFC",
+      stroke: "#1E293B",
+      "stroke-width": 2.5
+    }, g);
+    el("polygon", {
+      points: "56,-20 26,-34 14,12 38,14",
+      fill: "#F8FAFC",
+      stroke: "#1E293B",
+      "stroke-width": 2.5
     }, g);
     // Glowing cyan mecha core
     el("polygon", {
-      points: "0,18 22,46 0,74 -22,46",
-      fill: "#22D3EE",
+      points: "0,24 20,52 0,80 -20,52",
+      fill: glitchPulse ? "#F43F5E" : "#22D3EE",
       stroke: "#FFFFFF",
       "stroke-width": 3
     }, g);
 
-    // Layer 2: White-and-Pink Chibi Mecha Head (Dead-center facing camera)
+    // Layer 2: Angular White-and-Pink Mecha Head (Non-boxy tapered jaw)
     const headG = el("g", {
       transform: `translate(0,-66) rotate(${opts.headTilt || 0}) translate(0,${66 + talkBob})`
     }, g);
 
     // Mecha neck joint
-    el("rect", {x: -22, y: -56, width: 44, height: 42, rx: 8, fill: "#334155"}, headG);
+    el("polygon", {points: "-18,-58 18,-58 24,-16 -24,-16", fill: "#334155", stroke: "#0F172A", "stroke-width": 2.5}, headG);
 
-    // White & Pink Mecha Helmet Silhouette
+    // Tapered angular mecha helmet silhouette
     el("path", {
-      d: "M-68,-140 Q-70,-206 0,-206 Q70,-206 68,-140 L62,-82 Q34,-48 0,-48 Q-34,-48 -62,-82 Z",
+      d: "M-64,-146 L-50,-196 Q0,-212 50,-196 L64,-146 L52,-86 L24,-54 L0,-46 L-24,-54 L-52,-86 Z",
       fill: "#F8FAFC",
       stroke: "#1E293B",
-      "stroke-width": 4
+      "stroke-width": 4,
+      "stroke-linejoin": "round"
     }, headG);
-    // Pink cheek armor plates & visor brow
-    el("path", {
-      d: "M-66,-116 L-40,-104 L-44,-66 L-62,-82 Z",
+    // Angular pink cheek armor plates
+    el("polygon", {
+      points: "-62,-132 -36,-116 -38,-74 -52,-86",
       fill: "#F472B6",
       stroke: "#831843",
       "stroke-width": 2.5
     }, headG);
-    el("path", {
-      d: "M66,-116 L40,-104 L44,-66 L62,-82 Z",
+    el("polygon", {
+      points: "62,-132 36,-116 38,-74 52,-86",
       fill: "#F472B6",
       stroke: "#831843",
       "stroke-width": 2.5
     }, headG);
-    // Red Mecha Horns
+
+    // Red Mecha Horns (curved/angular Franxx silhouette)
     el("path", {
-      d: "M-44,-184 L-72,-242 L-22,-196 Z",
+      d: "M-40,-184 Q-64,-214 -72,-246 Q-44,-220 -20,-194 Z",
       fill: "#EF4444",
       stroke: "#7F1D1D",
       "stroke-width": 3,
       "stroke-linejoin": "round"
     }, headG);
     el("path", {
-      d: "M44,-184 L72,-242 L22,-196 Z",
+      d: "M40,-184 Q64,-214 72,-246 Q44,-220 20,-194 Z",
       fill: "#EF4444",
       stroke: "#7F1D1D",
       "stroke-width": 3,
       "stroke-linejoin": "round"
     }, headG);
 
-    // Layer 3: Glowing Cyan Eyes + Wide Maniacal Grin + Yellow "AI AGENT" Sticky Note
-    // Dark visor recess
-    el("rect", {x: -48, y: -136, width: 96, height: 34, rx: 10, fill: "#0F172A"}, headG);
-    // Glowing cyan eyes
-    const glowR = 12 + Math.sin(t * 10) * 1.5;
-    [-24, 24].forEach(ex => {
-      el("circle", {cx: ex, cy: -119, r: glowR + 4, fill: "#22D3EE", opacity: 0.35}, headG);
-      el("ellipse", {cx: ex, cy: -119, rx: 12, ry: 9, fill: "#22D3EE"}, headG);
-      el("ellipse", {cx: ex, cy: -119, rx: 6, ry: 4.5, fill: "#ECFEFF"}, headG);
+    // Layer 3: Cyan Visor Flicker / Scanlines + Grin-to-Glitch Transition + "AI AGENT" Sticky Note
+    // Angular dark visor recess
+    el("polygon", {
+      points: "-48,-136 48,-136 42,-104 -42,-104",
+      fill: "#090D16",
+      stroke: "#334155",
+      "stroke-width": 2
+    }, headG);
+
+    // Subtle cyan visor flicker & scanline optics
+    const visorFlicker = 0.78 + 0.22 * Math.sin(t * 42);
+    [-22, 22].forEach((ex, idx) => {
+      const sign = idx === 0 ? -1 : 1;
+      el("polygon", {
+        points: `${ex - 15},${-126} ${ex + 15},${-126} ${ex + 12 * sign + 10},${-113} ${ex - 12},${-113}`,
+        fill: glitchPulse ? "#FB7185" : "#22D3EE",
+        opacity: visorFlicker.toFixed(2)
+      }, headG);
+      // Crisp horizontal scanlines across optics
+      for (let sy = -124; sy <= -114; sy += 4) {
+        el("line", {
+          x1: ex - 15, y1: sy + ((Math.floor(t * 24)) % 2),
+          x2: ex + 15, y2: sy + ((Math.floor(t * 24)) % 2),
+          stroke: "#ECFEFF",
+          "stroke-width": 1.4,
+          opacity: 0.75
+        }, headG);
+      }
     });
 
-    // Wide Maniacal Grin (3-state)
-    if (opts.mouthState === 0) {
+    // Wide Maniacal Grin -> Sharp Glitch Transition on final production/hotfix lines
+    if (glitchPulse) {
+      const gx = Math.sin(t * 97) * 6;
+      // RGB-split glitch ghost grins
+      el("path", {d: `M${-38 + gx},-88 L${38 + gx},-88 L${26 + gx},-66 L${-26 + gx},-66 Z`, fill: "#22D3EE", opacity: 0.65}, headG);
+      el("path", {d: `M${-38 - gx},-84 L${38 - gx},-84 L${26 - gx},-62 L${-26 - gx},-62 Z`, fill: "#EC4899", opacity: 0.65}, headG);
+      el("polygon", {
+        points: "-38,-88 38,-88 28,-64 -28,-64",
+        fill: "#0F172A",
+        stroke: "#22D3EE",
+        "stroke-width": 2.5
+      }, headG);
+      // Jagged digital glitch teeth bars
+      for (let tx = -28; tx <= 22; tx += 12) {
+        el("rect", {x: tx, y: -85, width: 7, height: 16, fill: "#FFFFFF"}, headG);
+      }
+    } else if (opts.mouthState === 0) {
       el("path", {d: "M-34,-86 Q0,-60 34,-86 Z", fill: "#FFFFFF", stroke: "#0F172A", "stroke-width": 3.5}, headG);
       el("line", {x1: -20, y1: -80, x2: -20, y2: -72, stroke: "#0F172A", "stroke-width": 2}, headG);
       el("line", {x1: 0, y1: -78, x2: 0, y2: -69, stroke: "#0F172A", "stroke-width": 2}, headG);
@@ -442,7 +560,6 @@ window.CHAR_REGISTRY = {
     // Yellow Sticky Note taped to forehead reading "AI AGENT"
     const noteG = el("g", {transform: "translate(0, -172) rotate(-4)"}, headG);
     el("rect", {x: -48, y: -24, width: 96, height: 50, rx: 4, fill: "#FDE047", stroke: "#CA8A04", "stroke-width": 2.5}, noteG);
-    // Tape strip
     el("rect", {x: -22, y: -32, width: 44, height: 14, rx: 2, fill: "#E2E8F0", opacity: 0.85}, noteG);
     const noteTxt = el("text", {
       x: 0, y: 10,
@@ -455,12 +572,10 @@ window.CHAR_REGISTRY = {
     noteTxt.textContent = "AI AGENT";
 
     // Layer 4: Double Thumbs-Up Mecha Hands
-    [-108, 108].forEach((hx, idx) => {
+    [-104, 104].forEach((hx, idx) => {
       const sign = idx === 0 ? 1 : -1;
       const handG = el("g", {transform: `translate(${hx}, ${92 + talkBob * 0.6}) rotate(${sign * -12})`}, g);
-      // Thumbs-up thumb
       el("rect", {x: -10, y: -48, width: 20, height: 38, rx: 10, fill: "#F8FAFC", stroke: "#1E293B", "stroke-width": 3.5}, handG);
-      // Curled mecha fist
       el("rect", {x: -24, y: -16, width: 48, height: 48, rx: 14, fill: "#F472B6", stroke: "#1E293B", "stroke-width": 3.5}, handG);
       el("line", {x1: -18, y1: 0, x2: 18, y2: 0, stroke: "#831843", "stroke-width": 2.5}, handG);
       el("line", {x1: -18, y1: 14, x2: 18, y2: 14, stroke: "#831843", "stroke-width": 2.5}, handG);

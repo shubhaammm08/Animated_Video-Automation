@@ -135,6 +135,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <g id="camWorld">
     <g id="ambientLayer"></g>
+    <g id="deskLayer">
+      <!-- Dev-cave desk surface & keyboard prop visible on wide desk shots -->
+      <rect x="-120" y="1210" width="1320" height="240" rx="14" fill="#111827" stroke="#1E293B" stroke-width="5"/>
+      <rect x="-120" y="1210" width="1320" height="10" fill="#38BDF8" opacity="0.28"/>
+      <!-- Mechanical keyboard + RGB underglow -->
+      <rect x="330" y="1244" width="420" height="72" rx="10" fill="#0F172A" stroke="#EC4899" stroke-width="3" opacity="0.9"/>
+      <rect x="348" y="1256" width="384" height="48" rx="6" fill="#1E293B"/>
+      <line x1="364" y1="1272" x2="716" y2="1272" stroke="#38BDF8" stroke-width="4" stroke-dasharray="18 10" opacity="0.6"/>
+      <line x1="364" y1="1290" x2="716" y2="1290" stroke="#F472B6" stroke-width="4" stroke-dasharray="22 10" opacity="0.55"/>
+    </g>
     <g id="charLayer"></g>
     <g id="brollLayer"></g>
   </g>
@@ -393,6 +403,7 @@ window.renderFrame = function(s) {
   let camZoom = s.camZoom || 1.08;
   let camFocusX = s.camFocusX || 540;
   let camFocusY = s.camFocusY || 920;
+  let camTilt = s.camTilt || 0;
 
   // Red strobe light + sparks (1:06 - 1:15)
   let shakeX = 0, shakeY = 0;
@@ -418,7 +429,8 @@ window.renderFrame = function(s) {
 
   const tx = 540 - camFocusX * camZoom + driftX + shakeX;
   const ty = 920 - camFocusY * camZoom + driftY + shakeY;
-  camWorld.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${camZoom.toFixed(3)}) rotate(${driftRot.toFixed(2)} ${camFocusX} ${camFocusY})`);
+  const totalRot = driftRot + camTilt;
+  camWorld.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${camZoom.toFixed(3)}) rotate(${totalRot.toFixed(2)} ${camFocusX} ${camFocusY})`);
 
   // Lip sync mouth state from RMS
   const rms = s.rms || 0;
@@ -445,6 +457,9 @@ window.renderFrame = function(s) {
     blink: blink,
     headTilt: headTilt,
     eyeTwitch: Boolean(s.eyeTwitch),
+    microTremor: Boolean(s.microTremor),
+    slump: Boolean(s.slump),
+    glitchMode: Boolean(s.glitchMode),
     sunglassesPushedDown: Boolean(s.sunglassesPushedDown),
     blankStare: Boolean(s.blankStare),
     t: t
@@ -547,19 +562,26 @@ def get_scene_and_caption(timing, script, t):
 
 
 def compute_camera_and_broll(active_sc, t):
-    """Hard jump-cuts between characters, manga speedlines/sparkles, 0:42 eye-twitch, and B-roll cards."""
+    """Alternate wide desk shots, tight reaction close-ups, and Dutch/fisheye meme tilts + B-roll cards."""
     speaker = active_sc.get("speaker", "zero_two")
     sc_start = active_sc.get("scene_start", active_sc.get("start_sec", 0.0))
     sc_elapsed = max(0.0, t - sc_start)
 
-    # Hard jump-cut bucket every 2.2s
-    cut_idx = int(sc_elapsed / 2.2)
-    zoom_cycle = [1.06, 1.26, 1.14, 1.34]
-    cam_zoom = zoom_cycle[cut_idx % len(zoom_cycle)]
+    # Alternate shot types every 2.0s: Wide desk -> Tight close-up -> Dutch tilt -> Medium reaction
+    cut_idx = int(sc_elapsed / 2.0)
+    shot_cycle = [
+        (0.88, 955, 0.0),    # Wide desk shot (shows monitors + keyboard + full upper body)
+        (1.42, 790, 0.0),    # Tight reaction close-up
+        (1.24, 835, -6.2),   # Dutch / meme tilt left
+        (1.08, 880, 4.8),    # Medium reaction w/ slight tilt right
+    ]
+    cam_zoom, cam_focus_y, cam_tilt = shot_cycle[cut_idx % len(shot_cycle)]
     cam_focus_x = 510 if speaker == "zero_two" else (570 if speaker == "hiro" else 540)
-    cam_focus_y = 900 if (cut_idx % 2 == 0) else 810
 
     eye_twitch = False
+    micro_tremor = False
+    slump = (speaker == "hiro" and 55.0 <= t < 69.0)
+    glitch_mode = (speaker == "strelizia" and (t >= 69.0 or 39.5 <= t < 42.0))
     sunglasses_pushed_down = t <= 8.0
     blank_stare = 45.0 <= t < 48.0
     speedlines = (t < 8.0) or (29.0 <= t < 42.0) or (t >= 69.0)
@@ -567,53 +589,101 @@ def compute_camera_and_broll(active_sc, t):
     broll_card = ""
     broll_prog = 1.0
 
-    # 0:08 - 0:13.5 GitHub PR B-roll
-    if 8.0 <= t < 13.5:
+    # 0:00 - 0:08 Hook: alternate wide desk shot & smug close-up
+    if t < 8.0:
+        if t < 3.0:
+            cam_zoom, cam_focus_y, cam_tilt = 0.90, 950, -3.5
+        elif t < 5.5:
+            cam_zoom, cam_focus_y, cam_tilt = 1.38, 795, 4.0
+        else:
+            cam_zoom, cam_focus_y, cam_tilt = 1.15, 860, 0.0
+
+    # 0:08 - 0:13.5 GitHub PR B-roll (wide framing for PR card)
+    elif 8.0 <= t < 13.5:
         broll_card = "github_pr"
         broll_prog = (t - 8.0) / 0.8
-        cam_zoom = 1.05
-        cam_focus_y = 870
+        cam_zoom = 0.96
+        cam_focus_y = 900
+        cam_tilt = -2.0 if t < 10.5 else 0.0
+        speedlines = True
+        micro_tremor = t >= 12.0
+
+    # 0:13.5 - 0:18.0 Hiro Rust / SQL parser shock (tight close-up + Dutch tilt + micro-tremor)
+    elif 13.5 <= t < 18.0:
+        micro_tremor = True
+        eye_twitch = t >= 16.0
+        if t < 15.8:
+            cam_zoom, cam_focus_y, cam_tilt = 1.48, 785, 5.5
+        else:
+            cam_zoom, cam_focus_y, cam_tilt = 1.60, 775, -6.5
         speedlines = True
 
-    # 0:29 - 0:42 Strelizia dead-center push-in
+    # 0:29 - 0:42 Strelizia dead-center push-in + Dutch meme tilt on WebAssembly/prod
     elif speaker == "strelizia" and t < 42.0:
-        step = int(sc_elapsed / 2.0)
-        cam_zoom = min(1.42, 1.10 + step * 0.07)
+        step = int(sc_elapsed / 2.2)
+        cam_zoom = min(1.44, 0.94 + step * 0.11)
         cam_focus_x = 540
-        cam_focus_y = 780
+        cam_focus_y = 890 if step == 0 else 790
+        cam_tilt = (-5.5 if step % 2 == 1 else 4.5) if step >= 2 else 0.0
 
     # 0:42 - 0:45.5 Hiro tight eye-twitch close-up!
     elif 42.0 <= t < 45.5:
         eye_twitch = True
-        cam_zoom = 1.58
+        micro_tremor = True
+        cam_zoom = 1.62
         cam_focus_x = 560
-        cam_focus_y = 775
+        cam_focus_y = 772
+        cam_tilt = -4.5
         speedlines = True
 
-    # 0:55 - 1:01 19 failing CI checks + glowing green "Merge anyway"
+    # 0:45.5 - 0:48.5 Zero Two blank stare wide-to-tight meme cut
+    elif 45.5 <= t < 48.5:
+        cam_zoom = 0.92 if t < 47.0 else 1.45
+        cam_focus_y = 940 if t < 47.0 else 795
+        cam_tilt = 0.0
+
+    # 0:55 - 1:01 19 failing CI checks + glowing green "Merge anyway" + Hiro micro-tremor
     elif 55.0 <= t < 61.0:
         broll_card = "ci_failing"
         broll_prog = (t - 55.0) / 0.8
-        cam_zoom = 1.06
-        cam_focus_y = 870
+        cam_zoom = 0.96
+        cam_focus_y = 900
+        cam_tilt = 0.0
+        micro_tremor = True
+        eye_twitch = t < 57.5
+
+    # 1:01 - 1:06 Hiro posture slump ("My coffee is cold. My soul has left my body.")
+    elif 61.0 <= t < 66.0:
+        slump = True
+        cam_zoom = 1.32 if t >= 63.5 else 0.90
+        cam_focus_y = 820 if t >= 63.5 else 950
+        cam_tilt = -3.5 if t >= 63.5 else 0.0
 
     # 1:06 - 1:09 Friday 4:55 PM LGTM
     elif 66.0 <= t < 69.0:
         broll_card = "friday_lgtm"
-        cam_zoom = 1.12
-        cam_focus_y = 840
+        slump = True
+        cam_zoom = 1.10
+        cam_focus_y = 850
+        cam_tilt = 3.0
 
-    # 1:09 - 1:15 Red strobe + sparks + 20k hotfix PR
+    # 1:09 - 1:15 Red strobe + sparks + 20k hotfix PR + Strelizia glitch Dutch tilt
     elif t >= 69.0:
         broll_card = "hotfix_siren"
-        cam_zoom = 1.22
-        cam_focus_y = 810
+        glitch_mode = True
+        cam_zoom = 1.36 if t >= 72.0 else 1.16
+        cam_focus_y = 800
+        cam_tilt = -7.0 if int(t * 2) % 2 == 0 else 6.5
 
     return (
         cam_zoom,
         cam_focus_x,
         cam_focus_y,
+        cam_tilt,
         eye_twitch,
+        micro_tremor,
+        slump,
+        glitch_mode,
         sunglasses_pushed_down,
         blank_stare,
         speedlines,
@@ -651,7 +721,7 @@ def _render_worker(worker_args):
             t = fidx / fps
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, twitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "(s) => window.renderFrame(s)",
                 {
@@ -661,7 +731,11 @@ def _render_worker(worker_args):
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
+                    "camTilt": ctilt,
                     "eyeTwitch": twitch,
+                    "microTremor": tremor,
+                    "slump": slump,
+                    "glitchMode": glitch,
                     "sunglassesPushedDown": sg_down,
                     "blankStare": blank,
                     "speedlines": sl,
@@ -705,7 +779,7 @@ def main():
         def render_at(t, fidx):
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, twitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "(s) => window.renderFrame(s)",
                 {
@@ -715,7 +789,11 @@ def main():
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
+                    "camTilt": ctilt,
                     "eyeTwitch": twitch,
+                    "microTremor": tremor,
+                    "slump": slump,
+                    "glitchMode": glitch,
                     "sunglassesPushedDown": sg_down,
                     "blankStare": blank,
                     "speedlines": sl,
@@ -728,22 +806,24 @@ def main():
                 },
             )
 
+        # Always generate 12-frame QA sheet & cover
+        qa_times = [round(total_dur * (i + 0.5) / 12.0, 2) for i in range(12)]
+        tmp_frames = []
+        for idx, qt in enumerate(qa_times):
+            fidx = int(round(qt * fps))
+            render_at(qt, fidx)
+            fp = os.path.join(RENDERS_DIR, f"_qa_{idx:02d}.png")
+            page.screenshot(path=fp)
+            tmp_frames.append(fp)
+
+        stitch_qa_sheet(tmp_frames, QA_PNG)
+        for fp in tmp_frames:
+            os.remove(fp)
+
+        render_at(9.5, int(9.5 * fps))
+        page.screenshot(path=COVER_PNG)
+
         if args.qa_only:
-            qa_times = [round(total_dur * (i + 0.5) / 12.0, 2) for i in range(12)]
-            tmp_frames = []
-            for idx, qt in enumerate(qa_times):
-                fidx = int(round(qt * fps))
-                render_at(qt, fidx)
-                fp = os.path.join(RENDERS_DIR, f"_qa_{idx:02d}.png")
-                page.screenshot(path=fp)
-                tmp_frames.append(fp)
-
-            stitch_qa_sheet(tmp_frames, QA_PNG)
-            for fp in tmp_frames:
-                os.remove(fp)
-
-            render_at(9.5, int(9.5 * fps))
-            page.screenshot(path=COVER_PNG)
             browser.close()
             print(f"Pre-render QA saved: {QA_PNG}")
             print(f"Cover saved: {COVER_PNG}")

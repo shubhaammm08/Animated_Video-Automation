@@ -103,6 +103,16 @@
 
   <g id="camWorld">
     <g id="ambientLayer"></g>
+    <g id="deskLayer">
+      <!-- Dev-cave desk surface & keyboard prop visible on wide desk shots -->
+      <rect x="-120" y="1210" width="1320" height="240" rx="14" fill="#111827" stroke="#1E293B" stroke-width="5"/>
+      <rect x="-120" y="1210" width="1320" height="10" fill="#38BDF8" opacity="0.28"/>
+      <!-- Mechanical keyboard + RGB underglow -->
+      <rect x="330" y="1244" width="420" height="72" rx="10" fill="#0F172A" stroke="#EC4899" stroke-width="3" opacity="0.9"/>
+      <rect x="348" y="1256" width="384" height="48" rx="6" fill="#1E293B"/>
+      <line x1="364" y1="1272" x2="716" y2="1272" stroke="#38BDF8" stroke-width="4" stroke-dasharray="18 10" opacity="0.6"/>
+      <line x1="364" y1="1290" x2="716" y2="1290" stroke="#F472B6" stroke-width="4" stroke-dasharray="22 10" opacity="0.55"/>
+    </g>
     <g id="charLayer"></g>
     <g id="brollLayer"></g>
   </g>
@@ -361,6 +371,7 @@ window.renderFrame = function(s) {
   let camZoom = s.camZoom || 1.08;
   let camFocusX = s.camFocusX || 540;
   let camFocusY = s.camFocusY || 920;
+  let camTilt = s.camTilt || 0;
 
   // Red strobe light + sparks (1:06 - 1:15)
   let shakeX = 0, shakeY = 0;
@@ -386,7 +397,8 @@ window.renderFrame = function(s) {
 
   const tx = 540 - camFocusX * camZoom + driftX + shakeX;
   const ty = 920 - camFocusY * camZoom + driftY + shakeY;
-  camWorld.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${camZoom.toFixed(3)}) rotate(${driftRot.toFixed(2)} ${camFocusX} ${camFocusY})`);
+  const totalRot = driftRot + camTilt;
+  camWorld.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${camZoom.toFixed(3)}) rotate(${totalRot.toFixed(2)} ${camFocusX} ${camFocusY})`);
 
   // Lip sync mouth state from RMS
   const rms = s.rms || 0;
@@ -413,6 +425,9 @@ window.renderFrame = function(s) {
     blink: blink,
     headTilt: headTilt,
     eyeTwitch: Boolean(s.eyeTwitch),
+    microTremor: Boolean(s.microTremor),
+    slump: Boolean(s.slump),
+    glitchMode: Boolean(s.glitchMode),
     sunglassesPushedDown: Boolean(s.sunglassesPushedDown),
     blankStare: Boolean(s.blankStare),
     t: t

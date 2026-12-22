@@ -1,14 +1,21 @@
 """
-Project 30: Darling in the DevOps — Audio Pipeline
-- 3 distinct English edge-tts voices:
-  - zero_two: playful young female (en-US-JennyNeural, ~0.95x relaxed smug)
-  - hiro: tired deadpan male (en-US-ChristopherNeural, slow/heavy)
-  - strelizia: cheerful fast female/assistant (en-US-AnaNeural, ~1.1x + FFmpeg aecho robotic/chorus filter)
+Project 30: Darling in the DevOps — Audio Pipeline (v2 Production Bible)
+- 3 distinct English edge-tts voices with character-specific processing:
+  - zero_two: higher breathy-confident cadence (en-US-JennyNeural, 0.95x baseline,
+    slightly faster on the refactor excuse, airy high-shelf sheen)
+  - hiro: dry deadpan exhaustion (en-US-ChristopherNeural, -1.5st pitch drop on
+    "My coffee is cold. My soul has left my body.", breathy sigh/exhale SFX
+    prepended before "It's Friday at 4:55 PM. LGTM.")
+  - strelizia: 1.1x upbeat corporate assistant with subtle mecha vocoder reverb
+    (en-US-AnaNeural), plus upward pitch + brief stutter/glitch chirp on the final
+    "Want me to open a 20,000-line hotfix PR?"
+- Foley & Tightened Anime Pacing:
+  - Tightened dead air between dialogue lines
+  - Crisp foley layered onto punchline transients: laptop slam, cup clink,
+    mouse click, glitch chirp, and Hiro's breathy exhale sigh
 - BGM:
-  - 0:00 - 0:08: upbeat anime-funk / lo-fi synth at ~15% volume
-  - 0:08: cut completely dead
-  - 0:56 - 1:06: slow dramatic anime piano swell at ~12% volume
-  - 1:06 - 1:15: cut clean
+  - 0:00 - 0:08: upbeat anime-funk / lo-fi synth at ~15% volume (cut dead at 0:08)
+  - 0:56 - 1:06: slow dramatic anime piano swell at ~12% volume (cut clean at 1:06)
 - 5 synthesized SFX:
   1) Vine Boom / Record Scratch at 0:08 (8.00s)
   2) Windows Error Ding + sparkle chime at 0:29 (29.00s)
@@ -40,9 +47,9 @@ SR = 44100
 FPS = 60
 
 SPEAKER_VOICES = {
-    "zero_two": "en-US-JennyNeural",       # Playful young female (~0.95x relaxed smug)
-    "hiro": "en-US-ChristopherNeural",     # Tired deadpan male (slow/heavy)
-    "strelizia": "en-US-AnaNeural",        # Cheerful fast female/assistant (+ aecho robotic/chorus)
+    "zero_two": "en-US-JennyNeural",       # Higher breathy-confident cadence (~0.95x baseline)
+    "hiro": "en-US-ChristopherNeural",     # Dry deadpan exhaustion
+    "strelizia": "en-US-AnaNeural",        # 1.1x upbeat corporate assistant + mecha vocoder reverb
 }
 
 
@@ -62,91 +69,217 @@ def write_wav_mono(path: str, buf: np.ndarray, sr: int = SR) -> None:
         wf.writeframes(pcm.tobytes())
 
 
-async def synth_phrases(script: dict) -> list[dict]:
+def trim_silence(buf: np.ndarray, thresh: float = 0.008, pad_head: float = 0.02, pad_tail: float = 0.03) -> np.ndarray:
+    nz = np.where(np.abs(buf) > thresh)[0]
+    if len(nz) == 0:
+        return buf
+    i0 = max(0, int(nz[0]) - int(pad_head * SR))
+    i1 = min(len(buf), int(nz[-1]) + int(pad_tail * SR))
+    return buf[i0:i1]
+
+
+def ffmpeg_process_wav(in_path: str, out_path: str, af_filters: list[str]) -> None:
+    cmd = ["ffmpeg", "-y", "-i", in_path]
+    if af_filters:
+        cmd.extend(["-filter:a", ",".join(af_filters)])
+    cmd.extend(["-ar", str(SR), "-ac", "1", out_path])
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def make_stutter_glitch(buf: np.ndarray) -> np.ndarray:
+    """Prepend a crisp 65ms digital stutter + glitch chirp onto Strelizia's final line."""
+    slice_len = min(len(buf), int(0.055 * SR))
+    stutter = buf[:slice_len].copy()
+    # Apply subtle bit-crush / ring-mod texture on the stutter repeat
+    t_st = np.arange(slice_len, dtype=np.float32) / SR
+    stutter *= 0.85 * (0.65 + 0.35 * np.sign(np.sin(2 * np.pi * 180.0 * t_st)))
+    fade = min(len(stutter), int(0.004 * SR))
+    stutter[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)
+    stutter[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+    gap = np.zeros(int(0.022 * SR), dtype=np.float32)
+    return np.concatenate([stutter, gap, buf])
+
+
+async def _synth_tts_to_wav(text: str, voice: str, rate: str, pitch: str, mp3_path: str, wav_path: str, af_filters: list[str]) -> np.ndarray:
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+    await comm.save(mp3_path)
+    tmp_wav = wav_path.replace(".wav", "_raw_tmp.wav")
+    ffmpeg_process_wav(mp3_path, tmp_wav, [])
+    raw = trim_silence(read_wav_mono(tmp_wav))
+    write_wav_mono(tmp_wav, raw)
+    if af_filters:
+        ffmpeg_process_wav(tmp_wav, wav_path, af_filters)
+        os.remove(tmp_wav)
+    else:
+        os.replace(tmp_wav, wav_path)
+    return read_wav_mono(wav_path)
+
+
+def _speaker_filters(speaker: str, extra_tempo: float = 1.0, pitch_st: float = 0.0) -> list[str]:
+    filters: list[str] = []
+    if abs(pitch_st) > 1e-3:
+        factor = 2.0 ** (pitch_st / 12.0)
+        filters.append(f"asetrate={SR}*{factor:.6f}")
+        filters.append(f"aresample={SR}")
+        # Compensate tempo change from asetrate
+        extra_tempo = extra_tempo / factor
+
+    if abs(extra_tempo - 1.0) > 0.01:
+        # Clamp within ffmpeg atempo range
+        t_val = max(0.5, min(2.0, extra_tempo))
+        filters.append(f"atempo={t_val:.4f}")
+
+    if speaker == "zero_two":
+        # Breathy-confident cadence: airy high-shelf + gentle presence
+        filters.append("highshelf=f=6200:g=3.5")
+        filters.append("equalizer=f=240:t=q:w=1.2:g=-1.5")
+    elif speaker == "hiro":
+        # Dry deadpan exhaustion: warm chest, muted upper fizz, dry room
+        filters.append("equalizer=f=170:t=q:w=1.2:g=2.2")
+        filters.append("highshelf=f=5500:g=-2.5")
+    elif speaker == "strelizia":
+        # Subtle mecha vocoder reverb + crisp corporate assistant compression
+        filters.append("highpass=f=170")
+        filters.append("acompressor=threshold=-16dB:ratio=3:attack=5:release=60")
+        filters.append("aecho=0.85:0.85:10|22:0.30|0.16")
+
+    return filters
+
+
+def _tightened_vo_start(scene_id: int, default_start: float) -> float:
+    """Tighten dead air between dialogue lines for snappy anime pacing while respecting SFX cues."""
+    overrides = {
+        1: 0.25,   # Right after laptop slam at 0.12s
+        2: 8.55,   # Snappy after Vine Boom at 8.00s
+        3: 18.18,  # Tightened cut from Scene 2
+        4: 29.35,  # Right on Windows Error Ding + sparkle tail
+        5: 42.10,  # Immediate eye-twitch deadpan
+        6: 46.05,  # Tightened after crickets beat at 45.00s
+        7: 55.70,  # Snappy after notification spam burst
+        8: 66.44,  # Immediately after Hiro's 0.42s breathy sigh at 66.00s
+        9: 69.22,  # Snappy over Red Alert Klaxon at 69.00s
+    }
+    return overrides.get(scene_id, default_start)
+
+
+async def synth_phrases(script: dict) -> tuple[list[dict], dict[str, float]]:
     os.makedirs(VO_DIR, exist_ok=True)
-    tasks = []
-    phrase_records = []
+    phrase_records: list[dict] = []
+    foley_markers: dict[str, float] = {}
 
     for sc in script["scenes"]:
+        sid = sc["id"]
         speaker = sc["speaker"]
         voice = SPEAKER_VOICES[speaker]
+
         for p_idx, ph in enumerate(sc["phrases"]):
-            pid = f"s{sc['id']:02d}_p{p_idx+1:02d}_{speaker}"
+            pid = f"s{sid:02d}_p{p_idx+1:02d}_{speaker}"
             mp3_path = os.path.join(VO_DIR, f"{pid}.mp3")
             wav_path = os.path.join(VO_DIR, f"{pid}.wav")
-            rate = ph.get("rate", "+0%")
-            pitch = ph.get("pitch", "+0Hz")
-            rec = {
+            vo_start = _tightened_vo_start(sid, float(ph["start_sec"]))
+            target_end = float(ph["end_sec"])
+            max_dur = max(0.5, target_end - vo_start)
+
+            # Character-specific voice & cadence tuning
+            if sid == 1:
+                # zero_two baseline: 0.95x, higher breathy-confident
+                rate, pitch = "-5%", "+10Hz"
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+            elif sid == 3:
+                # zero_two refactor excuse: slightly faster than 0.95x baseline
+                rate, pitch = "+3%", "+11Hz"
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+            elif sid == 6:
+                # zero_two baseline: 0.95x
+                rate, pitch = "-5%", "+9Hz"
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+            elif sid == 7:
+                # hiro: split so "My coffee is cold. My soul has left my body." drops -1.5st
+                part1_text = "I've been reviewing this PR since Tuesday."
+                part2_text = "My coffee is cold. My soul has left my body."
+                b1 = await _synth_tts_to_wav(
+                    part1_text, voice, "-6%", "-6Hz",
+                    mp3_path.replace(".mp3", "_p1.mp3"),
+                    wav_path.replace(".wav", "_p1.wav"),
+                    _speaker_filters(speaker),
+                )
+                b2 = await _synth_tts_to_wav(
+                    part2_text, voice, "-8%", "-6Hz",
+                    mp3_path.replace(".mp3", "_p2.mp3"),
+                    wav_path.replace(".wav", "_p2.wav"),
+                    _speaker_filters(speaker, pitch_st=-1.5),
+                )
+                pause = np.zeros(int(0.14 * SR), dtype=np.float32)
+                foley_markers["cup_clink_s7"] = vo_start + (len(b1) + len(pause)) / SR
+                buf = np.concatenate([b1, pause, b2])
+                write_wav_mono(wav_path, buf)
+            elif sid == 8:
+                # hiro: "It's Friday at 4:55 PM. LGTM." (sigh prepended at 66.00s before vo_start=66.44s)
+                rate, pitch = "+8%", "-6Hz"
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+                foley_markers["lgtm_click_s8"] = vo_start + (len(buf) / SR) * 0.78
+            elif sid == 4:
+                # strelizia: 1.1x upbeat corporate assistant + mecha vocoder reverb
+                rate, pitch = "+10%", "+8Hz"
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+                foley_markers["glitch_s4"] = vo_start + (len(buf) / SR) * 0.44
+            elif sid == 9:
+                # strelizia: 1.1x + upward pitch + brief stutter/glitch chirp on final question
+                part1_text = "Production is down! Happy weekend!"
+                part2_text = "Want me to open a 20,000-line hotfix PR?"
+                b1 = await _synth_tts_to_wav(
+                    part1_text, voice, "+10%", "+8Hz",
+                    mp3_path.replace(".mp3", "_p1.mp3"),
+                    wav_path.replace(".wav", "_p1.wav"),
+                    _speaker_filters(speaker),
+                )
+                b2 = await _synth_tts_to_wav(
+                    part2_text, voice, "+12%", "+12Hz",
+                    mp3_path.replace(".mp3", "_p2.mp3"),
+                    wav_path.replace(".wav", "_p2.wav"),
+                    _speaker_filters(speaker, pitch_st=1.0),
+                )
+                b2_stutter = make_stutter_glitch(b2)
+                pause = np.zeros(int(0.09 * SR), dtype=np.float32)
+                foley_markers["glitch_s9"] = vo_start + (len(b1) + len(pause)) / SR
+                buf = np.concatenate([b1, pause, b2_stutter])
+                write_wav_mono(wav_path, buf)
+            else:
+                # hiro scenes 2, 5
+                rate = ph.get("rate", "-4%")
+                pitch = ph.get("pitch", "-5Hz")
+                buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
+
+            # Fit cleanly within scene slot so dialogue never bleeds across cuts
+            actual_dur = len(buf) / SR
+            if actual_dur > max_dur:
+                tempo = min(1.55, actual_dur / max_dur)
+                tmp_fit = wav_path.replace(".wav", "_fit.wav")
+                os.replace(wav_path, tmp_fit)
+                ffmpeg_process_wav(tmp_fit, wav_path, [f"atempo={tempo:.4f}"])
+                os.remove(tmp_fit)
+                buf = read_wav_mono(wav_path)
+
+            phrase_records.append({
                 "pid": pid,
-                "scene_id": sc["id"],
+                "scene_id": sid,
                 "speaker": speaker,
                 "voice": voice,
                 "text": ph["text"],
                 "words": ph["words"],
                 "caption_chunks": ph.get("caption_chunks", []),
                 "power": ph.get("power", []),
-                "target_start": float(ph["start_sec"]),
-                "target_end": float(ph["end_sec"]),
-                "gain": float(ph.get("gain", 1.12)),
-                "mp3_path": mp3_path,
+                "target_start": vo_start,
+                "target_end": target_end,
+                "gain": float(ph.get("gain", 1.15)),
                 "wav_path": wav_path,
-            }
-            phrase_records.append(rec)
-            comm = edge_tts.Communicate(ph["text"], voice, rate=rate, pitch=pitch)
-            tasks.append(comm.save(mp3_path))
+                "vo_dur": round(len(buf) / SR, 3),
+            })
 
-    await asyncio.gather(*tasks)
-
-    # Convert to 44.1kHz mono WAV, fit within target slot, and apply Strelizia robotic/chorus filter
-    for rec in phrase_records:
-        tmp_wav = rec["wav_path"].replace(".wav", "_tmp.wav")
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", rec["mp3_path"], "-ar", str(SR), "-ac", "1", tmp_wav],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        # Trim leading/trailing silence slightly
-        raw = read_wav_mono(tmp_wav)
-        nz = np.where(np.abs(raw) > 0.008)[0]
-        if len(nz) > 0:
-            i0 = max(0, int(nz[0]) - int(0.03 * SR))
-            i1 = min(len(raw), int(nz[-1]) + int(0.05 * SR))
-            raw = raw[i0:i1]
-        write_wav_mono(tmp_wav, raw)
-
-        actual_dur = len(raw) / SR
-        max_dur = max(0.5, rec["target_end"] - rec["target_start"])
-        filters = []
-        if actual_dur > max_dur:
-            tempo = min(1.35, actual_dur / max_dur)
-            filters.append(f"atempo={tempo:.4f}")
-        if rec["speaker"] == "strelizia":
-            # Subtle robotic/chorus assistant sheen
-            filters.append("aecho=0.8:0.88:12:0.35")
-
-        if filters:
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-i", tmp_wav,
-                    "-filter:a", ",".join(filters),
-                    "-ar", str(SR), "-ac", "1", rec["wav_path"],
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            os.remove(tmp_wav)
-        else:
-            os.replace(tmp_wav, rec["wav_path"])
-
-        final_vo = read_wav_mono(rec["wav_path"])
-        rec["vo_dur"] = round(len(final_vo) / SR, 3)
-
-    return phrase_records
+    return phrase_records, foley_markers
 
 
-# --- Procedural SFX Synthesizers ---
+# --- Procedural SFX & Foley Synthesizers ---
 
 def synth_vine_boom_record_scratch() -> np.ndarray:
     """0:08 - Quick vinyl record scratch into heavy sub-bass Vine Boom."""
@@ -154,7 +287,6 @@ def synth_vine_boom_record_scratch() -> np.ndarray:
     n = int(dur * SR)
     out = np.zeros(n, dtype=np.float32)
 
-    # Record scratch (0.00 - 0.16s)
     sc_n = int(0.16 * SR)
     tsc = np.arange(sc_n, dtype=np.float32) / SR
     scratch_freq = 1350.0 * np.exp(-tsc * 14.0) + 180.0 * np.sin(2 * np.pi * 45.0 * tsc)
@@ -164,7 +296,6 @@ def synth_vine_boom_record_scratch() -> np.ndarray:
     scratch += 0.12 * rng.normal(0.0, 1.0, sc_n).astype(np.float32) * np.exp(-tsc * 16.0)
     out[:sc_n] += scratch
 
-    # Vine Boom (starts at 0.08s)
     b0 = int(0.08 * SR)
     tb = np.arange(n - b0, dtype=np.float32) / SR
     f_boom = 115.0 * np.exp(-tb * 7.5) + 36.0
@@ -181,7 +312,6 @@ def synth_windows_error_ding_sparkle() -> np.ndarray:
     n = int(dur * SR)
     out = np.zeros(n, dtype=np.float32)
 
-    # First low-mid alert tone (0.00 - 0.11s)
     n1 = int(0.11 * SR)
     t1 = np.arange(n1, dtype=np.float32) / SR
     tone1 = (
@@ -191,7 +321,6 @@ def synth_windows_error_ding_sparkle() -> np.ndarray:
     ) * np.exp(-t1 * 18.0)
     out[:n1] += 0.52 * tone1
 
-    # Second bright bell ding (0.09s - 0.65s)
     i2 = int(0.09 * SR)
     t2 = np.arange(n - i2, dtype=np.float32) / SR
     tone2 = (
@@ -201,12 +330,11 @@ def synth_windows_error_ding_sparkle() -> np.ndarray:
     ) * np.exp(-t2 * 6.2)
     out[i2:] += 0.58 * tone2
 
-    # Ascending anime sparkle chime (0.20s - 1.05s)
     sparkle_notes = [
-        (0.20, 1567.98),  # G6
-        (0.27, 2093.00),  # C7
-        (0.34, 2637.02),  # E7
-        (0.41, 3135.96),  # G7
+        (0.20, 1567.98),
+        (0.27, 2093.00),
+        (0.34, 2637.02),
+        (0.41, 3135.96),
     ]
     for st, freq in sparkle_notes:
         si0 = int(st * SR)
@@ -280,7 +408,6 @@ def synth_red_alert_klaxon_cutoff() -> np.ndarray:
     n = int(dur * SR)
     t = np.arange(n, dtype=np.float32) / SR
 
-    # Sweeping klaxon siren (500Hz <-> 960Hz at 2.2 Hz cycle)
     sweep = 730.0 + 230.0 * np.sin(2 * np.pi * 2.2 * t - np.pi / 2)
     phase = 2 * np.pi * np.cumsum(sweep) / SR
     siren = (
@@ -288,17 +415,89 @@ def synth_red_alert_klaxon_cutoff() -> np.ndarray:
         + 0.25 * np.sin(2 * phase)
         + 0.15 * np.sin(3 * phase)
     )
-    # Pulse modulation so it sits behind Strelizia's dialogue then rises at the end
     pulse = 0.55 + 0.45 * (0.5 + 0.5 * np.sin(2 * np.pi * 2.2 * t))
     ramp_in = np.minimum(1.0, t / 0.12)
-    # Slight swell toward 74.5-75.0s before hard cut
     end_swell = 0.65 + 0.35 * np.clip((t - 4.5) / 1.5, 0.0, 1.0)
     out = 0.36 * siren * pulse * ramp_in * end_swell
 
-    # Hard 1.5ms micro-declick on exact last sample for clean abrupt cutoff
     fade_end = int(0.0015 * SR)
     out[-fade_end:] *= np.linspace(1.0, 0.0, fade_end, dtype=np.float32)
     return np.clip(out, -0.95, 0.95)
+
+
+# --- Crisp Foley Synthesizers ---
+
+def synth_foley_laptop_slam() -> np.ndarray:
+    """Crisp desk thud + aluminum laptop lid/chassis snap."""
+    dur = 0.26
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(101)
+    thud = 0.72 * np.sin(2 * np.pi * (120.0 * np.exp(-t * 28.0) + 42.0) * t) * np.exp(-t * 22.0)
+    clack = 0.42 * np.sin(2 * np.pi * 920.0 * t) * np.exp(-t * 65.0)
+    snap_noise = 0.35 * rng.normal(0.0, 1.0, n).astype(np.float32) * np.exp(-t * 48.0)
+    return np.clip(thud + clack + snap_noise, -0.95, 0.95)
+
+
+def synth_foley_cup_clink() -> np.ndarray:
+    """Ceramic mug / iced-coffee glass clink."""
+    dur = 0.32
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    clink = (
+        0.55 * np.sin(2 * np.pi * 2480.0 * t) * np.exp(-t * 22.0)
+        + 0.35 * np.sin(2 * np.pi * 3920.0 * t) * np.exp(-t * 28.0)
+        + 0.25 * np.sin(2 * np.pi * 5140.0 * t) * np.exp(-t * 34.0)
+    ) * np.minimum(1.0, t / 0.002)
+    return np.clip(clink, -0.95, 0.95)
+
+
+def synth_foley_mouse_click() -> np.ndarray:
+    """Sharp tactile mouse button click (press + release)."""
+    dur = 0.14
+    n = int(dur * SR)
+    out = np.zeros(n, dtype=np.float32)
+    rng = np.random.default_rng(202)
+    for offset, pitch, amp in [(0.000, 3200.0, 0.75), (0.048, 2500.0, 0.52)]:
+        i0 = int(offset * SR)
+        m = int(0.025 * SR)
+        lt = np.arange(m, dtype=np.float32) / SR
+        tick = (
+            amp * np.sin(2 * np.pi * pitch * lt) * np.exp(-lt * 190.0)
+            + 0.30 * amp * rng.normal(0.0, 1.0, m).astype(np.float32) * np.exp(-lt * 220.0)
+        )
+        out[i0:i0 + m] += tick
+    return np.clip(out, -0.95, 0.95)
+
+
+def synth_foley_glitch_chirp() -> np.ndarray:
+    """Short digital glitch chirp for Strelizia punchlines."""
+    dur = 0.14
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    step_f = np.where(t < 0.045, 1680.0, np.where(t < 0.09, 2450.0, 1120.0))
+    phase = 2 * np.pi * np.cumsum(step_f) / SR
+    chirp = (0.65 * np.sin(phase) + 0.35 * np.sign(np.sin(phase))) * np.exp(-t * 16.0)
+    return np.clip(0.55 * chirp, -0.95, 0.95)
+
+
+def synth_hiro_sigh() -> np.ndarray:
+    """Breathy exhausted human exhale/sigh before 'It's Friday at 4:55 PM. LGTM.'"""
+    dur = 0.52
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(303)
+    # Filtered breath noise via 2-pole moving-average / band shaping
+    white = rng.normal(0.0, 1.0, n).astype(np.float32)
+    lp = np.convolve(white, np.ones(18, dtype=np.float32) / 18.0, mode="same")
+    hp_diff = lp - np.convolve(lp, np.ones(75, dtype=np.float32) / 75.0, mode="same")
+    breath_env = np.minimum(1.0, t / 0.07) * np.exp(-t * 4.2)
+    # Subtle soft low vocal-tract exhale tone dropping from 155Hz -> 108Hz
+    f_ex = 155.0 * np.exp(-t * 1.1) + 10.0
+    p_ex = 2 * np.pi * np.cumsum(f_ex) / SR
+    vocal_air = 0.14 * np.sin(p_ex) * np.exp(-t * 5.5) * np.minimum(1.0, t / 0.08)
+    sigh = (1.15 * hp_diff + vocal_air) * breath_env
+    return np.clip(sigh, -0.95, 0.95)
 
 
 # --- BGM Synthesizer (Anime-Funk/Lo-Fi 0:00-0:08 + Slow Dramatic Anime Piano 0:56-1:06) ---
@@ -315,16 +514,15 @@ def synth_bgm(total_dur: float) -> np.ndarray:
     bgm = np.zeros(n, dtype=np.float32)
     rng = np.random.default_rng(7)
 
-    # 1) 0:00 - 8:00 Upbeat Anime-Funk / Lo-Fi Synth (112 BPM -> beat = 0.5357s)
     beat = 60.0 / 112.0
     bar_dur = 4 * beat
     funk_end = 8.00
     n_funk_bars = int(np.ceil(funk_end / bar_dur))
     funk_chords = [
-        [261.63, 329.63, 392.00, 493.88],  # Cmaj7
-        [220.00, 261.63, 329.63, 392.00],  # Am7
-        [174.61, 220.00, 261.63, 349.23],  # Fmaj7
-        [196.00, 246.94, 293.66, 392.00],  # G6
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00],
     ]
     funk_bass = [130.81, 110.00, 87.31, 98.00]
 
@@ -333,7 +531,6 @@ def synth_bgm(total_dur: float) -> np.ndarray:
         chord = funk_chords[b % len(funk_chords)]
         bass_f = funk_bass[b % len(funk_bass)]
 
-        # Bright funky synth chord stabs
         for offset, vel in [(0.0, 1.0), (0.75 * beat, 0.75), (2.0 * beat, 0.9), (3.5 * beat, 0.7)]:
             st = b_start + offset
             if st >= funk_end:
@@ -349,7 +546,6 @@ def synth_bgm(total_dur: float) -> np.ndarray:
                 pad += np.sin(2 * np.pi * freq * lt) + 0.25 * np.sin(4 * np.pi * freq * lt)
             bgm[i0:i1] += vel * 0.085 * (pad / len(chord)) * env
 
-        # Playful anime synth arpeggio on 8th notes
         for step in range(8):
             st = b_start + step * (beat * 0.5)
             if st >= funk_end:
@@ -363,7 +559,6 @@ def synth_bgm(total_dur: float) -> np.ndarray:
             pluck = (np.sin(2 * np.pi * f * lt) + 0.2 * np.sin(4 * np.pi * f * lt)) * np.exp(-lt * 18.0)
             bgm[i0:i1] += 0.042 * pluck
 
-        # Snappy lo-fi funk kick/snare/hat + slap bass
         for step in range(4):
             bt = b_start + step * beat
             if bt >= funk_end:
@@ -389,23 +584,19 @@ def synth_bgm(total_dur: float) -> np.ndarray:
                 f_b = bass_f * (1.5 if step == 3 else 1.0)
                 bgm[i0:ib1] += 0.10 * np.sin(2 * np.pi * f_b * lt) * np.exp(-lt * 5.0)
 
-    # Hard cut dead at 8.00s
     i_8 = int(8.00 * SR)
     bgm[i_8 - int(0.002 * SR):i_8] *= np.linspace(1.0, 0.0, int(0.002 * SR), dtype=np.float32)
 
-    # 2) 0:56 - 1:06 (56.00s - 66.00s) Slow Dramatic Anime Piano Swell (~12% volume)
-    piano_start = 56.00
     piano_end = 66.00
     piano_events = [
-        # (time_sec, freqs, dur, amp)
-        (56.00, [220.00, 329.63, 440.00, 523.25], 2.8, 0.10),  # Am9
-        (57.20, [659.25], 1.6, 0.07),                          # E5 high melody
-        (58.50, [174.61, 261.63, 349.23, 440.00], 2.8, 0.11),  # Fmaj7
-        (59.80, [587.33], 1.6, 0.07),                          # D5
-        (61.00, [130.81, 261.63, 329.63, 392.00], 2.8, 0.11),  # C
-        (62.30, [523.25], 1.6, 0.075),                         # C5
-        (63.50, [196.00, 293.66, 392.00, 493.88], 2.5, 0.11),  # G
-        (64.70, [493.88], 1.3, 0.07),                          # B4
+        (56.00, [220.00, 329.63, 440.00, 523.25], 2.8, 0.10),
+        (57.20, [659.25], 1.6, 0.07),
+        (58.50, [174.61, 261.63, 349.23, 440.00], 2.8, 0.11),
+        (59.80, [587.33], 1.6, 0.07),
+        (61.00, [130.81, 261.63, 329.63, 392.00], 2.8, 0.11),
+        (62.30, [523.25], 1.6, 0.075),
+        (63.50, [196.00, 293.66, 392.00, 493.88], 2.5, 0.11),
+        (64.70, [493.88], 1.3, 0.07),
     ]
     for st, freqs, pdur, amp in piano_events:
         i0 = int(st * SR)
@@ -413,7 +604,6 @@ def synth_bgm(total_dur: float) -> np.ndarray:
         if i1 <= i0:
             continue
         lt = np.arange(i1 - i0, dtype=np.float32) / SR
-        # Piano hammer attack + warm exponential decay
         env = np.minimum(1.0, lt / 0.018) * np.exp(-lt * 1.15)
         chord_buf = np.zeros(i1 - i0, dtype=np.float32)
         for f in freqs:
@@ -424,7 +614,6 @@ def synth_bgm(total_dur: float) -> np.ndarray:
             )
         bgm[i0:i1] += amp * (chord_buf / len(freqs)) * env
 
-    # Apply exact BGM volume envelope: 0:00-0:08 (~15%), 0:08-0:56 (0.0), 0:56-1:06 (~12% swell), 1:06-1:15 (0.0)
     env = np.zeros(n, dtype=np.float32)
     i_56 = int(56.00 * SR)
     i_57_5 = int(57.50 * SR)
@@ -453,7 +642,7 @@ def main() -> None:
     os.makedirs(AUDIO_DIR, exist_ok=True)
     os.makedirs(SFX_DIR, exist_ok=True)
 
-    phrase_records = asyncio.run(synth_phrases(script))
+    phrase_records, foley_markers = asyncio.run(synth_phrases(script))
 
     total_dur = float(script.get("target_duration_sec", 75.0))
     n_total = int(round(total_dur * SR))
@@ -512,12 +701,18 @@ def main() -> None:
             "sfx_time_sec": sc.get("sfx_time_sec"),
         })
 
-    # Generate & save all 5 SFX files
+    # Generate & save all 5 core SFX files + 5 foley assets
     sfx_vine = synth_vine_boom_record_scratch()
     sfx_win = synth_windows_error_ding_sparkle()
     sfx_crickets = synth_crickets()
     sfx_notif = synth_notification_spam()
     sfx_klaxon = synth_red_alert_klaxon_cutoff()
+
+    foley_slam = synth_foley_laptop_slam()
+    foley_clink = synth_foley_cup_clink()
+    foley_click = synth_foley_mouse_click()
+    foley_glitch = synth_foley_glitch_chirp()
+    foley_sigh = synth_hiro_sigh()
 
     write_wav_mono(os.path.join(SFX_DIR, "01_vine_boom_record_scratch.wav"), sfx_vine)
     write_wav_mono(os.path.join(SFX_DIR, "02_windows_error_ding_sparkle.wav"), sfx_win)
@@ -525,15 +720,29 @@ def main() -> None:
     write_wav_mono(os.path.join(SFX_DIR, "04_notification_spam.wav"), sfx_notif)
     write_wav_mono(os.path.join(SFX_DIR, "05_red_alert_klaxon_cutoff.wav"), sfx_klaxon)
 
+    write_wav_mono(os.path.join(SFX_DIR, "foley_laptop_slam.wav"), foley_slam)
+    write_wav_mono(os.path.join(SFX_DIR, "foley_cup_clink.wav"), foley_clink)
+    write_wav_mono(os.path.join(SFX_DIR, "foley_mouse_click.wav"), foley_click)
+    write_wav_mono(os.path.join(SFX_DIR, "foley_glitch_chirp.wav"), foley_glitch)
+    write_wav_mono(os.path.join(SFX_DIR, "foley_hiro_sigh.wav"), foley_sigh)
+
     sfx_track = np.zeros(n_total, dtype=np.float32)
+    # 5 core SFX cues
     place_sfx(sfx_track, sfx_vine, 8.00, gain=0.88)
     place_sfx(sfx_track, sfx_win, 29.00, gain=0.84)
     place_sfx(sfx_track, sfx_crickets, 45.00, gain=0.80)
     place_sfx(sfx_track, sfx_notif, 55.00, gain=0.85)
-    # Red Alert Klaxon plays 1:09-1:15 (69.00s - 75.00s) and cuts off abruptly on exact last frame
     place_sfx(sfx_track, sfx_klaxon, 69.00, gain=0.72)
 
-    # Generate BGM and duck gently under dialogue
+    # Crisp foley layered onto punchline transients
+    place_sfx(sfx_track, foley_slam, 0.12, gain=0.62)                                  # Laptop slam (Scene 1)
+    place_sfx(sfx_track, foley_clink, 24.40, gain=0.38)                                 # Iced coffee clink (Scene 3)
+    place_sfx(sfx_track, foley_glitch, foley_markers.get("glitch_s4", 34.2), gain=0.45) # WebAssembly glitch chirp (Scene 4)
+    place_sfx(sfx_track, foley_clink, foley_markers.get("cup_clink_s7", 58.3), gain=0.46) # Cold coffee mug clink (Scene 7)
+    place_sfx(sfx_track, foley_sigh, 66.00, gain=0.82)                                  # Breathy sigh before LGTM (Scene 8)
+    place_sfx(sfx_track, foley_click, foley_markers.get("lgtm_click_s8", 68.1), gain=0.58) # Mouse click on LGTM (Scene 8)
+    place_sfx(sfx_track, foley_glitch, foley_markers.get("glitch_s9", 71.2), gain=0.55) # Glitch chirp on 20k hotfix PR (Scene 9)
+
     bgm_track = synth_bgm(total_dur)
 
     win = SR / FPS
@@ -577,10 +786,10 @@ def main() -> None:
     else:
         af_str = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
-    pass2 = subprocess.run(
+    subprocess.run(
         [
             "ffmpeg", "-y", "-i", RAW_WAV,
-            "-af", f"{af_str},print_format=json" if False else af_str,
+            "-af", af_str,
             "-ar", str(SR), "-ac", "1", MASTER_WAV,
         ],
         check=True,
@@ -590,7 +799,6 @@ def main() -> None:
     if os.path.exists(RAW_WAV):
         os.remove(RAW_WAV)
 
-    # Measure final integrated LUFS via ebur128 / loudnorm
     verify = subprocess.run(
         [
             "ffmpeg", "-y", "-i", MASTER_WAV,
