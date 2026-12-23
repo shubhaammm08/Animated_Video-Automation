@@ -367,25 +367,10 @@ async def synth_phrases(script: dict) -> tuple[list[dict], dict[str, float]]:
                         buf = await _synth_tts_to_wav(ph["text"], voice, rate, pitch, mp3_path, wav_path, _speaker_filters(speaker))
                         foley_markers["glitch_s4"] = vo_start + (len(buf) / SR) * 0.44
                     elif sid == 9:
-                        part1_text = "Awesome! Spinning up eight more agents for tonight!"
-                        part2_text = "Goodnight!"
-                        b1 = await _synth_tts_to_wav(
-                            part1_text, voice, "+10%", "+8Hz",
-                            mp3_path.replace(".mp3", "_p1.mp3"),
-                            wav_path.replace(".wav", "_p1.wav"),
-                            _speaker_filters(speaker),
+                        buf = await _synth_tts_to_wav(
+                            ph["text"], voice, "+10%", "+8Hz",
+                            mp3_path, wav_path, _speaker_filters(speaker),
                         )
-                        b2 = await _synth_tts_to_wav(
-                            part2_text, voice, "+12%", "+12Hz",
-                            mp3_path.replace(".mp3", "_p2.mp3"),
-                            wav_path.replace(".wav", "_p2.wav"),
-                            _speaker_filters(speaker, pitch_st=1.0),
-                        )
-                        b2_stutter = make_stutter_glitch(b2)
-                        pause = np.zeros(int(0.09 * SR), dtype=np.float32)
-                        foley_markers["glitch_s9"] = vo_start + (len(b1) + len(pause)) / SR
-                        buf = np.concatenate([b1, pause, b2_stutter])
-                        write_wav_mono(wav_path, buf)
                     else:
                         rate = ph.get("rate", "+8%")
                         pitch = ph.get("pitch", "+6Hz")
@@ -421,8 +406,8 @@ async def synth_phrases(script: dict) -> tuple[list[dict], dict[str, float]]:
                     })
                     continue
 
-                # Zero Two & Hiro: skip RVC if already converted (except sid==7 which we updated)
-                if sid != 7 and os.path.isfile(wav_path) and os.path.getsize(wav_path) > 1000:
+                # Zero Two & Hiro: skip RVC if already converted
+                if os.path.isfile(wav_path) and os.path.getsize(wav_path) > 1000:
                     buf = read_wav_mono(wav_path)
                     pending_items.append({
                         "kind": "ready",
