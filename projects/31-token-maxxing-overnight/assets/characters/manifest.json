@@ -1,0 +1,291 @@
+{
+  "viewBox": [
+    -200,
+    -270,
+    400,
+    560
+  ],
+  "pixelSize": [
+    1000,
+    1400
+  ],
+  "zero_two": {
+    "hair_back": {
+      "file": "assets/characters/zero_two/hair_back.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "body_normal": {
+      "file": "assets/characters/zero_two/body_normal.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "head_base": {
+      "file": "assets/characters/zero_two/head_base.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_normal": {
+      "file": "assets/characters/zero_two/eyes_normal.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_blink": {
+      "file": "assets/characters/zero_two/eyes_blink.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_blank_stare": {
+      "file": "assets/characters/zero_two/eyes_blank_stare.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_closed": {
+      "file": "assets/characters/zero_two/mouth_closed.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_half": {
+      "file": "assets/characters/zero_two/mouth_half.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_open": {
+      "file": "assets/characters/zero_two/mouth_open.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_blank": {
+      "file": "assets/characters/zero_two/mouth_blank.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "hair_front_horns": {
+      "file": "assets/characters/zero_two/hair_front_horns.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "sunglasses": {
+      "file": "assets/characters/zero_two/sunglasses.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "prop_hand": {
+      "file": "assets/characters/zero_two/prop_hand.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    }
+  },
+  "hiro": {
+    "hair_back": {
+      "file": "assets/characters/hiro/hair_back.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "body_normal": {
+      "file": "assets/characters/hiro/body_normal.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "body_slump": {
+      "file": "assets/characters/hiro/body_slump.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "head_base": {
+      "file": "assets/characters/hiro/head_base.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_normal": {
+      "file": "assets/characters/hiro/eyes_normal.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_blink": {
+      "file": "assets/characters/hiro/eyes_blink.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "eyes_twitch": {
+      "file": "assets/characters/hiro/eyes_twitch.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_closed": {
+      "file": "assets/characters/hiro/mouth_closed.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_half": {
+      "file": "assets/characters/hiro/mouth_half.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "mouth_open": {
+      "file": "assets/characters/hiro/mouth_open.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "hair_front": {
+      "file": "assets/characters/hiro/hair_front.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    },
+    "prop_hand": {
+      "file": "assets/characters/hiro/prop_hand.png",
+      "width": 1000,
+      "height": 1400,
+      "viewBox": [
+        -200,
+        -270,
+        400,
+        560
+      ]
+    }
+  }
+}

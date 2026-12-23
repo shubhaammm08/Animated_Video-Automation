@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 30 end-to-end `9:16` animated video projects, 36 open-source production skills, reusable templates, and reference assets.
+A collection of 31 end-to-end `9:16` animated video projects, 36 open-source production skills, reusable templates, and reference assets.
 
 ## Directory Layout
 
@@ -85,3 +85,4 @@ A collection of 30 end-to-end `9:16` animated video projects, 36 open-source pro
 | 28 | `projects/28-rajasthan-ucc-hotswap` | Hot-Swappable UPA (`Conspiracy Pigeon` vs `Living Bronze Statue`, Camera Rig, PiP, Loop) | Hindi + Hinglish Karaoke | 57.3s | 1080×1920 @ 30fps | `renders/final/rajasthan-ucc-hotswap-9x16.mp4` |
 | 29 | `projects/29-ai-code-review-bottleneck` | 2D Dev-Cave Comedy Reel (3-Character Rig, PR/CI B-Roll, Red Siren, 5 SFX) | English | 75.0s | 1080×1920 @ 30fps | `renders/final/ai-code-review-bottleneck-9x16.mp4` |
 | 30 | `projects/30-darling-in-the-devops` | Darling in the Franxx Chibi / Manga-Panel Comedy Reel (Zero Two, Hiro, Strelizia, PR/CI B-Roll, Red Strobe, 5 SFX) | English | 75.0s | 1080×1920 @ 60fps | `renders/final/darling-in-the-devops-9x16.mp4` |
+| 31 | `projects/31-token-maxxing-overnight` | Darling in the DevOps Template (Token-Maxxing Overnight, RVC Zero Two & Hiro, $4,820 Billing Alert, Red Strobe) | English (Asian-EN RVC) | 75.0s | 1080×1920 @ 60fps | `renders/final/token-maxxing-overnight-9x16.mp4` |
