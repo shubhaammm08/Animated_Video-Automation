@@ -47,12 +47,6 @@ RVC_PROFILES = {
         "f0_up_key": 3.0,
         "target_rms": 0.085,
     },
-    "hiro": {
-        "model": "kuma6_hiro_Hiro_e600_s1800.pth",
-        "index": "kuma6_hiro_added_IVF19_Flat_nprobe_1_Hiro_v2.index",
-        "f0_up_key": -4.0,
-        "target_rms": 0.105,
-    },
 }
 
 
@@ -154,14 +148,21 @@ async def main_async() -> None:
         if spk in RVC_PROFILES:
             prof = RVC_PROFILES[spk]
             rvc_out = os.path.join(VO_DIR, f"s{sid:02d}_{spk}_rvc.wav")
-            rvc_jobs.append({
-                "input_wav": raw_p, "output_wav": rvc_out,
-                "model": prof["model"], "index": prof["index"],
-                "f0_up_key": prof["f0_up_key"], "f0_method": "rmvpe",
-                "index_rate": 0.18, "resample_sr": SR,
-                "rms_mix_rate": 0.25, "protect": 0.42,
-            })
+            if not (os.path.isfile(rvc_out) and os.path.getsize(rvc_out) > 1000):
+                rvc_jobs.append({
+                    "input_wav": raw_p, "output_wav": rvc_out,
+                    "model": prof["model"], "index": prof["index"],
+                    "f0_up_key": prof["f0_up_key"], "f0_method": "rmvpe",
+                    "index_rate": 0.18, "resample_sr": SR,
+                    "rms_mix_rate": 0.25, "protect": 0.42,
+                })
             scenes_meta.append((sc, ph, out_p, rvc_out, spk))
+        elif spk == "hiro":
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", raw_p, "-filter:a", "highpass=f=85,lowpass=f=7500,equalizer=f=180:t=q:w=1.2:g=2", "-ar", str(SR), "-ac", "1", out_p],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            scenes_meta.append((sc, ph, out_p, None, spk))
         else:
             subprocess.run(
                 ["ffmpeg", "-y", "-i", raw_p, "-filter:a", "aecho=0.8:0.88:12:0.35", "-ar", str(SR), "-ac", "1", out_p],
@@ -195,7 +196,7 @@ async def main_async() -> None:
         else:
             write_wav_mono(out_p, buf)
 
-        target_rms = RVC_PROFILES[spk]["target_rms"] if spk in RVC_PROFILES else 0.095
+        target_rms = RVC_PROFILES[spk]["target_rms"] if spk in RVC_PROFILES else (0.105 if spk == "hiro" else 0.095)
         buf = norm_rms(buf, target_rms)
         i0 = int(ph["start_sec"] * SR)
         i1 = min(n_total, i0 + len(buf))
