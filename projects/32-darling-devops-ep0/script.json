@@ -1,0 +1,84 @@
+{
+  "title": "Darling in the DevOps — Episode 0: Meet the Team",
+  "genre": "anime_series_trailer",
+  "format": "9:16",
+  "resolution": [1080, 1920],
+  "fps": 60,
+  "target_duration_sec": 30,
+  "has_dialogue": true,
+  "hook_overlay": {
+    "text": "EP. 0: Meet my 2026 Engineering Team (Anime Edition)",
+    "start_sec": 0.0,
+    "end_sec": 4.0
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "beat": 1,
+      "start_sec": 0.0,
+      "end_sec": 9.0,
+      "role": "intro_zero_two",
+      "speaker": "zero_two",
+      "phrases": [
+        {
+          "start_sec": 0.15,
+          "end_sec": 8.85,
+          "text": "Welcome to DevOps, Darling~ I'm Zero Two. I don't write syntax—I prompt vibes, grab tacos, and open ten-thousand-line PRs on Friday!",
+          "words": ["WELCOME", "TO", "DEVOPS,", "DARLING~", "I'M", "ZERO", "TWO.", "I", "PROMPT", "VIBES,", "GRAB", "TACOS,", "AND", "OPEN", "10K-LINE", "PRS", "ON", "FRIDAY!"],
+          "caption_chunks": ["WELCOME TO DEVOPS,", "DARLING~ I'M ZERO", "TWO. I PROMPT", "VIBES, GRAB TACOS,", "AND OPEN 10K-LINE", "PRS ON FRIDAY!"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "beat": 2,
+      "start_sec": 9.0,
+      "end_sec": 19.0,
+      "role": "intro_hiro",
+      "speaker": "hiro",
+      "phrases": [
+        {
+          "start_sec": 9.15,
+          "end_sec": 18.85,
+          "text": "I'm Hiro. My job is keeping production alive with caffeine, duct tape, and praying she never discovers the force-push button.",
+          "words": ["I'M", "HIRO.", "MY", "JOB", "IS", "KEEPING", "PROD", "ALIVE", "WITH", "CAFFEINE,", "DUCT", "TAPE,", "AND", "PRAYING", "NO", "FORCE-PUSH."],
+          "caption_chunks": ["I'M HIRO. MY", "JOB IS KEEPING", "PROD ALIVE WITH", "CAFFEINE, DUCT TAPE,", "AND PRAYING NO", "FORCE-PUSH."]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "beat": 3,
+      "start_sec": 19.0,
+      "end_sec": 26.0,
+      "role": "intro_strelizia",
+      "speaker": "strelizia",
+      "phrases": [
+        {
+          "start_sec": 19.15,
+          "end_sec": 25.85,
+          "text": "Hi team! I'm the autonomous AI agent! I refactor your whole codebase overnight and delete staging for fun!",
+          "words": ["HI", "TEAM!", "I'M", "THE", "AI", "AGENT!", "I", "REFACTOR", "OVERNIGHT", "AND", "DELETE", "STAGING", "FOR", "FUN!"],
+          "caption_chunks": ["HI TEAM! I'M", "THE AI AGENT!", "I REFACTOR OVERNIGHT", "AND DELETE STAGING", "FOR FUN!"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "beat": 4,
+      "start_sec": 26.0,
+      "end_sec": 30.0,
+      "role": "ep0_cta_loop",
+      "speaker": "zero_two",
+      "phrases": [
+        {
+          "start_sec": 26.15,
+          "end_sec": 29.85,
+          "text": "Episode one drops tomorrow... pray for Hiro, Darling~",
+          "words": ["EPISODE", "ONE", "DROPS", "TOMORROW...", "PRAY", "FOR", "HIRO,", "DARLING~"],
+          "caption_chunks": ["EPISODE ONE DROPS", "TOMORROW... PRAY FOR", "HIRO, DARLING~"]
+        }
+      ]
+    }
+  ]
+}
