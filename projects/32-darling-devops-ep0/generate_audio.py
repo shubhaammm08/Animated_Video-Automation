@@ -32,7 +32,7 @@ TIMING_PATH = os.path.join(AUDIO_DIR, "timing.json")
 
 SR = 44100
 FPS = 60
-TOTAL_DUR = 30.0
+TOTAL_DUR = 66.0
 
 SPEAKER_VOICES = {
     "zero_two": "en-HK-YanNeural",
@@ -104,17 +104,31 @@ def synth_anime_funk_bgm(dur_s: float) -> np.ndarray:
     arp_f = np.array([arp_notes[int((ti / 0.125)) % 4] for ti in t], dtype=np.float32)
     arp = np.sin(2 * np.pi * arp_f * t) * np.exp(-((t % 0.125) / 0.05)) * 0.12
     bgm = kick + bass + arp
-    # Envelope: light playful beat 0..13s, cut dead 13..18s for comedic pout, swell 24.5..30s
+    # Envelope: playful beat 0..21s, cut dead 21..25s, cafe groove 25..43s, fan whirr 46..55s, swell 55..66s
     env = np.zeros(n, dtype=np.float32)
-    env[: int(13.0 * SR)] = 0.14
-    env[int(24.5 * SR) :] = np.linspace(0.06, 0.16, n - int(24.5 * SR))
-    # Add subtle rising jet-engine laptop fan whirr during while True (18.0..24.5s)
-    fan_i0, fan_i1 = int(18.0 * SR), int(24.5 * SR)
-    ft = np.arange(fan_i1 - fan_i0, dtype=np.float32) / SR
-    rng = np.random.default_rng(7)
-    fan_noise = rng.normal(0, 0.04, len(ft)).astype(np.float32) * np.linspace(0.2, 1.0, len(ft))
-    fan_hum = np.sin(2 * np.pi * np.linspace(180.0, 520.0, len(ft)) * ft) * 0.035
+    env[: int(21.0 * SR)] = 0.14
+    env[int(25.0 * SR) : int(43.0 * SR)] = 0.11
+    env[int(55.0 * SR) :] = np.linspace(0.06, 0.16, n - int(55.0 * SR))
     out = bgm * env
+
+    # Keyboard clack bursts during live typing windows (0.0..1.5s & 43.0..45.1s)
+    rng = np.random.default_rng(7)
+    for k_start, k_end in [(0.1, 1.5), (43.0, 45.1)]:
+        kt = k_start
+        while kt < k_end:
+            ki = int(kt * SR)
+            kl = int(0.025 * SR)
+            if ki + kl < n:
+                t_c = np.arange(kl, dtype=np.float32) / SR
+                clack = (np.sin(2 * np.pi * 1650.0 * t_c) * 0.18 + rng.normal(0, 0.08, kl).astype(np.float32)) * np.exp(-t_c * 140.0)
+                out[ki : ki + kl] += clack
+            kt += 0.11 + (int(kt * 100) % 3) * 0.025
+
+    # Rising jet-engine laptop fan whirr during while True (46.0..55.0s)
+    fan_i0, fan_i1 = int(46.0 * SR), int(55.0 * SR)
+    ft = np.arange(fan_i1 - fan_i0, dtype=np.float32) / SR
+    fan_noise = rng.normal(0, 0.045, len(ft)).astype(np.float32) * np.linspace(0.15, 1.0, len(ft))
+    fan_hum = np.sin(2 * np.pi * np.linspace(180.0, 560.0, len(ft)) * ft) * 0.04
     out[fan_i0:fan_i1] += fan_noise + fan_hum
     return out
 
@@ -203,10 +217,10 @@ async def main_async() -> None:
 
     # Layer SFX from Project 30
     sfx_map = [
-        (6.45, "foley_mouse_click.wav", 0.50),
-        (17.95, "01_vine_boom_record_scratch.wav", 0.45),
-        (24.45, "02_windows_error_ding_sparkle.wav", 0.50),
-        (27.45, "foley_laptop_slam.wav", 0.55),
+        (9.95, "foley_mouse_click.wav", 0.50),
+        (45.0, "01_vine_boom_record_scratch.wav", 0.45),
+        (54.95, "02_windows_error_ding_sparkle.wav", 0.50),
+        (60.95, "foley_laptop_slam.wav", 0.55),
     ]
     for ts, fname, gain in sfx_map:
         sp = os.path.join(P30_SFX_DIR, fname)

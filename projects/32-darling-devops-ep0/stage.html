@@ -173,6 +173,10 @@ function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
     el("circle", {cx: 540, cy: 200, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
     el("circle", {cx: 820, cy: 240, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
     el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#78350F", stroke: "#F59E0B", "stroke-width": 5}, deskLayer);
+  } else if (bgTheme === "typing_pov") {
+    // Over-the-shoulder desk & keyboard perspective background
+    el("rect", {width: 1080, height: 1920, fill: "#1E1B4B"}, bgLayer);
+    el("polygon", {points: "0,820 1080,820 1200,1450 -120,1450", fill: "#78350F", stroke: "#F59E0B", "stroke-width": 5}, deskLayer);
   } else {
     // franxx_cockpit: white & crimson mecha HUD
     el("rect", {width: 1080, height: 1920, fill: "#F8FAFC"}, bgLayer);
@@ -180,6 +184,49 @@ function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
     el("polygon", {points: "1080,0 820,0 940,1400 1080,1400", fill: "#E11D48", opacity: 0.9}, bgLayer);
     el("circle", {cx: 540, cy: 700, r: 360, fill: "none", stroke: "#22D3EE", "stroke-width": 6, "stroke-dasharray": "28 16", opacity: 0.65}, bgLayer);
     el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#E2E8F0", stroke: "#E11D48", "stroke-width": 6}, deskLayer);
+  }
+}
+
+function drawTypingAction(parent, codeStr, prog, t, isHovering) {
+  const hoverY = isHovering ? (-38 + Math.sin(t * 42) * 14) : 0;
+  const hoverRot = isHovering ? (Math.sin(t * 31) * 3.5) : 0;
+  const g = el("g", {transform: `translate(540, ${760 + hoverY}) rotate(${hoverRot})`, filter: "url(#cardShadow)"}, parent);
+
+  // Air-blast lines beneath hovering laptop
+  if (isHovering) {
+    for (let i = -3; i <= 3; i++) {
+      const bx = i * 105;
+      const by = 275 + ((t * 420 + Math.abs(i) * 35) % 90);
+      el("line", {x1: bx, y1: by, x2: bx, y2: by + 48, stroke: "#38BDF8", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.8}, g);
+    }
+  }
+
+  // Laptop screen + keyboard base
+  el("rect", {x: -410, y: -260, width: 820, height: 420, rx: 18, fill: "#0F172A", stroke: "#EC4899", "stroke-width": 6}, g);
+  el("rect", {x: -384, y: -234, width: 768, height: 368, rx: 10, fill: "#020617"}, g);
+  // Terminal dots
+  el("circle", {cx: -350, cy: -206, r: 9, fill: "#EF4444"}, g);
+  el("circle", {cx: -322, cy: -206, r: 9, fill: "#FACC15"}, g);
+  el("circle", {cx: -294, cy: -206, r: 9, fill: "#22C55E"}, g);
+
+  // Live character-by-character typing text
+  const nChars = Math.max(1, Math.floor(codeStr.length * Math.min(1.0, prog)));
+  const visible = codeStr.slice(0, nChars) + ((Math.floor(t * 4) % 2 === 0) ? "|" : "");
+  const lines = visible.split("\n");
+  lines.forEach((ln, idx) => {
+    const txt = el("text", {x: -345, y: -115 + idx * 62, class: "ui-bold", "font-size": "38", fill: idx === 0 ? "#38BDF8" : "#F472B6"}, g);
+    txt.textContent = ln;
+  });
+
+  // Keyboard deck & animated typing hands (when not hovering)
+  el("polygon", {points: "-410,160 410,160 470,290 -470,290", fill: "#334155", stroke: "#64748B", "stroke-width": 4}, g);
+  el("rect", {x: -340, y: 180, width: 680, height: 82, rx: 8, fill: "#1E293B"}, g);
+  if (!isHovering && prog < 1.0) {
+    const lBob = Math.sin(t * 28) * 14;
+    const rBob = Math.cos(t * 28) * 14;
+    // Left & right anime hands tapping keys
+    el("ellipse", {cx: -140, cy: 235 + lBob, rx: 52, ry: 34, fill: "#FDE8D7", stroke: "#1E293B", "stroke-width": 4}, g);
+    el("ellipse", {cx: 140, cy: 235 + rBob, rx: 52, ry: 34, fill: "#FDE8D7", stroke: "#1E293B", "stroke-width": 4}, g);
   }
 }
 
@@ -514,7 +561,13 @@ window.renderFrame = async function(s) {
     charLayer.appendChild(charFn(el, charOpts));
   }
 
-  // B-roll cards
+  // B-roll cards & live typing POV
+  if (s.typingCode) {
+    charLayer.setAttribute("opacity", s.isHovering ? "0.28" : "0.18");
+    drawTypingAction(brollLayer, s.typingCode, s.typingProg || 1.0, t, Boolean(s.isHovering));
+  } else {
+    charLayer.setAttribute("opacity", "1.0");
+  }
   if (s.brollCard === "github_pr") {
     drawGithubPRCard(brollLayer, s.brollProg || 1.0);
   } else if (s.brollCard === "ci_failing") {

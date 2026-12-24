@@ -25,8 +25,12 @@ Use this skill for **every** character-driven comedy Reel (especially *Zero Two 
 4. **Understated Punchline (`0:24–0:30`)**:
    - End on a dry, defeated punchline or brief absurd HUD readout (`"CPU temperature: 104°C. Love levels: maximum."` -> Hiro's head hits the desk: `"Day one. We didn't even make it past line two."`).
 
-## 3. Mandatory Background & Visual Variety
-Every episode MUST use **distinct, story-matched environments** (never the same dark dev-cave twice in a row):
+## 3. Mandatory Duration, Action Shots & Background Variety
+- **Consistent Reel Length (`60–90 seconds`)**: Target `60s–90s` (`65s–75s` sweet spot) so comedic setups have room to breathe, escalate, and pay off.
+- **Action Shots & Camera Angle Changes Every `1.5–2.5s`**: Never leave a character in a static talking-head pose. Cut between:
+  - **Live Typing / Over-the-Shoulder Terminal POV**: Show animated hands/keyboard and characters appearing live on the code editor (`print('Hello World')`, `while True:`).
+  - **Wide Desk Establishing -> Tight Face Reaction -> Dutch Tilt -> Physical Action** (e.g., hovering/shaking laptop, head slam on desk).
+- **Distinct Environments**: Every episode MUST use **distinct, story-matched environments** (never the same dark dev-cave twice in a row):
 - **Sunny Anime Classroom / Study Desk**: Warm sky-blue window, drifting sakura petals, wooden desk, notebook & iced coffee.
 - **Golden-Hour Rooftop / Cafe**: Warm sunset amber, railing, boba/coffee cups, city skyline silhouette.
 - **White & Crimson Franxx Cockpit / Lab**: Clean white/crimson HUD lines, glowing telemetry, thermal warning gauges.

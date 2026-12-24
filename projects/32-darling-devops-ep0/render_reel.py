@@ -205,6 +205,10 @@ function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
     el("circle", {cx: 540, cy: 200, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
     el("circle", {cx: 820, cy: 240, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
     el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#78350F", stroke: "#F59E0B", "stroke-width": 5}, deskLayer);
+  } else if (bgTheme === "typing_pov") {
+    // Over-the-shoulder desk & keyboard perspective background
+    el("rect", {width: 1080, height: 1920, fill: "#1E1B4B"}, bgLayer);
+    el("polygon", {points: "0,820 1080,820 1200,1450 -120,1450", fill: "#78350F", stroke: "#F59E0B", "stroke-width": 5}, deskLayer);
   } else {
     // franxx_cockpit: white & crimson mecha HUD
     el("rect", {width: 1080, height: 1920, fill: "#F8FAFC"}, bgLayer);
@@ -212,6 +216,49 @@ function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
     el("polygon", {points: "1080,0 820,0 940,1400 1080,1400", fill: "#E11D48", opacity: 0.9}, bgLayer);
     el("circle", {cx: 540, cy: 700, r: 360, fill: "none", stroke: "#22D3EE", "stroke-width": 6, "stroke-dasharray": "28 16", opacity: 0.65}, bgLayer);
     el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#E2E8F0", stroke: "#E11D48", "stroke-width": 6}, deskLayer);
+  }
+}
+
+function drawTypingAction(parent, codeStr, prog, t, isHovering) {
+  const hoverY = isHovering ? (-38 + Math.sin(t * 42) * 14) : 0;
+  const hoverRot = isHovering ? (Math.sin(t * 31) * 3.5) : 0;
+  const g = el("g", {transform: `translate(540, ${760 + hoverY}) rotate(${hoverRot})`, filter: "url(#cardShadow)"}, parent);
+
+  // Air-blast lines beneath hovering laptop
+  if (isHovering) {
+    for (let i = -3; i <= 3; i++) {
+      const bx = i * 105;
+      const by = 275 + ((t * 420 + Math.abs(i) * 35) % 90);
+      el("line", {x1: bx, y1: by, x2: bx, y2: by + 48, stroke: "#38BDF8", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.8}, g);
+    }
+  }
+
+  // Laptop screen + keyboard base
+  el("rect", {x: -410, y: -260, width: 820, height: 420, rx: 18, fill: "#0F172A", stroke: "#EC4899", "stroke-width": 6}, g);
+  el("rect", {x: -384, y: -234, width: 768, height: 368, rx: 10, fill: "#020617"}, g);
+  // Terminal dots
+  el("circle", {cx: -350, cy: -206, r: 9, fill: "#EF4444"}, g);
+  el("circle", {cx: -322, cy: -206, r: 9, fill: "#FACC15"}, g);
+  el("circle", {cx: -294, cy: -206, r: 9, fill: "#22C55E"}, g);
+
+  // Live character-by-character typing text
+  const nChars = Math.max(1, Math.floor(codeStr.length * Math.min(1.0, prog)));
+  const visible = codeStr.slice(0, nChars) + ((Math.floor(t * 4) % 2 === 0) ? "|" : "");
+  const lines = visible.split("\n");
+  lines.forEach((ln, idx) => {
+    const txt = el("text", {x: -345, y: -115 + idx * 62, class: "ui-bold", "font-size": "38", fill: idx === 0 ? "#38BDF8" : "#F472B6"}, g);
+    txt.textContent = ln;
+  });
+
+  // Keyboard deck & animated typing hands (when not hovering)
+  el("polygon", {points: "-410,160 410,160 470,290 -470,290", fill: "#334155", stroke: "#64748B", "stroke-width": 4}, g);
+  el("rect", {x: -340, y: 180, width: 680, height: 82, rx: 8, fill: "#1E293B"}, g);
+  if (!isHovering && prog < 1.0) {
+    const lBob = Math.sin(t * 28) * 14;
+    const rBob = Math.cos(t * 28) * 14;
+    // Left & right anime hands tapping keys
+    el("ellipse", {cx: -140, cy: 235 + lBob, rx: 52, ry: 34, fill: "#FDE8D7", stroke: "#1E293B", "stroke-width": 4}, g);
+    el("ellipse", {cx: 140, cy: 235 + rBob, rx: 52, ry: 34, fill: "#FDE8D7", stroke: "#1E293B", "stroke-width": 4}, g);
   }
 }
 
@@ -546,7 +593,13 @@ window.renderFrame = async function(s) {
     charLayer.appendChild(charFn(el, charOpts));
   }
 
-  // B-roll cards
+  // B-roll cards & live typing POV
+  if (s.typingCode) {
+    charLayer.setAttribute("opacity", s.isHovering ? "0.28" : "0.18");
+    drawTypingAction(brollLayer, s.typingCode, s.typingProg || 1.0, t, Boolean(s.isHovering));
+  } else {
+    charLayer.setAttribute("opacity", "1.0");
+  }
   if (s.brollCard === "github_pr") {
     drawGithubPRCard(brollLayer, s.brollProg || 1.0);
   } else if (s.brollCard === "ci_failing") {
@@ -644,59 +697,82 @@ def get_scene_and_caption(timing, script, t):
 
 
 def compute_camera_and_broll(active_sc, t):
-    """30-second Episode 0 comedy choreography with 3 distinct anime backgrounds."""
+    """66-second Episode 0 comedy choreography with live typing POV, hovering laptop & multi-angle cuts."""
     speaker = active_sc.get("speaker", "zero_two")
-    bg_theme = "golden_cafe" if (13.0 <= t < 24.5) else ("franxx_cockpit" if (24.5 <= t < 27.5) else "sunny_classroom")
+    bg_theme = "golden_cafe" if (21.0 <= t < 43.0) else ("typing_pov" if (43.0 <= t < 48.0) else ("golden_cafe" if (48.0 <= t < 55.0) else ("franxx_cockpit" if (55.0 <= t < 61.0) else "sunny_classroom")))
     sc_start = active_sc.get("scene_start", active_sc.get("start_sec", 0.0))
     sc_elapsed = max(0.0, t - sc_start)
 
-    cut_idx = int(sc_elapsed / 2.2)
+    # Frequent camera angle changes every 1.8s
+    cut_idx = int(sc_elapsed / 1.8)
     shot_cycle = [
-        (0.92, 945, 0.0),
-        (1.36, 795, 0.0),
-        (1.22, 835, -5.5),
-        (1.08, 880, 4.5),
+        (0.90, 945, 0.0),    # Wide scene establishing
+        (1.38, 795, 0.0),    # Tight face reaction
+        (1.22, 835, -5.5),   # Dutch angle left
+        (1.10, 875, 4.5),    # Medium angle right
     ]
     cam_zoom, cam_focus_y, cam_tilt = shot_cycle[cut_idx % len(shot_cycle)]
     cam_focus_x = 510 if speaker == "zero_two" else (570 if speaker == "hiro" else 540)
 
     eye_twitch = False
     micro_tremor = False
-    slump = (speaker == "hiro" and t >= 27.5)
+    slump = (speaker == "hiro" and t >= 61.0)
     glitch_mode = (speaker == "strelizia")
-    sunglasses_pushed_down = t < 4.5
+    sunglasses_pushed_down = t < 6.0
     blank_stare = False
-    speedlines = (18.0 <= t < 27.5)
-    sparkles = (speaker == "zero_two" and t < 13.0) or (speaker == "strelizia")
+    speedlines = (43.0 <= t < 61.0)
+    sparkles = (speaker == "zero_two" and t < 21.0) or (speaker == "strelizia")
     broll_card = ""
     broll_prog = 1.0
+    typing_code = ""
+    typing_prog = 1.0
+    is_hovering = False
 
-    if t < 6.5:
-        cam_zoom, cam_focus_y, cam_tilt = (0.90, 950, -3.0) if t < 3.5 else (1.35, 800, 3.5)
-    elif 6.5 <= t < 13.0:
-        broll_card = "github_pr" if t < 10.5 else ""
-        broll_prog = (t - 6.5) / 0.8
-        cam_zoom, cam_focus_y, cam_tilt = (0.96, 900, 0.0) if t < 10.5 else (1.32, 805, -3.5)
-    elif 13.0 <= t < 18.0:
-        cam_zoom, cam_focus_y, cam_tilt = 1.24, 825, 4.0
-    elif 18.0 <= t < 24.5:
-        broll_card = "ci_failing" if t >= 20.0 else ""
-        broll_prog = (t - 20.0) / 0.8
+    if t < 2.2:
+        bg_theme = "typing_pov"
+        typing_code = ">>> print('Hello World')\nHello World"
+        typing_prog = t / 1.6
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.02, 540, 860, -2.0
+    elif t < 10.0:
+        cam_zoom, cam_focus_y, cam_tilt = (0.90, 950, 0.0) if t < 5.5 else (1.36, 795, 4.0)
+    elif 10.0 <= t < 21.0:
+        broll_card = "github_pr" if (12.5 <= t < 18.0) else ""
+        broll_prog = (t - 12.5) / 0.8
+        if t < 12.5:
+            cam_zoom, cam_focus_y, cam_tilt = 1.38, 800, -3.5
+        elif t < 18.0:
+            cam_zoom, cam_focus_y, cam_tilt = 0.96, 900, 0.0
+        else:
+            cam_zoom, cam_focus_y, cam_tilt = 1.44, 790, 4.5
+    elif 21.0 <= t < 32.0:
+        cam_zoom, cam_focus_y, cam_tilt = shot_cycle[int((t - 21.0) / 2.2) % len(shot_cycle)]
+    elif 32.0 <= t < 43.0:
+        cam_zoom, cam_focus_y, cam_tilt = shot_cycle[(int((t - 32.0) / 2.2) + 1) % len(shot_cycle)]
+    elif 43.0 <= t < 48.0:
+        bg_theme = "typing_pov"
+        typing_code = "while True:\n    print('Darling ♥')"
+        typing_prog = (t - 43.0) / 2.2
+        is_hovering = t >= 46.0
+        micro_tremor = is_hovering
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = (1.04, 540, 850, -3.0 if is_hovering else 2.0)
+    elif 48.0 <= t < 55.0:
+        broll_card = "ci_failing"
+        broll_prog = (t - 48.0) / 0.8
         micro_tremor = True
-        cam_zoom, cam_focus_y, cam_tilt = (1.38, 795, -5.0) if t < 20.0 else (0.98, 900, 0.0)
-    elif 24.5 <= t < 27.5:
+        cam_zoom, cam_focus_y, cam_tilt = 0.98, 900, -3.5
+    elif 55.0 <= t < 61.0:
         broll_card = "hotfix_siren"
-        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.14, 540, 860, 0.0
-    elif t >= 27.5:
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.16, 540, 860, 0.0
+    elif t >= 61.0:
         slump = True
         eye_twitch = True
-        cam_zoom, cam_focus_y, cam_tilt = 1.46, 795, -4.0
+        cam_zoom, cam_focus_y, cam_tilt = (0.90, 940, 0.0) if t < 63.0 else (1.50, 790, -4.5)
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,
         eye_twitch, micro_tremor, slump, glitch_mode,
         sunglasses_pushed_down, blank_stare, speedlines, sparkles,
-        broll_card, broll_prog, bg_theme,
+        broll_card, broll_prog, bg_theme, typing_code, typing_prog, is_hovering,
     )
 
 
@@ -729,7 +805,7 @@ def _render_worker(worker_args):
             t = fidx / fps
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
@@ -737,6 +813,9 @@ def _render_worker(worker_args):
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
                     "bgTheme": bg_theme,
+                    "typingCode": tcode,
+                    "typingProg": tprog,
+                    "isHovering": thover,
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
@@ -789,7 +868,7 @@ def main():
         def render_at(t, fidx):
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
@@ -797,6 +876,9 @@ def main():
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
                     "bgTheme": bg_theme,
+                    "typingCode": tcode,
+                    "typingProg": tprog,
+                    "isHovering": thover,
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
