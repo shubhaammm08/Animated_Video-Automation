@@ -1,14 +1,12 @@
-# Social Pack — Project 32: Zero Two Learns to Code (Episode 0)
+# Social Pack — Project 32: Zero Two Learns Python (Episode 0)
 
 **Instagram / Shorts Caption:**
-> Day 1 of teaching Zero Two how to code in 2026. 🎬💻
+> Day 1 of teaching Zero Two Python: she thought `print("Hello World")` was texting the planet, then wrote `while True: print("Darling")` until the laptop started hovering. 💀🐍
 >
-> Tried starting with `print("Hello World")`... she skipped it, prompted an AI to build a whole startup in 5 seconds, and got 40 syntax errors before learning what a variable is. 💀
->
-> Follow for **Episode 1: Teaching Zero Two Variables & Loops**! 👇☕
+> What's the funniest thing a beginner coder ever asked you? 👇☕
 
 **Pinned Comment:**
-> *"What was YOUR first coding mistake — missing a semicolon or infinite loop? 👇 Ep. 1 drops tomorrow!"*
+> *"CPU temp: 104°C. Love levels: maximum. 😭 Drop your favorite `while True` disaster below!"*
 
 **Hashtags:**
-`#darlinginthefranxx #zerotwo #learntocode #codingforbeginners #vibecoding #codingmemes #programmerhumor #aicoding #techreels #animememes`
+`#darlinginthefranxx #zerotwo #python #learntocode #codingmemes #programmerhumor #helloworld #techreels #devlife #animememes`

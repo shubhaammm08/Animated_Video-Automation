@@ -104,11 +104,19 @@ def synth_anime_funk_bgm(dur_s: float) -> np.ndarray:
     arp_f = np.array([arp_notes[int((ti / 0.125)) % 4] for ti in t], dtype=np.float32)
     arp = np.sin(2 * np.pi * arp_f * t) * np.exp(-((t % 0.125) / 0.05)) * 0.12
     bgm = kick + bass + arp
-    # Envelope: 15% at 0..9s, cut dead 9..26s, swell 26..30s
+    # Envelope: light playful beat 0..13s, cut dead 13..18s for comedic pout, swell 24.5..30s
     env = np.zeros(n, dtype=np.float32)
-    env[: int(9.0 * SR)] = 0.16
-    env[int(26.0 * SR) :] = np.linspace(0.05, 0.20, n - int(26.0 * SR))
-    return bgm * env
+    env[: int(13.0 * SR)] = 0.14
+    env[int(24.5 * SR) :] = np.linspace(0.06, 0.16, n - int(24.5 * SR))
+    # Add subtle rising jet-engine laptop fan whirr during while True (18.0..24.5s)
+    fan_i0, fan_i1 = int(18.0 * SR), int(24.5 * SR)
+    ft = np.arange(fan_i1 - fan_i0, dtype=np.float32) / SR
+    rng = np.random.default_rng(7)
+    fan_noise = rng.normal(0, 0.04, len(ft)).astype(np.float32) * np.linspace(0.2, 1.0, len(ft))
+    fan_hum = np.sin(2 * np.pi * np.linspace(180.0, 520.0, len(ft)) * ft) * 0.035
+    out = bgm * env
+    out[fan_i0:fan_i1] += fan_noise + fan_hum
+    return out
 
 
 async def main_async() -> None:
@@ -195,9 +203,10 @@ async def main_async() -> None:
 
     # Layer SFX from Project 30
     sfx_map = [
-        (9.0, "01_vine_boom_record_scratch.wav", 0.55),
-        (19.0, "02_windows_error_ding_sparkle.wav", 0.50),
-        (29.75, "foley_mouse_click.wav", 0.55),
+        (6.45, "foley_mouse_click.wav", 0.50),
+        (17.95, "01_vine_boom_record_scratch.wav", 0.45),
+        (24.45, "02_windows_error_ding_sparkle.wav", 0.50),
+        (27.45, "foley_laptop_slam.wav", 0.55),
     ]
     for ts, fname, gain in sfx_map:
         sp = os.path.join(P30_SFX_DIR, fname)

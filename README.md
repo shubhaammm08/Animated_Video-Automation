@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 32 end-to-end `9:16` animated video projects, 36 open-source production skills, reusable templates, and reference assets.
+A collection of 32 end-to-end `9:16` animated video projects, 37 open-source production skills, reusable templates, and reference assets.
 
 ## Directory Layout
 
@@ -50,6 +50,7 @@ A collection of 32 end-to-end `9:16` animated video projects, 36 open-source pro
 | `video-retention-camera-rig` | Custom skill | Virtual camera punch-ins (`1.22x`–`1.42x`), 4-layer procedural rig, PiP stickers, cold-open loop & `lore.json` |
 | `master-production-guardrails` | Custom skill | Pre-flight validator (`preflight_guardrails.py`): 2.5s backstory hook, 32–42s cap, phonetic Hinglish & UI locks |
 | `dev-cave-3char-reel` | Custom skill | 75s 3-character dev-cave comedy Reel template (`templates/dev-cave-3char-reel/`) with B-roll & faststart QA |
+| `anime-comedy-scriptwriter` | Custom skill | Non-obvious anime comedy scripts (literal misunderstandings, Rule-of-Three, subtext) & rotating BGs |
 
 ## Projects Index (`projects/`)
 
@@ -86,4 +87,4 @@ A collection of 32 end-to-end `9:16` animated video projects, 36 open-source pro
 | 29 | `projects/29-ai-code-review-bottleneck` | 2D Dev-Cave Comedy Reel (3-Character Rig, PR/CI B-Roll, Red Siren, 5 SFX) | English | 75.0s | 1080×1920 @ 30fps | `renders/final/ai-code-review-bottleneck-9x16.mp4` |
 | 30 | `projects/30-darling-in-the-devops` | Darling in the Franxx Chibi / Manga-Panel Comedy Reel (Zero Two, Hiro, Strelizia, PR/CI B-Roll, Red Strobe, 5 SFX) | English | 75.0s | 1080×1920 @ 60fps | `renders/final/darling-in-the-devops-9x16.mp4` |
 | 31 | `projects/31-token-maxxing-overnight` | Darling in the DevOps Template (Token-Maxxing Overnight, RVC Zero Two & Hiro, $4,820 Billing Alert, Red Strobe) | English (Asian-EN RVC) | 75.0s | 1080×1920 @ 60fps | `renders/final/token-maxxing-overnight-9x16.mp4` |
-| 32 | `projects/32-darling-devops-ep0` | Zero Two Learns to Code — Episode 0: Day 1 (30s Series Trailer, RVC Zero Two & Hiro, Coding Lesson Cards) | English (Asian-EN RVC) | 30.0s | 1080×1920 @ 60fps | `renders/final/darling-devops-ep0-9x16.mp4` |
+| 32 | `projects/32-darling-devops-ep0` | Zero Two Learns Python — Episode 0 (`sunny_classroom` + `golden_cafe` + `franxx_cockpit` BGs, `while True` gag) | English (Asian-EN RVC) | 30.0s | 1080×1920 @ 60fps | `renders/final/darling-devops-ep0-9x16.mp4` |

@@ -1,13 +1,13 @@
 {
-  "title": "Zero Two Learns to Code — Episode 0: Day 1",
-  "genre": "anime_coding_series_trailer",
+  "title": "Zero Two Learns Python — Episode 0: Hello World?",
+  "genre": "anime_comedy_skit",
   "format": "9:16",
   "resolution": [1080, 1920],
   "fps": 60,
   "target_duration_sec": 30,
   "has_dialogue": true,
   "hook_overlay": {
-    "text": "EP. 0: Day 1 of teaching Zero Two how to code in 2026",
+    "text": "Day 1 of teaching Zero Two Python",
     "start_sec": 0.0,
     "end_sec": 4.0
   },
@@ -16,67 +16,107 @@
       "id": 1,
       "beat": 1,
       "start_sec": 0.0,
-      "end_sec": 9.0,
-      "role": "zero_two_skips_hello_world",
+      "end_sec": 6.5,
+      "role": "hello_world_texting",
       "speaker": "zero_two",
+      "bg_theme": "sunny_classroom",
       "phrases": [
         {
           "start_sec": 0.15,
-          "end_sec": 8.85,
-          "text": "Hey Darling~ Teach me coding from scratch! Wait—Hello World? Boring! I just told my AI to build a whole startup app in five seconds!",
-          "words": ["HEY", "DARLING~", "TEACH", "ME", "CODING!", "HELLO", "WORLD?", "BORING!", "AI", "BUILT", "A", "STARTUP", "IN", "5", "SECONDS!"],
-          "caption_chunks": ["HEY DARLING~ TEACH", "ME CODING! HELLO", "WORLD? BORING! AI", "BUILT A STARTUP", "IN 5 SECONDS!"]
+          "end_sec": 6.35,
+          "text": "Darling... I typed print Hello World. Why hasn't the world texted me back yet?",
+          "words": ["DARLING...", "I", "TYPED", "PRINT('HELLO", "WORLD').", "WHY", "HASN'T", "THE", "WORLD", "TEXTED", "BACK", "YET?"],
+          "caption_chunks": ["DARLING... I TYPED", "PRINT('HELLO WORLD').", "WHY HASN'T THE", "WORLD TEXTED BACK?"]
         }
       ]
     },
     {
       "id": 2,
       "beat": 2,
-      "start_sec": 9.0,
-      "end_sec": 19.0,
-      "role": "hiro_panics_basics",
+      "start_sec": 6.5,
+      "end_sec": 13.0,
+      "role": "hiro_not_whatsapp",
       "speaker": "hiro",
+      "bg_theme": "sunny_classroom",
       "phrases": [
         {
-          "start_sec": 9.15,
-          "end_sec": 18.85,
-          "text": "Zero Two... it's Day One! You don't even know what a variable or a loop is yet—why do you already have forty syntax errors?!",
-          "words": ["ZERO", "TWO...", "IT'S", "DAY", "ONE!", "NO", "VARIABLES", "OR", "LOOPS", "YET—", "WHY", "40", "SYNTAX", "ERRORS?!"],
-          "caption_chunks": ["ZERO TWO... IT'S", "DAY ONE! NO", "VARIABLES OR LOOPS", "YET— WHY 40", "SYNTAX ERRORS?!"]
+          "start_sec": 6.65,
+          "end_sec": 12.85,
+          "text": "Zero Two, it's Python, not WhatsApp. You're just printing text to your own screen.",
+          "words": ["ZERO", "TWO,", "IT'S", "PYTHON,", "NOT", "WHATSAPP.", "JUST", "PRINTING", "TO", "YOUR", "OWN", "SCREEN."],
+          "caption_chunks": ["ZERO TWO, IT'S", "PYTHON, NOT WHATSAPP.", "JUST PRINTING TO", "YOUR OWN SCREEN."]
         }
       ]
     },
     {
       "id": 3,
       "beat": 3,
-      "start_sec": 19.0,
-      "end_sec": 26.0,
-      "role": "strelizia_copilot",
-      "speaker": "strelizia",
+      "start_sec": 13.0,
+      "end_sec": 18.0,
+      "role": "zero_two_kinda_sad",
+      "speaker": "zero_two",
+      "bg_theme": "golden_cafe",
       "phrases": [
         {
-          "start_sec": 19.15,
-          "end_sec": 25.85,
-          "text": "Good job, Zero Two! I skipped all the beginner lessons, wrote ten thousand lines, and broke the compiler!",
-          "words": ["GOOD", "JOB,", "ZERO", "TWO!", "SKIPPED", "LESSONS,", "WROTE", "10K", "LINES,", "BROKE", "COMPILER!"],
-          "caption_chunks": ["GOOD JOB, ZERO", "TWO! SKIPPED LESSONS,", "WROTE 10K LINES,", "BROKE COMPILER!"]
+          "start_sec": 13.15,
+          "end_sec": 17.85,
+          "text": "Then who am I saying hello to? Myself? That's kinda sad, Darling.",
+          "words": ["THEN", "WHO", "AM", "I", "SAYING", "HELLO", "TO?", "MYSELF?", "KINDA", "SAD,", "DARLING."],
+          "caption_chunks": ["THEN WHO AM", "I SAYING HELLO", "TO? MYSELF? KINDA", "SAD, DARLING."]
         }
       ]
     },
     {
       "id": 4,
       "beat": 4,
-      "start_sec": 26.0,
-      "end_sec": 30.0,
-      "role": "ep0_cta_loop",
+      "start_sec": 18.0,
+      "end_sec": 24.5,
+      "role": "while_true_floating",
       "speaker": "zero_two",
+      "bg_theme": "golden_cafe",
       "phrases": [
         {
-          "start_sec": 26.15,
+          "start_sec": 18.15,
+          "end_sec": 24.35,
+          "text": "Okay, I wrote while True: print Darling. How do I stop the laptop fan? It's floating.",
+          "words": ["I", "WROTE", "WHILE", "TRUE:", "PRINT('DARLING').", "HOW", "DO", "I", "STOP", "THE", "FAN?", "IT'S", "FLOATING."],
+          "caption_chunks": ["I WROTE WHILE", "TRUE: PRINT('DARLING').", "HOW TO STOP", "THE FAN? IT'S", "FLOATING."]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "beat": 5,
+      "start_sec": 24.5,
+      "end_sec": 27.5,
+      "role": "strelizia_thermal_hud",
+      "speaker": "strelizia",
+      "bg_theme": "franxx_cockpit",
+      "phrases": [
+        {
+          "start_sec": 24.65,
+          "end_sec": 27.35,
+          "text": "CPU temperature: 104 degrees. Love levels: maximum.",
+          "words": ["CPU", "TEMP:", "104°C.", "LOVE", "LEVELS:", "MAXIMUM."],
+          "caption_chunks": ["CPU TEMP: 104°C.", "LOVE LEVELS: MAXIMUM."]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "beat": 6,
+      "start_sec": 27.5,
+      "end_sec": 30.0,
+      "role": "hiro_line_two",
+      "speaker": "hiro",
+      "bg_theme": "sunny_classroom",
+      "phrases": [
+        {
+          "start_sec": 27.65,
           "end_sec": 29.85,
-          "text": "See? Coding is easy, Darling~ Tomorrow you teach me... what's a loop?",
-          "words": ["SEE?", "CODING", "IS", "EASY,", "DARLING~", "TOMORROW:", "WHAT'S", "A", "LOOP?"],
-          "caption_chunks": ["SEE? CODING IS", "EASY, DARLING~ TOMORROW:", "WHAT'S A LOOP?"]
+          "text": "Day one. We didn't even make it past line two.",
+          "words": ["DAY", "ONE.", "DIDN'T", "EVEN", "PASS", "LINE", "TWO."],
+          "caption_chunks": ["DAY ONE. DIDN'T", "PASS LINE TWO."]
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "episode_number": 0,
-  "series_title": "ZERO TWO LEARNS TO CODE",
-  "topic": "Day 1 of teaching Zero Two how to code in 2026",
+  "series_title": "ZERO TWO LEARNS PYTHON",
+  "topic": "Day 1: print('Hello World') & while True",
   "characters": ["zero_two", "hiro", "strelizia"]
 }

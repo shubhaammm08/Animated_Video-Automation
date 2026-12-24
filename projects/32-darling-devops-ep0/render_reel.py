@@ -180,6 +180,41 @@ function easeOutBack(t) {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 }
 
+function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
+  bgLayer.innerHTML = "";
+  deskLayer.innerHTML = "";
+  if (bgTheme === "sunny_classroom") {
+    el("rect", {width: 1080, height: 1920, fill: "#FFF7ED"}, bgLayer);
+    el("rect", {x: 80, y: 180, width: 920, height: 620, rx: 16, fill: "#7DD3FC", stroke: "#B45309", "stroke-width": 12}, bgLayer);
+    el("ellipse", {cx: 280, cy: 320, rx: 120, ry: 42, fill: "#FFFFFF", opacity: 0.85}, bgLayer);
+    el("ellipse", {cx: 780, cy: 280, rx: 140, ry: 48, fill: "#FFFFFF", opacity: 0.8}, bgLayer);
+    el("line", {x1: 540, y1: 180, x2: 540, y2: 800, stroke: "#B45309", "stroke-width": 10}, bgLayer);
+    el("line", {x1: 80, y1: 490, x2: 1000, y2: 490, stroke: "#B45309", "stroke-width": 10}, bgLayer);
+    // Drifting sakura petals
+    for (let i = 0; i < 9; i++) {
+      const px = (120 + i * 110 + t * 45) % 1040;
+      const py = (200 + i * 75 + t * 65) % 1150;
+      el("ellipse", {cx: px, cy: py, rx: 10, ry: 6, fill: "#F9A8D4", transform: `rotate(${(t * 60 + i * 35) % 360} ${px} ${py})`, opacity: 0.85}, bgLayer);
+    }
+    el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#D97706", stroke: "#92400E", "stroke-width": 6}, deskLayer);
+    el("rect", {x: -120, y: 1210, width: 1320, height: 18, fill: "#FDE68A", opacity: 0.5}, deskLayer);
+  } else if (bgTheme === "golden_cafe") {
+    el("rect", {width: 1080, height: 1920, fill: "#451A03"}, bgLayer);
+    el("rect", {x: 110, y: 190, width: 860, height: 560, rx: 18, fill: "#F59E0B", opacity: 0.35, stroke: "#FDE68A", "stroke-width": 6}, bgLayer);
+    el("circle", {cx: 260, cy: 240, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
+    el("circle", {cx: 540, cy: 200, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
+    el("circle", {cx: 820, cy: 240, r: 28, fill: "#FDE047", opacity: 0.9}, bgLayer);
+    el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#78350F", stroke: "#F59E0B", "stroke-width": 5}, deskLayer);
+  } else {
+    // franxx_cockpit: white & crimson mecha HUD
+    el("rect", {width: 1080, height: 1920, fill: "#F8FAFC"}, bgLayer);
+    el("polygon", {points: "0,0 260,0 140,1400 0,1400", fill: "#E11D48", opacity: 0.9}, bgLayer);
+    el("polygon", {points: "1080,0 820,0 940,1400 1080,1400", fill: "#E11D48", opacity: 0.9}, bgLayer);
+    el("circle", {cx: 540, cy: 700, r: 360, fill: "none", stroke: "#22D3EE", "stroke-width": 6, "stroke-dasharray": "28 16", opacity: 0.65}, bgLayer);
+    el("rect", {x: -120, y: 1210, width: 1320, height: 240, rx: 14, fill: "#E2E8F0", stroke: "#E11D48", "stroke-width": 6}, deskLayer);
+  }
+}
+
 function drawMangaSpeedlines(parent, t, color, intensity) {
   const cx = 540, cy = 760;
   const count = 28;
@@ -262,15 +297,15 @@ function drawGithubPRCard(parent, prog) {
   el("rect", {x: -430, y: -150, width: 860, height: 64, rx: 20, fill: "#161B22"}, g);
   el("rect", {x: -395, y: -132, width: 140, height: 34, rx: 17, fill: "#238636"}, g);
   const openTxt = el("text", {x: -325, y: -109, class: "ui-sans", "font-size": "20", "text-anchor": "middle", fill: "#FFFFFF"}, g);
-  openTxt.textContent = "DAY 1 LESSON";
+  openTxt.textContent = "PYTHON 101";
   const titleTxt = el("text", {x: -230, y: -108, class: "ui-sans", "font-size": "26", fill: "#F0F6FC"}, g);
-  titleTxt.textContent = "print(\"Hello World\") -> 40 ERRORS?!";
+  titleTxt.textContent = "print(\"Hello World\")";
   const fTxt = el("text", {x: 0, y: -18, class: "ui-bold", "font-size": "38", "text-anchor": "middle", fill: "#E6EDF3"}, g);
-  fTxt.textContent = "Variables: 0%   Loops: 0%";
+  fTxt.textContent = "Terminal != WhatsApp";
   const addTxt = el("text", {x: -165, y: 55, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: "#38BDF8"}, g);
-  addTxt.textContent = "Mentor: EXHAUSTED";
+  addTxt.textContent = "Replies: 0";
   const delTxt = el("text", {x: 220, y: 55, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: "#F85149"}, g);
-  delTxt.textContent = "40 SYNTAX ERRORS";
+  delTxt.textContent = "STATUS: LOCAL ONLY";
   for (let i = 0; i < 9; i++) {
     el("rect", {x: -320 + i * 72, y: 92, width: 58, height: 22, rx: 4, fill: i < 8 ? "#238636" : "#DA3633"}, g);
   }
@@ -284,15 +319,15 @@ function drawCIFailingCard(parent, t, prog) {
   const xMark = el("text", {x: -365, y: -102, class: "ui-sans", "font-size": "30", "text-anchor": "middle", fill: "#FFFFFF"}, g);
   xMark.textContent = "✕";
   const hTxt = el("text", {x: -320, y: -101, class: "ui-sans", "font-size": "34", fill: "#FACC15"}, g);
-  hTxt.textContent = "STRELIZIA (AI COPILOT)";
+  hTxt.textContent = "while True: print('Darling')";
   const sub1 = el("text", {x: -385, y: -38, class: "ui-bold", "font-size": "25", fill: "#CBD5E1"}, g);
-  sub1.textContent = "⚡ Task: \"Build My First Startup App\"";
+  sub1.textContent = "🌀 Laptop Fan: 9,800 RPM (FLOATING!)";
   const sub2 = el("text", {x: -385, y: 6, class: "ui-bold", "font-size": "25", fill: "#CBD5E1"}, g);
-  sub2.textContent = "💥 Compiler: BROKEN (10,000 Lines)";
+  sub2.textContent = "🔥 Infinite Love Loop Detected";
   const pulse = 0.78 + 0.22 * Math.sin(t * 14);
-  el("rect", {x: -220, y: 55, width: 440, height: 82, rx: 14, fill: "#22C55E", opacity: pulse, filter: "url(#glowGreen)", stroke: "#86EFAC", "stroke-width": 3}, g);
-  const btnTxt = el("text", {x: 0, y: 108, class: "ui-sans", "font-size": "32", "text-anchor": "middle", fill: "#052E16"}, g);
-  btnTxt.textContent = "✓ SKIPPED BEGINNER BASICS!";
+  el("rect", {x: -220, y: 55, width: 440, height: 82, rx: 14, fill: "#EF4444", opacity: pulse, filter: "url(#glowRed)", stroke: "#FCA5A5", "stroke-width": 3}, g);
+  const btnTxt = el("text", {x: 0, y: 108, class: "ui-sans", "font-size": "32", "text-anchor": "middle", fill: "#FFFFFF"}, g);
+  btnTxt.textContent = "⚠ CTRL+C NOT FOUND";
 }
 
 function drawFinaleSirenCard(parent, t, isHotfix) {
@@ -301,9 +336,9 @@ function drawFinaleSirenCard(parent, t, isHotfix) {
   el("circle", {cx: 0, cy: -145, r: 34, fill: flash ? "#EF4444" : "#7F1D1D", filter: "url(#glowRed)"}, g);
   el("rect", {x: -410, y: -85, width: 820, height: 185, rx: 18, fill: "#111827", stroke: flash ? "#EF4444" : "#F59E0B", "stroke-width": 5}, g);
   const topTxt = el("text", {x: 0, y: -20, class: "ui-sans", "font-size": "34", "text-anchor": "middle", fill: "#FACC15"}, g);
-  topTxt.textContent = "🎬 ZERO TWO LEARNS TO CODE";
-  const botTxt = el("text", {x: 0, y: 48, class: "ui-bold", "font-size": "32", "text-anchor": "middle", fill: flash ? "#FCA5A5" : "#FFFFFF"}, g);
-  botTxt.textContent = "EP. 1 TOMORROW — VARIABLES & LOOPS?";
+  topTxt.textContent = "🌡️ STRELIZIA THERMAL HUD";
+  const botTxt = el("text", {x: 0, y: 48, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: flash ? "#FCA5A5" : "#FFFFFF"}, g);
+  botTxt.textContent = "CPU: 104°C  |  LOVE: MAXIMUM";
 }
 
 function drawCaptions(parent, words, activeWordIdx, speaker, t) {
@@ -387,6 +422,8 @@ window.ensureAssetsReady = function() {
 window.renderFrame = async function(s) {
   await window.ensureAssetsReady();
   const t = s.t || 0;
+  const bgLayer = document.getElementById("bgLayer");
+  const deskLayer = document.getElementById("deskLayer");
   const mangaFxLayer = document.getElementById("mangaFxLayer");
   const ambientLayer = document.getElementById("ambientLayer");
   const charLayer = document.getElementById("charLayer");
@@ -405,6 +442,7 @@ window.renderFrame = async function(s) {
   captionLayer.innerHTML = "";
   sparksLayer.innerHTML = "";
 
+  drawSceneBG(bgLayer, deskLayer, s.bgTheme || "sunny_classroom", t);
   drawAmbientParticles(ambientLayer, t);
 
   const spk = s.activeSpeaker || "zero_two";
@@ -606,8 +644,9 @@ def get_scene_and_caption(timing, script, t):
 
 
 def compute_camera_and_broll(active_sc, t):
-    """30-second Episode 0 trailer choreography: Zero Two -> Hiro -> Strelizia -> Ep. 1 CTA."""
+    """30-second Episode 0 comedy choreography with 3 distinct anime backgrounds."""
     speaker = active_sc.get("speaker", "zero_two")
+    bg_theme = "golden_cafe" if (13.0 <= t < 24.5) else ("franxx_cockpit" if (24.5 <= t < 27.5) else "sunny_classroom")
     sc_start = active_sc.get("scene_start", active_sc.get("start_sec", 0.0))
     sc_elapsed = max(0.0, t - sc_start)
 
@@ -623,49 +662,41 @@ def compute_camera_and_broll(active_sc, t):
 
     eye_twitch = False
     micro_tremor = False
-    slump = (speaker == "hiro" and 14.5 <= t < 19.0)
-    glitch_mode = False
-    sunglasses_pushed_down = t < 5.0
+    slump = (speaker == "hiro" and t >= 27.5)
+    glitch_mode = (speaker == "strelizia")
+    sunglasses_pushed_down = t < 4.5
     blank_stare = False
-    speedlines = (t < 9.0) or (t >= 26.0)
-    sparkles = (speaker == "zero_two") or (speaker == "strelizia")
+    speedlines = (18.0 <= t < 27.5)
+    sparkles = (speaker == "zero_two" and t < 13.0) or (speaker == "strelizia")
     broll_card = ""
     broll_prog = 1.0
 
-    if t < 9.0:
-        if t < 4.0:
-            cam_zoom, cam_focus_y, cam_tilt = 0.90, 950, -3.5
-        elif t < 6.5:
-            cam_zoom, cam_focus_y, cam_tilt = 1.38, 795, 4.0
-        else:
-            cam_zoom, cam_focus_y, cam_tilt = 1.15, 860, 0.0
-    elif 9.0 <= t < 14.5:
-        broll_card = "github_pr"
-        broll_prog = (t - 9.0) / 0.8
-        cam_zoom, cam_focus_y, cam_tilt = 0.96, 900, 0.0
-        speedlines = True
-    elif 14.5 <= t < 19.0:
+    if t < 6.5:
+        cam_zoom, cam_focus_y, cam_tilt = (0.90, 950, -3.0) if t < 3.5 else (1.35, 800, 3.5)
+    elif 6.5 <= t < 13.0:
+        broll_card = "github_pr" if t < 10.5 else ""
+        broll_prog = (t - 6.5) / 0.8
+        cam_zoom, cam_focus_y, cam_tilt = (0.96, 900, 0.0) if t < 10.5 else (1.32, 805, -3.5)
+    elif 13.0 <= t < 18.0:
+        cam_zoom, cam_focus_y, cam_tilt = 1.24, 825, 4.0
+    elif 18.0 <= t < 24.5:
+        broll_card = "ci_failing" if t >= 20.0 else ""
+        broll_prog = (t - 20.0) / 0.8
         micro_tremor = True
-        eye_twitch = t >= 16.0
-        cam_zoom, cam_focus_y, cam_tilt = 1.54, 780, -4.5 if t >= 16.5 else 4.0
-        speedlines = True
-    elif 19.0 <= t < 26.0:
-        broll_card = "ci_failing" if t < 23.5 else ""
-        broll_prog = (t - 19.0) / 0.8
-        cam_zoom = 0.96 if t < 23.5 else 1.34
-        cam_focus_x = 540
-        cam_focus_y = 900 if t < 23.5 else 790
-        cam_tilt = 0.0 if t < 23.5 else -5.0
-        speedlines = True
-    elif t >= 26.0:
+        cam_zoom, cam_focus_y, cam_tilt = (1.38, 795, -5.0) if t < 20.0 else (0.98, 900, 0.0)
+    elif 24.5 <= t < 27.5:
         broll_card = "hotfix_siren"
-        cam_zoom, cam_focus_y, cam_tilt = 1.18, 845, 3.5
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.14, 540, 860, 0.0
+    elif t >= 27.5:
+        slump = True
+        eye_twitch = True
+        cam_zoom, cam_focus_y, cam_tilt = 1.46, 795, -4.0
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,
         eye_twitch, micro_tremor, slump, glitch_mode,
         sunglasses_pushed_down, blank_stare, speedlines, sparkles,
-        broll_card, broll_prog,
+        broll_card, broll_prog, bg_theme,
     )
 
 
@@ -698,13 +729,14 @@ def _render_worker(worker_args):
             t = fidx / fps
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
                     "t": t,
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
+                    "bgTheme": bg_theme,
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
@@ -757,13 +789,14 @@ def main():
         def render_at(t, fidx):
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
                     "t": t,
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
+                    "bgTheme": bg_theme,
                     "camZoom": cz,
                     "camFocusX": cfx,
                     "camFocusY": cfy,
