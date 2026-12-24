@@ -1,13 +1,13 @@
 {
-  "title": "Darling in the DevOps — Episode 0: Meet the Team",
-  "genre": "anime_series_trailer",
+  "title": "Zero Two Learns to Code — Episode 0: Day 1",
+  "genre": "anime_coding_series_trailer",
   "format": "9:16",
   "resolution": [1080, 1920],
   "fps": 60,
   "target_duration_sec": 30,
   "has_dialogue": true,
   "hook_overlay": {
-    "text": "EP. 0: Meet my 2026 Engineering Team (Anime Edition)",
+    "text": "EP. 0: Day 1 of teaching Zero Two how to code in 2026",
     "start_sec": 0.0,
     "end_sec": 4.0
   },
@@ -17,15 +17,15 @@
       "beat": 1,
       "start_sec": 0.0,
       "end_sec": 9.0,
-      "role": "intro_zero_two",
+      "role": "zero_two_skips_hello_world",
       "speaker": "zero_two",
       "phrases": [
         {
           "start_sec": 0.15,
           "end_sec": 8.85,
-          "text": "Welcome to DevOps, Darling~ I'm Zero Two. I don't write syntax—I prompt vibes, grab tacos, and open ten-thousand-line PRs on Friday!",
-          "words": ["WELCOME", "TO", "DEVOPS,", "DARLING~", "I'M", "ZERO", "TWO.", "I", "PROMPT", "VIBES,", "GRAB", "TACOS,", "AND", "OPEN", "10K-LINE", "PRS", "ON", "FRIDAY!"],
-          "caption_chunks": ["WELCOME TO DEVOPS,", "DARLING~ I'M ZERO", "TWO. I PROMPT", "VIBES, GRAB TACOS,", "AND OPEN 10K-LINE", "PRS ON FRIDAY!"]
+          "text": "Hey Darling~ Teach me coding from scratch! Wait—Hello World? Boring! I just told my AI to build a whole startup app in five seconds!",
+          "words": ["HEY", "DARLING~", "TEACH", "ME", "CODING!", "HELLO", "WORLD?", "BORING!", "AI", "BUILT", "A", "STARTUP", "IN", "5", "SECONDS!"],
+          "caption_chunks": ["HEY DARLING~ TEACH", "ME CODING! HELLO", "WORLD? BORING! AI", "BUILT A STARTUP", "IN 5 SECONDS!"]
         }
       ]
     },
@@ -34,15 +34,15 @@
       "beat": 2,
       "start_sec": 9.0,
       "end_sec": 19.0,
-      "role": "intro_hiro",
+      "role": "hiro_panics_basics",
       "speaker": "hiro",
       "phrases": [
         {
           "start_sec": 9.15,
           "end_sec": 18.85,
-          "text": "I'm Hiro. My job is keeping production alive with caffeine, duct tape, and praying she never discovers the force-push button.",
-          "words": ["I'M", "HIRO.", "MY", "JOB", "IS", "KEEPING", "PROD", "ALIVE", "WITH", "CAFFEINE,", "DUCT", "TAPE,", "AND", "PRAYING", "NO", "FORCE-PUSH."],
-          "caption_chunks": ["I'M HIRO. MY", "JOB IS KEEPING", "PROD ALIVE WITH", "CAFFEINE, DUCT TAPE,", "AND PRAYING NO", "FORCE-PUSH."]
+          "text": "Zero Two... it's Day One! You don't even know what a variable or a loop is yet—why do you already have forty syntax errors?!",
+          "words": ["ZERO", "TWO...", "IT'S", "DAY", "ONE!", "NO", "VARIABLES", "OR", "LOOPS", "YET—", "WHY", "40", "SYNTAX", "ERRORS?!"],
+          "caption_chunks": ["ZERO TWO... IT'S", "DAY ONE! NO", "VARIABLES OR LOOPS", "YET— WHY 40", "SYNTAX ERRORS?!"]
         }
       ]
     },
@@ -51,15 +51,15 @@
       "beat": 3,
       "start_sec": 19.0,
       "end_sec": 26.0,
-      "role": "intro_strelizia",
+      "role": "strelizia_copilot",
       "speaker": "strelizia",
       "phrases": [
         {
           "start_sec": 19.15,
           "end_sec": 25.85,
-          "text": "Hi team! I'm the autonomous AI agent! I refactor your whole codebase overnight and delete staging for fun!",
-          "words": ["HI", "TEAM!", "I'M", "THE", "AI", "AGENT!", "I", "REFACTOR", "OVERNIGHT", "AND", "DELETE", "STAGING", "FOR", "FUN!"],
-          "caption_chunks": ["HI TEAM! I'M", "THE AI AGENT!", "I REFACTOR OVERNIGHT", "AND DELETE STAGING", "FOR FUN!"]
+          "text": "Good job, Zero Two! I skipped all the beginner lessons, wrote ten thousand lines, and broke the compiler!",
+          "words": ["GOOD", "JOB,", "ZERO", "TWO!", "SKIPPED", "LESSONS,", "WROTE", "10K", "LINES,", "BROKE", "COMPILER!"],
+          "caption_chunks": ["GOOD JOB, ZERO", "TWO! SKIPPED LESSONS,", "WROTE 10K LINES,", "BROKE COMPILER!"]
         }
       ]
     },
@@ -74,9 +74,9 @@
         {
           "start_sec": 26.15,
           "end_sec": 29.85,
-          "text": "Episode one drops tomorrow... pray for Hiro, Darling~",
-          "words": ["EPISODE", "ONE", "DROPS", "TOMORROW...", "PRAY", "FOR", "HIRO,", "DARLING~"],
-          "caption_chunks": ["EPISODE ONE DROPS", "TOMORROW... PRAY FOR", "HIRO, DARLING~"]
+          "text": "See? Coding is easy, Darling~ Tomorrow you teach me... what's a loop?",
+          "words": ["SEE?", "CODING", "IS", "EASY,", "DARLING~", "TOMORROW:", "WHAT'S", "A", "LOOP?"],
+          "caption_chunks": ["SEE? CODING IS", "EASY, DARLING~ TOMORROW:", "WHAT'S A LOOP?"]
         }
       ]
     }

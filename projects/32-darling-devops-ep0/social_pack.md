@@ -1,14 +1,14 @@
-# Social Pack — Project 32: Darling in the DevOps (Episode 0)
+# Social Pack — Project 32: Zero Two Learns to Code (Episode 0)
 
 **Instagram / Shorts Caption:**
-> Day 1 of turning my 2026 software engineering team into an anime. 🎬💻
+> Day 1 of teaching Zero Two how to code in 2026. 🎬💻
 >
-> Meet **Zero Two** (The Vibe Coder), **Hiro** (Senior Dev running on 4 coffees), and **Strelizia** (the AI Agent with prod access).
+> Tried starting with `print("Hello World")`... she skipped it, prompted an AI to build a whole startup in 5 seconds, and got 40 syntax errors before learning what a variable is. 💀
 >
-> Episode 1 drops tomorrow — pray for Hiro. 👇☕
+> Follow for **Episode 1: Teaching Zero Two Variables & Loops**! 👇☕
 
 **Pinned Comment:**
-> *"Which one are you on your team — Zero Two, Hiro, or the unhinged AI Agent? 👇 Ep. 1 drops tomorrow!"*
+> *"What was YOUR first coding mistake — missing a semicolon or infinite loop? 👇 Ep. 1 drops tomorrow!"*
 
 **Hashtags:**
-`#darlinginthefranxx #zerotwo #softwareengineer #vibecoding #codingmemes #programmerhumor #aicoding #techreels #devlife #animememes`
+`#darlinginthefranxx #zerotwo #learntocode #codingforbeginners #vibecoding #codingmemes #programmerhumor #aicoding #techreels #animememes`

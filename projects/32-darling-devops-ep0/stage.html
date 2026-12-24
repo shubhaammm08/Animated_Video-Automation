@@ -230,15 +230,15 @@ function drawGithubPRCard(parent, prog) {
   el("rect", {x: -430, y: -150, width: 860, height: 64, rx: 20, fill: "#161B22"}, g);
   el("rect", {x: -395, y: -132, width: 140, height: 34, rx: 17, fill: "#238636"}, g);
   const openTxt = el("text", {x: -325, y: -109, class: "ui-sans", "font-size": "20", "text-anchor": "middle", fill: "#FFFFFF"}, g);
-  openTxt.textContent = "PLAYER 016";
+  openTxt.textContent = "DAY 1 LESSON";
   const titleTxt = el("text", {x: -230, y: -108, class: "ui-sans", "font-size": "26", fill: "#F0F6FC"}, g);
-  titleTxt.textContent = "HIRO — SENIOR DEV (ON 4 COFFEES)";
+  titleTxt.textContent = "print(\"Hello World\") -> 40 ERRORS?!";
   const fTxt = el("text", {x: 0, y: -18, class: "ui-bold", "font-size": "38", "text-anchor": "middle", fill: "#E6EDF3"}, g);
-  fTxt.textContent = "Status: Keeping Prod Alive";
+  fTxt.textContent = "Variables: 0%   Loops: 0%";
   const addTxt = el("text", {x: -165, y: 55, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: "#38BDF8"}, g);
-  addTxt.textContent = "Caffeine: CRITICAL";
+  addTxt.textContent = "Mentor: EXHAUSTED";
   const delTxt = el("text", {x: 220, y: 55, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: "#F85149"}, g);
-  delTxt.textContent = "Fear: FORCE-PUSH";
+  delTxt.textContent = "40 SYNTAX ERRORS";
   for (let i = 0; i < 9; i++) {
     el("rect", {x: -320 + i * 72, y: 92, width: 58, height: 22, rx: 4, fill: i < 8 ? "#238636" : "#DA3633"}, g);
   }
@@ -252,15 +252,15 @@ function drawCIFailingCard(parent, t, prog) {
   const xMark = el("text", {x: -365, y: -102, class: "ui-sans", "font-size": "30", "text-anchor": "middle", fill: "#FFFFFF"}, g);
   xMark.textContent = "✕";
   const hTxt = el("text", {x: -320, y: -101, class: "ui-sans", "font-size": "34", fill: "#FACC15"}, g);
-  hTxt.textContent = "UNIT: STRELIZIA (AI AGENT)";
+  hTxt.textContent = "STRELIZIA (AI COPILOT)";
   const sub1 = el("text", {x: -385, y: -38, class: "ui-bold", "font-size": "25", fill: "#CBD5E1"}, g);
-  sub1.textContent = "⚡ Role: Autonomous Prod Refactoring";
+  sub1.textContent = "⚡ Task: \"Build My First Startup App\"";
   const sub2 = el("text", {x: -385, y: 6, class: "ui-bold", "font-size": "25", fill: "#CBD5E1"}, g);
-  sub2.textContent = "🔥 Hobby: Deleting Staging For Fun";
+  sub2.textContent = "💥 Compiler: BROKEN (10,000 Lines)";
   const pulse = 0.78 + 0.22 * Math.sin(t * 14);
   el("rect", {x: -220, y: 55, width: 440, height: 82, rx: 14, fill: "#22C55E", opacity: pulse, filter: "url(#glowGreen)", stroke: "#86EFAC", "stroke-width": 3}, g);
   const btnTxt = el("text", {x: 0, y: 108, class: "ui-sans", "font-size": "32", "text-anchor": "middle", fill: "#052E16"}, g);
-  btnTxt.textContent = "✓ PROD ACCESS: GRANTED";
+  btnTxt.textContent = "✓ SKIPPED BEGINNER BASICS!";
 }
 
 function drawFinaleSirenCard(parent, t, isHotfix) {
@@ -269,9 +269,9 @@ function drawFinaleSirenCard(parent, t, isHotfix) {
   el("circle", {cx: 0, cy: -145, r: 34, fill: flash ? "#EF4444" : "#7F1D1D", filter: "url(#glowRed)"}, g);
   el("rect", {x: -410, y: -85, width: 820, height: 185, rx: 18, fill: "#111827", stroke: flash ? "#EF4444" : "#F59E0B", "stroke-width": 5}, g);
   const topTxt = el("text", {x: 0, y: -20, class: "ui-sans", "font-size": "34", "text-anchor": "middle", fill: "#FACC15"}, g);
-  topTxt.textContent = "🎬 DARLING IN THE DEVOPS";
-  const botTxt = el("text", {x: 0, y: 48, class: "ui-bold", "font-size": "34", "text-anchor": "middle", fill: flash ? "#FCA5A5" : "#FFFFFF"}, g);
-  botTxt.textContent = "EPISODE 1 TOMORROW — PRAY FOR HIRO";
+  topTxt.textContent = "🎬 ZERO TWO LEARNS TO CODE";
+  const botTxt = el("text", {x: 0, y: 48, class: "ui-bold", "font-size": "32", "text-anchor": "middle", fill: flash ? "#FCA5A5" : "#FFFFFF"}, g);
+  botTxt.textContent = "EP. 1 TOMORROW — VARIABLES & LOOPS?";
 }
 
 function drawCaptions(parent, words, activeWordIdx, speaker, t) {
