@@ -24,6 +24,8 @@ Use this skill for **every** character-driven comedy Reel (especially *Zero Two 
    - Instead of explaining a bug, **show** the consequence in real time (`while True: print("Darling")` -> laptop fan sounds like a jet engine -> `"How do I turn off the fan? It's floating."`).
 4. **Understated Punchline (`0:24–0:30`)**:
    - End on a dry, defeated punchline or brief absurd HUD readout (`"CPU temperature: 104°C. Love levels: maximum."` -> Hiro's head hits the desk: `"Day one. We didn't even make it past line two."`).
+5. **Inner Monologue / Thought Dialogue (`"inner_thought": true`)**:
+   - For sincere or romantic subtext (e.g., Zero Two wanting to spend time with Hiro), use an inner-thought beat: **mouth stays closed (`mouthState = 0`)**, soft dreamy echo/reverb (`aecho=0.8:0.88:55:0.32`), glowing anime thought bubble + dreamy vignette, followed by her hiding it with a playful smirk out loud.
 
 ## 3. Mandatory Duration, Action Shots & Background Variety
 - **Consistent Reel Length (`60–90 seconds`)**: Target `60s–90s` (`65s–75s` sweet spot) so comedic setups have room to breathe, escalate, and pay off.

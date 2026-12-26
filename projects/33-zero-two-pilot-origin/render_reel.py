@@ -180,6 +180,24 @@ function easeOutBack(t) {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 }
 
+function drawThoughtBubble(parent, t) {
+  const bob = Math.sin(t * 2.5) * 6;
+  const g = el("g", {transform: `translate(0, ${bob.toFixed(1)})`}, parent);
+  // Soft dreamy pink vignette border
+  el("rect", {x: 24, y: 24, width: 1032, height: 1352, rx: 18, fill: "#FBCFE8", opacity: 0.14}, parent);
+  // Trailing thought dots rising from Zero Two's head
+  el("circle", {cx: 675, cy: 575, r: 13, fill: "#FFFDF5", stroke: "#EC4899", "stroke-width": 4}, g);
+  el("circle", {cx: 715, cy: 525, r: 20, fill: "#FFFDF5", stroke: "#EC4899", "stroke-width": 4}, g);
+  // Cloud thought bubble
+  el("ellipse", {cx: 770, cy: 400, rx: 185, ry: 86, fill: "#FFFDF5", stroke: "#EC4899", "stroke-width": 5}, g);
+  el("circle", {cx: 660, cy: 365, r: 52, fill: "#FFFDF5"}, g);
+  el("circle", {cx: 870, cy: 375, r: 48, fill: "#FFFDF5"}, g);
+  const t1 = el("text", {x: 770, y: 392, class: "ui-sans", "font-size": "28", "text-anchor": "middle", fill: "#DB2777"}, g);
+  t1.textContent = "💭 (in her mind)";
+  const t2 = el("text", {x: 770, y: 432, class: "ui-bold", "font-size": "24", "text-anchor": "middle", fill: "#1E293B"}, g);
+  t2.textContent = "\"Time with Darling ♥\"";
+}
+
 function drawSceneBG(bgLayer, deskLayer, bgTheme, t) {
   bgLayer.innerHTML = "";
   deskLayer.innerHTML = "";
@@ -553,11 +571,13 @@ window.renderFrame = async function(s) {
   const totalRot = driftRot + camTilt;
   camWorld.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${camZoom.toFixed(3)}) rotate(${totalRot.toFixed(2)} ${camFocusX} ${camFocusY})`);
 
-  // Lip sync mouth state from RMS
+  // Lip sync mouth state from RMS (closed when innerThought=true!)
   const rms = s.rms || 0;
   let mouthState = 0;
-  if (rms > 0.13) mouthState = 2;
-  else if (rms > 0.04) mouthState = 1;
+  if (!s.innerThought) {
+    if (rms > 0.13) mouthState = 2;
+    else if (rms > 0.04) mouthState = 1;
+  }
 
   // Natural 100ms blink every ~3.2s
   const blinkCycle = t % 3.2;
@@ -625,7 +645,10 @@ window.renderFrame = async function(s) {
     drawFinaleSirenCard(brollLayer, t, true);
   }
 
-  // On-screen hook (0:00 - 0:05)
+  // On-screen hook (0:00 - 0:05) or Inner Thought bubble
+  if (s.innerThought) {
+    drawThoughtBubble(hudLayer, t);
+  }
   if (t <= 5.0 && s.hookText) {
     drawHookBanner(hudLayer, s.hookText);
   }
@@ -712,9 +735,10 @@ def get_scene_and_caption(timing, script, t):
 
 
 def compute_camera_and_broll(active_sc, t):
-    """65-second Pilot Origin choreography with 5 rotating anime BGs, live typing POV & multi-angle cuts."""
+    """65-second Pilot Origin choreography with inner-thought beat, 5 rotating BGs & live typing POV."""
     speaker = active_sc.get("speaker", "zero_two")
-    if t < 22.0:
+    inner_thought = bool(active_sc.get("inner_thought", False)) or (21.0 <= t < 27.0)
+    if t < 27.0:
         bg_theme = "sakura_rooftop"
     elif t < 32.0:
         bg_theme = "sunny_classroom"
@@ -773,7 +797,7 @@ def compute_camera_and_broll(active_sc, t):
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,
         eye_twitch, micro_tremor, slump, glitch_mode,
         sunglasses_pushed_down, blank_stare, speedlines, sparkles,
-        broll_card, broll_prog, bg_theme, typing_code, typing_prog, is_hovering,
+        broll_card, broll_prog, bg_theme, typing_code, typing_prog, is_hovering, inner_thought,
     )
 
 
@@ -806,13 +830,14 @@ def _render_worker(worker_args):
             t = fidx / fps
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover, ithought = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
                     "t": t,
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
+                    "innerThought": ithought,
                     "bgTheme": bg_theme,
                     "typingCode": tcode,
                     "typingProg": tprog,
@@ -869,13 +894,14 @@ def main():
         def render_at(t, fidx):
             rms = rms_arr[min(len(rms_arr) - 1, max(0, fidx))] if rms_arr else 0.0
             sc, cap_words, active_w = get_scene_and_caption(timing, script, t)
-            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover = compute_camera_and_broll(sc, t)
+            cz, cfx, cfy, ctilt, twitch, tremor, slump, glitch, sg_down, blank, sl, spkls, bcard, bprog, bg_theme, tcode, tprog, thover, ithought = compute_camera_and_broll(sc, t)
             page.evaluate(
                 "async (s) => await window.renderFrame(s)",
                 {
                     "t": t,
                     "rms": rms,
                     "activeSpeaker": sc.get("speaker", "zero_two"),
+                    "innerThought": ithought,
                     "bgTheme": bg_theme,
                     "typingCode": tcode,
                     "typingProg": tprog,

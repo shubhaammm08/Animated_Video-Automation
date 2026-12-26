@@ -16,14 +16,14 @@
       "id": 1,
       "beat": 1,
       "start_sec": 0.0,
-      "end_sec": 11.0,
+      "end_sec": 10.5,
       "role": "rooftop_date_missed",
       "speaker": "zero_two",
       "bg_theme": "sakura_rooftop",
       "phrases": [
         {
           "start_sec": 0.2,
-          "end_sec": 10.8,
+          "end_sec": 10.3,
           "text": "Darling... you missed our ramen date for a laptop again! What's so special about this AI agent anyway?",
           "words": ["DARLING...", "YOU", "MISSED", "OUR", "RAMEN", "DATE", "FOR", "A", "LAPTOP!", "WHAT'S", "SO", "SPECIAL", "ABOUT", "AI", "AGENTS?"],
           "caption_chunks": ["DARLING... MISSED OUR", "RAMEN DATE FOR", "A LAPTOP! WHY", "AI AGENTS?!"]
@@ -33,15 +33,15 @@
     {
       "id": 2,
       "beat": 2,
-      "start_sec": 11.0,
-      "end_sec": 22.0,
+      "start_sec": 10.5,
+      "end_sec": 21.0,
       "role": "hiro_explains_grind",
       "speaker": "hiro",
       "bg_theme": "sakura_rooftop",
       "phrases": [
         {
-          "start_sec": 11.2,
-          "end_sec": 21.8,
+          "start_sec": 10.7,
+          "end_sec": 20.8,
           "text": "Zero Two, I'm Hiro—the senior dev keeping our servers alive. Building an AI agent isn't magic, it needs tools, memory, and guardrails.",
           "words": ["I'M", "HIRO—SENIOR", "DEV", "KEEPING", "SERVERS", "ALIVE.", "AI", "AGENTS", "NEED", "TOOLS,", "MEMORY,", "AND", "GUARDRAILS."],
           "caption_chunks": ["I'M HIRO—KEEPING SERVERS", "ALIVE. AI AGENTS", "NEED TOOLS, MEMORY,", "AND GUARDRAILS."]
@@ -51,23 +51,42 @@
     {
       "id": 3,
       "beat": 3,
-      "start_sec": 22.0,
-      "end_sec": 32.0,
-      "role": "zero_two_vibe_challenge",
+      "start_sec": 21.0,
+      "end_sec": 27.0,
+      "role": "zero_two_inner_thought",
       "speaker": "zero_two",
-      "bg_theme": "sunny_classroom",
+      "inner_thought": true,
+      "bg_theme": "sakura_rooftop",
       "phrases": [
         {
-          "start_sec": 22.2,
-          "end_sec": 31.8,
-          "text": "Pfft, sounds easy! If I build my own AI agent to do your job, then you'll finally have time for me. Deal?",
-          "words": ["SOUNDS", "EASY!", "IF", "I", "BUILD", "AN", "AI", "AGENT", "FOR", "YOUR", "JOB,", "YOU'LL", "HAVE", "TIME", "FOR", "ME!"],
-          "caption_chunks": ["SOUNDS EASY! I'LL", "BUILD AN AGENT", "FOR YOUR JOB—", "TIME FOR ME!"]
+          "start_sec": 21.2,
+          "end_sec": 26.8,
+          "text": "If I build him an AI agent... maybe he'll finally have time for me.",
+          "words": ["(IF", "I", "BUILD", "HIM", "AN", "AI", "AGENT...", "HE'LL", "FINALLY", "HAVE", "TIME", "FOR", "ME.)"],
+          "caption_chunks": ["(IF I BUILD HIM", "AN AI AGENT...", "HE'LL FINALLY HAVE", "TIME FOR ME.)"]
         }
       ]
     },
     {
       "id": 4,
+      "beat": 3,
+      "start_sec": 27.0,
+      "end_sec": 32.0,
+      "role": "zero_two_hides_smirk",
+      "speaker": "zero_two",
+      "bg_theme": "sunny_classroom",
+      "phrases": [
+        {
+          "start_sec": 27.2,
+          "end_sec": 31.8,
+          "text": "Pfft, sounds easy! Watch me build it myself, Darling!",
+          "words": ["PFFT,", "SOUNDS", "EASY!", "WATCH", "ME", "BUILD", "IT", "MYSELF,", "DARLING!"],
+          "caption_chunks": ["PFFT, SOUNDS EASY!", "WATCH ME BUILD", "IT MYSELF, DARLING!"]
+        }
+      ]
+    },
+    {
+      "id": 5,
       "beat": 4,
       "start_sec": 32.0,
       "end_sec": 43.0,
@@ -85,7 +104,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "beat": 5,
       "start_sec": 43.0,
       "end_sec": 54.5,
@@ -103,7 +122,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "beat": 6,
       "start_sec": 54.5,
       "end_sec": 59.5,
@@ -121,7 +140,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "beat": 7,
       "start_sec": 59.5,
       "end_sec": 65.0,

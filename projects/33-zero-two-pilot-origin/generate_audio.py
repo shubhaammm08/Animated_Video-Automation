@@ -98,10 +98,11 @@ def synth_anime_funk_bgm(dur_s: float) -> np.ndarray:
     arp_f = np.array([arp_notes[int((ti / 0.125)) % 4] for ti in t], dtype=np.float32)
     arp = np.sin(2 * np.pi * arp_f * t) * np.exp(-((t % 0.125) / 0.05)) * 0.12
     bgm = kick + bass + arp
-    # Envelope: warm rooftop beat 0..22s, classroom groove 22..32s, cafe chord swell 43..65s
+    # Envelope: warm rooftop beat 0..21s, soft dreamy pad 21..27s (inner thought), classroom 27..32s, cafe 43..65s
     env = np.zeros(n, dtype=np.float32)
-    env[: int(22.0 * SR)] = 0.13
-    env[int(22.0 * SR) : int(32.0 * SR)] = 0.11
+    env[: int(21.0 * SR)] = 0.13
+    env[int(21.0 * SR) : int(27.0 * SR)] = 0.05
+    env[int(27.0 * SR) : int(32.0 * SR)] = 0.11
     env[int(43.0 * SR) :] = np.linspace(0.08, 0.15, n - int(43.0 * SR))
     out = bgm * env
 
@@ -139,15 +140,27 @@ async def main_async() -> None:
         await _synth_tts(ph["text"], SPEAKER_VOICES[spk], rate, pitch, mp3_p, raw_p)
         if spk in RVC_PROFILES:
             prof = RVC_PROFILES[spk]
-            rvc_out = os.path.join(VO_DIR, f"s{sid:02d}_{spk}_rvc.wav")
-            if not (os.path.isfile(rvc_out) and os.path.getsize(rvc_out) > 1000):
-                rvc_jobs.append({
-                    "input_wav": raw_p, "output_wav": rvc_out,
-                    "model": prof["model"], "index": prof["index"],
-                    "f0_up_key": prof["f0_up_key"], "f0_method": "rmvpe",
-                    "index_rate": 0.18, "resample_sr": SR,
-                    "rms_mix_rate": 0.25, "protect": 0.42,
-                })
+            if sc.get("inner_thought"):
+                # Dreamy inner-monologue reverb (keep s03 fresh)
+                rvc_out = os.path.join(VO_DIR, f"s{sid:02d}_{spk}_thought_rvc.wav")
+                if not (os.path.isfile(rvc_out) and os.path.getsize(rvc_out) > 1000):
+                    rvc_jobs.append({
+                        "input_wav": raw_p, "output_wav": rvc_out,
+                        "model": prof["model"], "index": prof["index"],
+                        "f0_up_key": prof["f0_up_key"], "f0_method": "rmvpe",
+                        "index_rate": 0.18, "resample_sr": SR,
+                        "rms_mix_rate": 0.25, "protect": 0.42,
+                    })
+            else:
+                rvc_out = os.path.join(VO_DIR, f"s{sid:02d}_{spk}_rvc.wav")
+                if not (os.path.isfile(rvc_out) and os.path.getsize(rvc_out) > 1000):
+                    rvc_jobs.append({
+                        "input_wav": raw_p, "output_wav": rvc_out,
+                        "model": prof["model"], "index": prof["index"],
+                        "f0_up_key": prof["f0_up_key"], "f0_method": "rmvpe",
+                        "index_rate": 0.18, "resample_sr": SR,
+                        "rms_mix_rate": 0.25, "protect": 0.42,
+                    })
             scenes_meta.append((sc, ph, out_p, rvc_out, spk))
         elif spk == "hiro":
             subprocess.run(
@@ -188,7 +201,16 @@ async def main_async() -> None:
         else:
             write_wav_mono(out_p, buf)
 
-        target_rms = RVC_PROFILES[spk]["target_rms"] if spk in RVC_PROFILES else (0.105 if spk == "hiro" else 0.095)
+        if sc.get("inner_thought"):
+            tmp_th = out_p.replace(".wav", "_th.wav")
+            write_wav_mono(tmp_th, buf)
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", tmp_th, "-filter:a", "aecho=0.8:0.88:55:0.32,lowpass=f=5200", "-ar", str(SR), "-ac", "1", out_p],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            buf = trim_silence(read_wav_mono(out_p))
+
+        target_rms = 0.074 if sc.get("inner_thought") else (RVC_PROFILES[spk]["target_rms"] if spk in RVC_PROFILES else (0.105 if spk == "hiro" else 0.095))
         buf = norm_rms(buf, target_rms)
         i0 = int(ph["start_sec"] * SR)
         i1 = min(n_total, i0 + len(buf))
@@ -202,6 +224,7 @@ async def main_async() -> None:
                        for wi, w in enumerate(w_list)]
         scenes_out.append({
             "id": sc["id"], "role": sc["role"], "speaker": spk,
+            "inner_thought": bool(sc.get("inner_thought", False)),
             "scene_start": sc["start_sec"], "scene_end": sc["end_sec"],
             "scene_dur": round(sc["end_sec"] - sc["start_sec"], 3),
             "phrases": [{"vo_start": ph["start_sec"], "vo_dur": round(dur_s, 3), "words": timed_words, "caption_chunks": ph["caption_chunks"]}],
