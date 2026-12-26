@@ -645,7 +645,7 @@ window.renderFrame = async function(s) {
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
   } else if (s.brollCard === "outro_follow") {
-    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 0 — HELLO WORLD?");
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 0 — HELLO WORLD?", 65.0);
   }
 
   // On-screen hook (0:00 - 0:05) or Inner Thought bubble
@@ -799,9 +799,10 @@ def compute_camera_and_broll(active_sc, t):
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.16, 540, 860, 0.0
     elif t >= 65.0:
         broll_card = "outro_follow"
-        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 0.96, 510, 910, 0.0
+        cam_zoom = 0.98 - 0.03 * min(1.0, (t - 65.0) / 6.0)
+        cam_focus_x, cam_focus_y, cam_tilt = 510, 910, 0.0
         sparkles = True
-        speedlines = True
+        speedlines = False
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,

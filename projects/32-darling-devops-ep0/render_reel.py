@@ -512,16 +512,14 @@ window.renderFrame = async function(s) {
   let camFocusY = s.camFocusY || 920;
   let camTilt = s.camTilt || 0;
 
-  // Red strobe light + sparks (1:06 - 1:15)
+  // Red strobe light + sparks (disabled during calm outro)
   let shakeX = 0, shakeY = 0;
-  if (t >= 66.0) {
-    const strobe = Math.max(0, Math.sin(t * 18)) * (t >= 69.0 ? 0.36 : 0.18);
+  if (s.brollCard === "hotfix_siren") {
+    const strobe = Math.max(0, Math.sin(t * 18)) * 0.28;
     sirenOverlay.setAttribute("opacity", strobe.toFixed(3));
-    if (t >= 69.0) {
-      drawRedSparks(sparksLayer, t);
-      shakeX = Math.sin(t * 52) * 11;
-      shakeY = Math.cos(t * 46) * 9;
-    }
+    drawRedSparks(sparksLayer, t);
+    shakeX = Math.sin(t * 42) * 8;
+    shakeY = Math.cos(t * 36) * 6;
   } else {
     sirenOverlay.setAttribute("opacity", "0");
   }
@@ -610,7 +608,7 @@ window.renderFrame = async function(s) {
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
   } else if (s.brollCard === "outro_follow") {
-    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!");
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!", 66.0);
   }
 
   // On-screen hook (0:00 - 0:05)
@@ -773,9 +771,10 @@ def compute_camera_and_broll(active_sc, t):
     elif t >= 66.0:
         broll_card = "outro_follow"
         bg_theme = "sunny_classroom"
-        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 0.96, 510, 910, 0.0
+        cam_zoom = 0.98 - 0.03 * min(1.0, (t - 66.0) / 6.0)
+        cam_focus_x, cam_focus_y, cam_tilt = 510, 910, 0.0
         sparkles = True
-        speedlines = True
+        speedlines = False
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,
