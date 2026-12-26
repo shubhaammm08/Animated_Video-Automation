@@ -1,0 +1,50 @@
+[
+  {
+    "input_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s01_zero_two_raw.wav",
+    "output_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s01_zero_two_rvc.wav",
+    "model": "zeroTwo-v2.pth",
+    "index": "added_IVF643_Flat_nprobe_1_RVC2-Voice_zero-two_darling-in-the-franxx-_v2.index",
+    "f0_up_key": 3.0,
+    "f0_method": "rmvpe",
+    "index_rate": 0.18,
+    "resample_sr": 44100,
+    "rms_mix_rate": 0.25,
+    "protect": 0.42
+  },
+  {
+    "input_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s03_zero_two_raw.wav",
+    "output_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s03_zero_two_rvc.wav",
+    "model": "zeroTwo-v2.pth",
+    "index": "added_IVF643_Flat_nprobe_1_RVC2-Voice_zero-two_darling-in-the-franxx-_v2.index",
+    "f0_up_key": 3.0,
+    "f0_method": "rmvpe",
+    "index_rate": 0.18,
+    "resample_sr": 44100,
+    "rms_mix_rate": 0.25,
+    "protect": 0.42
+  },
+  {
+    "input_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s04_zero_two_raw.wav",
+    "output_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s04_zero_two_rvc.wav",
+    "model": "zeroTwo-v2.pth",
+    "index": "added_IVF643_Flat_nprobe_1_RVC2-Voice_zero-two_darling-in-the-franxx-_v2.index",
+    "f0_up_key": 3.0,
+    "f0_method": "rmvpe",
+    "index_rate": 0.18,
+    "resample_sr": 44100,
+    "rms_mix_rate": 0.25,
+    "protect": 0.42
+  },
+  {
+    "input_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s07_zero_two_raw.wav",
+    "output_wav": "c:\\Users\\admin\\Desktop\\Video\\projects\\33-zero-two-pilot-origin\\assets\\audio\\vo\\s07_zero_two_rvc.wav",
+    "model": "zeroTwo-v2.pth",
+    "index": "added_IVF643_Flat_nprobe_1_RVC2-Voice_zero-two_darling-in-the-franxx-_v2.index",
+    "f0_up_key": 3.0,
+    "f0_method": "rmvpe",
+    "index_rate": 0.18,
+    "resample_sr": 44100,
+    "rms_mix_rate": 0.25,
+    "protect": 0.42
+  }
+]

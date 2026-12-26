@@ -1,6 +1,6 @@
 # Animated Video Automation
 
-A collection of 32 end-to-end `9:16` animated video projects, 37 open-source production skills, reusable templates, and reference assets.
+A collection of 33 end-to-end `9:16` animated video projects, 37 open-source production skills, reusable templates, and reference assets.
 
 ## Directory Layout
 
@@ -88,3 +88,4 @@ A collection of 32 end-to-end `9:16` animated video projects, 37 open-source pro
 | 30 | `projects/30-darling-in-the-devops` | Darling in the Franxx Chibi / Manga-Panel Comedy Reel (Zero Two, Hiro, Strelizia, PR/CI B-Roll, Red Strobe, 5 SFX) | English | 75.0s | 1080×1920 @ 60fps | `renders/final/darling-in-the-devops-9x16.mp4` |
 | 31 | `projects/31-token-maxxing-overnight` | Darling in the DevOps Template (Token-Maxxing Overnight, RVC Zero Two & Hiro, $4,820 Billing Alert, Red Strobe) | English (Asian-EN RVC) | 75.0s | 1080×1920 @ 60fps | `renders/final/token-maxxing-overnight-9x16.mp4` |
 | 32 | `projects/32-darling-devops-ep0` | Zero Two Learns Python — Episode 0 (`66s`, Live Typing POV, 4 Anime BGs, `while True` Hovering Laptop) | English (Asian-EN RVC) | 66.0s | 1080×1920 @ 60fps | `renders/final/darling-devops-ep0-9x16.mp4` |
+| 33 | `projects/33-zero-two-pilot-origin` | Before Ep. 0: Pilot Origin — Why Zero Two Started Coding (`65s`, 5 Anime BGs, `Agent = Brain + Tools + Loop`) | English (Asian-EN RVC) | 65.0s | 1080×1920 @ 60fps | `renders/final/zero-two-pilot-origin-9x16.mp4` |
