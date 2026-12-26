@@ -79,6 +79,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 </style>
 <script src="characters.js"></script>
+<script src="outro_template.js"></script>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
@@ -643,6 +644,8 @@ window.renderFrame = async function(s) {
     drawFinaleSirenCard(brollLayer, t, false);
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
+  } else if (s.brollCard === "outro_follow") {
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 0 — HELLO WORLD?");
   }
 
   // On-screen hook (0:00 - 0:05) or Inner Thought bubble
@@ -748,8 +751,10 @@ def compute_camera_and_broll(active_sc, t):
         bg_theme = "golden_cafe"
     elif t < 59.5:
         bg_theme = "franxx_cockpit"
-    else:
+    elif t < 65.0:
         bg_theme = "golden_cafe"
+    else:
+        bg_theme = "sakura_rooftop"
 
     sc_start = active_sc.get("scene_start", active_sc.get("start_sec", 0.0))
     sc_elapsed = max(0.0, t - sc_start)
@@ -792,6 +797,11 @@ def compute_camera_and_broll(active_sc, t):
     elif 54.5 <= t < 59.5:
         broll_card = "hotfix_siren"
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.16, 540, 860, 0.0
+    elif t >= 65.0:
+        broll_card = "outro_follow"
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 0.96, 510, 910, 0.0
+        sparkles = True
+        speedlines = True
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,

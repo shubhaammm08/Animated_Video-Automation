@@ -79,6 +79,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 </style>
 <script src="characters.js"></script>
+<script src="outro_template.js"></script>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
@@ -608,6 +609,8 @@ window.renderFrame = async function(s) {
     drawFinaleSirenCard(brollLayer, t, false);
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
+  } else if (s.brollCard === "outro_follow") {
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!");
   }
 
   // On-screen hook (0:00 - 0:05)
@@ -763,10 +766,16 @@ def compute_camera_and_broll(active_sc, t):
     elif 55.0 <= t < 61.0:
         broll_card = "hotfix_siren"
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 1.16, 540, 860, 0.0
-    elif t >= 61.0:
+    elif 61.0 <= t < 66.0:
         slump = True
         eye_twitch = True
         cam_zoom, cam_focus_y, cam_tilt = (0.90, 940, 0.0) if t < 63.0 else (1.50, 790, -4.5)
+    elif t >= 66.0:
+        broll_card = "outro_follow"
+        bg_theme = "sunny_classroom"
+        cam_zoom, cam_focus_x, cam_focus_y, cam_tilt = 0.96, 510, 910, 0.0
+        sparkles = True
+        speedlines = True
 
     return (
         cam_zoom, cam_focus_x, cam_focus_y, cam_tilt,

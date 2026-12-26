@@ -47,6 +47,7 @@
   }
 </style>
 <script src="characters.js"></script>
+<script src="outro_template.js"></script>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
@@ -576,6 +577,8 @@ window.renderFrame = async function(s) {
     drawFinaleSirenCard(brollLayer, t, false);
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
+  } else if (s.brollCard === "outro_follow") {
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!");
   }
 
   // On-screen hook (0:00 - 0:05)

@@ -32,7 +32,7 @@ TIMING_PATH = os.path.join(AUDIO_DIR, "timing.json")
 
 SR = 44100
 FPS = 60
-TOTAL_DUR = 65.0
+TOTAL_DUR = 69.0
 
 SPEAKER_VOICES = {
     "zero_two": "en-HK-YanNeural",

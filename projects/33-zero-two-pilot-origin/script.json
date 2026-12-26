@@ -4,7 +4,7 @@
   "format": "9:16",
   "resolution": [1080, 1920],
   "fps": 60,
-  "target_duration_sec": 65,
+  "target_duration_sec": 69,
   "has_dialogue": true,
   "hook_overlay": {
     "text": "Before Ep. 0: Why Zero Two started coding in 2026",
@@ -154,6 +154,24 @@
           "text": "Don't worry, Darling~ Next up: Episode zero... print Hello World!",
           "words": ["DON'T", "WORRY,", "DARLING~", "NEXT:", "EPISODE", "ZERO—", "HELLO", "WORLD!"],
           "caption_chunks": ["DON'T WORRY, DARLING~", "NEXT: EPISODE ZERO—", "HELLO WORLD!"]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "beat": 8,
+      "start_sec": 65.0,
+      "end_sec": 69.0,
+      "role": "outro_follow_cta",
+      "speaker": "zero_two",
+      "bg_theme": "sakura_rooftop",
+      "phrases": [
+        {
+          "start_sec": 65.15,
+          "end_sec": 68.85,
+          "text": "Follow zero dot two agent for more, Darling~ Wait till you see what I build in the next part!",
+          "words": ["FOLLOW", "@ZERO.2AGENT", "FOR", "MORE,", "DARLING~", "WAIT", "TILL", "YOU", "SEE", "WHAT", "I", "BUILD", "NEXT!"],
+          "caption_chunks": ["FOLLOW @ZERO.2AGENT", "FOR MORE, DARLING~", "SEE WHAT I", "BUILD NEXT PART!"]
         }
       ]
     }
