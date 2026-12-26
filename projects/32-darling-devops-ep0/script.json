@@ -1,10 +1,10 @@
 {
-  "title": "Zero Two Learns Python — Episode 0: Hello World? (72s)",
+  "title": "Zero Two Learns Python — Episode 0: Hello World? (76s)",
   "genre": "anime_comedy_skit",
   "format": "9:16",
   "resolution": [1080, 1920],
   "fps": 60,
-  "target_duration_sec": 72,
+  "target_duration_sec": 76,
   "has_dialogue": true,
   "hook_overlay": {
     "text": "Day 1 of teaching Zero Two Python",
@@ -124,32 +124,32 @@
       "id": 7,
       "beat": 7,
       "start_sec": 61.0,
-      "end_sec": 66.0,
-      "role": "hiro_line_two",
+      "end_sec": 69.5,
+      "role": "hiro_explains_loop_bug",
       "speaker": "hiro",
       "bg_theme": "sunny_classroom",
       "phrases": [
         {
           "start_sec": 61.2,
-          "end_sec": 65.8,
-          "text": "Day one. We didn't even make it past line two.",
-          "words": ["DAY", "ONE.", "DIDN'T", "EVEN", "PASS", "LINE", "TWO."],
-          "caption_chunks": ["DAY ONE. DIDN'T", "PASS LINE TWO."]
+          "end_sec": 69.2,
+          "text": "You used while True with no break—so Python never stops! Use a for loop or add a break condition.",
+          "words": ["YOU", "USED", "WHILE", "TRUE", "WITH", "NO", "BREAK—", "SO", "PYTHON", "NEVER", "STOPS!", "USE", "A", "FOR", "LOOP", "OR", "BREAK."],
+          "caption_chunks": ["YOU USED WHILE TRUE", "WITH NO BREAK—", "SO PYTHON NEVER STOPS!", "USE A FOR LOOP", "OR ADD A BREAK."]
         }
       ]
     },
     {
       "id": 8,
       "beat": 8,
-      "start_sec": 66.0,
-      "end_sec": 72.0,
+      "start_sec": 69.5,
+      "end_sec": 75.5,
       "role": "outro_follow_cta",
       "speaker": "zero_two",
       "bg_theme": "sunny_classroom",
       "phrases": [
         {
-          "start_sec": 66.2,
-          "end_sec": 71.4,
+          "start_sec": 69.7,
+          "end_sec": 75.0,
           "text": "Follow zero dot two agent, Darling~ Wait till you see what I build next!",
           "words": ["FOLLOW", "@zero.2agent,", "DARLING~", "WAIT", "TILL", "YOU", "SEE", "WHAT", "I", "BUILD", "NEXT!"],
           "caption_chunks": ["FOLLOW @zero.2agent,", "DARLING~", "WAIT FOR WHAT", "I BUILD NEXT!"]

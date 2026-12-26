@@ -32,7 +32,7 @@ TIMING_PATH = os.path.join(AUDIO_DIR, "timing.json")
 
 SR = 44100
 FPS = 60
-TOTAL_DUR = 72.0
+TOTAL_DUR = 76.0
 
 SPEAKER_VOICES = {
     "zero_two": "en-HK-YanNeural",
@@ -86,24 +86,9 @@ async def _synth_tts(text: str, voice: str, rate: str, pitch: str, mp3_p: str, w
 
 
 def synth_anime_funk_bgm(dur_s: float) -> np.ndarray:
+    """SFX-only bed (BGM removed per user request; keeps keyboard clacks & fan whirr)."""
     n = int(dur_s * SR)
-    t = np.arange(n, dtype=np.float32) / SR
-    beat = 0.5  # 120 BPM
-    kick_env = np.exp(-((t % beat) / 0.08))
-    kick = np.sin(2 * np.pi * (110.0 * np.exp(-((t % beat) * 14.0)) + 48.0) * (t % beat)) * kick_env * 0.45
-    bass_notes = [110.0, 110.0, 130.8, 146.8]
-    bass_f = np.array([bass_notes[int((ti / beat)) % 4] for ti in t], dtype=np.float32)
-    bass = np.tanh(np.sin(2 * np.pi * bass_f * t) * 1.6) * 0.22
-    arp_notes = [440.0, 523.25, 659.25, 783.99]
-    arp_f = np.array([arp_notes[int((ti / 0.125)) % 4] for ti in t], dtype=np.float32)
-    arp = np.sin(2 * np.pi * arp_f * t) * np.exp(-((t % 0.125) / 0.05)) * 0.12
-    bgm = kick + bass + arp
-    # Envelope: playful beat 0..21s, cut dead 21..25s, cafe groove 25..43s, fan whirr 46..55s, swell 55..66s
-    env = np.zeros(n, dtype=np.float32)
-    env[: int(21.0 * SR)] = 0.14
-    env[int(25.0 * SR) : int(43.0 * SR)] = 0.11
-    env[int(55.0 * SR) :] = np.linspace(0.06, 0.16, n - int(55.0 * SR))
-    out = bgm * env
+    out = np.zeros(n, dtype=np.float32)
 
     # Keyboard clack bursts during live typing windows (0.0..1.5s & 43.0..45.1s)
     rng = np.random.default_rng(7)

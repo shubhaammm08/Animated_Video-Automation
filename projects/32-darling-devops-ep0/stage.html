@@ -357,6 +357,34 @@ function drawFinaleSirenCard(parent, t, isHotfix) {
   botTxt.textContent = "CPU: 104°C  |  LOVE: MAXIMUM";
 }
 
+function drawLoopFixCard(parent, prog) {
+  const s = Math.max(0.01, easeOutBack(Math.min(1.0, prog * 3.0)));
+  const g = el("g", {transform: `translate(540, 390) scale(${s})`, filter: "url(#cardShadow)"}, parent);
+  el("rect", {x: -440, y: -185, width: 880, height: 370, rx: 22, fill: "#0D1117", stroke: "#38BDF8", "stroke-width": 4}, g);
+  el("rect", {x: -440, y: -185, width: 880, height: 62, rx: 22, fill: "#161B22"}, g);
+  const hdr = el("text", {x: 0, y: -144, class: "ui-sans", "font-size": "28", "text-anchor": "middle", fill: "#FACC15"}, g);
+  hdr.textContent = "💡 WHAT WENT WRONG (INFINITE LOOP)";
+
+  // Wrong box
+  el("rect", {x: -405, y: -100, width: 810, height: 92, rx: 14, fill: "#2A1215", stroke: "#F85149", "stroke-width": 3}, g);
+  const w1 = el("text", {x: -380, y: -62, class: "ui-bold", "font-size": "26", fill: "#FCA5A5"}, g);
+  w1.textContent = "✕  while True: print('Darling')";
+  const w2 = el("text", {x: -380, y: -26, class: "ui-sans", "font-size": "21", fill: "#F87171"}, g);
+  w2.textContent = "NO STOP CONDITION → RUNS FOREVER (104°C)";
+
+  // Right box
+  el("rect", {x: -405, y: 12, width: 810, height: 92, rx: 14, fill: "#0F291E", stroke: "#22C55E", "stroke-width": 3}, g);
+  const r1 = el("text", {x: -380, y: 50, class: "ui-bold", "font-size": "26", fill: "#86EFAC"}, g);
+  r1.textContent = "✓  for i in range(5): print('Darling')";
+  const r2 = el("text", {x: -380, y: 86, class: "ui-sans", "font-size": "21", fill: "#4ADE80"}, g);
+  r2.textContent = "BOUNDED LOOP (OR ADD break) → STOPS SAFELY";
+
+  // Bottom tip pill
+  el("rect", {x: -250, y: 120, width: 500, height: 44, rx: 22, fill: "#1E293B", stroke: "#38BDF8", "stroke-width": 2.5}, g);
+  const tip = el("text", {x: 0, y: 149, class: "ui-sans", "font-size": "22", "text-anchor": "middle", fill: "#38BDF8"}, g);
+  tip.textContent = "RULE: EVERY LOOP NEEDS A LIMIT";
+}
+
 function drawCaptions(parent, words, activeWordIdx, speaker, t) {
   if (!words || words.length === 0) return;
   const lines = [];
@@ -575,8 +603,10 @@ window.renderFrame = async function(s) {
     drawFinaleSirenCard(brollLayer, t, false);
   } else if (s.brollCard === "hotfix_siren") {
     drawFinaleSirenCard(brollLayer, t, true);
+  } else if (s.brollCard === "loop_fix") {
+    drawLoopFixCard(brollLayer, s.brollProg || 1.0);
   } else if (s.brollCard === "outro_follow") {
-    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!", 66.0);
+    window.drawZero2AgentOutro(el, brollLayer, t, "NEXT: EP. 1 — AI AGENTS!", 69.5);
   }
 
   // On-screen hook (0:00 - 0:05)
